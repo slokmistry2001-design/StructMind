@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(cat /Users/slok/Desktop/Claude/structmind/app/\\\\\\(dashboard\\\\\\)/flow/sports/page.tsx)",
+      "Bash(cat /Users/slok/Desktop/Claude/structmind/app/\\\\\\(dashboard\\\\\\)/flow/nutrition/page.tsx)",
+      "Bash(for flow:*)",
+      "Bash(do)",
+      "Bash(dir=\"/Users/slok/Desktop/Claude/structmind/app/\\(dashboard\\)/flow/$flow\")",
+      "Bash(mkdir -p \"$dir\")",
+      "Bash(\"$dir/page.tsx\")",
+      "Bash(npm run:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
