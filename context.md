@@ -7,35 +7,49 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 0 complete — planning, design system, schema, reference files done
-**Next phase:** Phase 1 — Supabase setup + auth + basic routing
-**Codebase status:** Not started. Accounts set up (GitHub ✓ Vercel ✓ Supabase ✓)
-**Claude Code status:** Not yet initiated — waiting on Phase 1 task brief
+**Phase:** 0 complete — planning, design system, schema, reference files all finalized
+**Next phase:** Phase 1 — Supabase setup + auth + basic routing (IN PROGRESS in Claude Code)
+**Codebase status:** Phase 1 actively being built by Claude Code. Node.js ✓, Homebrew ✓, Claude Code ✓, Supabase project created ✓
+**Claude Code status:** Running Phase 1. Check Claude Code terminal for current status before starting next session.
 
 ---
 
 ## WHAT'S BEEN DECIDED THIS SESSION
 
-1. Background updated from near-black to deep coffee brown (#1A1208) with gradient, notebook grid overlay (~5% opacity), and hand-drawn doodle layer (3–6% opacity)
-2. Design references locked in: Apple Health, Robinhood, Linear, Apple Journal, Monty Hayton dark charting, Paperpillar mobile UI
-3. Top priority Flows for v1: Health, Nutrition, Reading
-4. Home dashboard: Today's Summary view
-5. Brain Dump usage: both end-of-day and throughout the day
-6. End goal: personal use first, then sell as product to others
-7. Three project files created: references.md, decisions-log.md, context.md
-8. Workflow established: this chat = architect/planning, Claude Code = building
+### Design System (all LOCKED)
+1. Background: deep coffee brown #1A1208 + gradient + fine 22px notebook grid (3–4% opacity) + dynamic doodle layer
+2. Card surfaces: linen/fabric texture via SVG feTurbulence, 6–8% opacity — refined, premium
+3. Depth: real directional shadows per elevation tier — cards visibly lift off background
+4. Interactions: tactile — buttons scale(1.03) + glow on hover, scale(0.97) on press, spring cubic-bezier
+5. Icons: SVG only — flat, 2-path stroke-based, 1.5px stroke. No emoji. No icon libraries. Ever.
+6. Typography: Cormorant Garamond (display) + DM Sans (body) + DM Mono (labels) + Caveat (doodle handwriting). Inter banned.
+7. Layout: dense, GoodNotes-inspired, no wasted space, 3–4 column grids on desktop
+8. Dynamic doodle background: global + more intense on individual Flow pages
+
+### Dynamic Doodle System (DECIDED)
+- Placement: global background (all Flows combined) + more intense on individual Flow pages
+- Art style: single-stroke SVG line art, #C8B89A only, no fills, hand-drawn feel
+- Opacity: 4–7% global, 7–10% on Flow pages
+- Component: DoodleBackground.tsx in /components/ui/
+- Doodle library: Basketball, Cricket, Soccer, Table Tennis, Pool, Swimming, Hiking, Gym, Music (per artist + lyrics), Reading (per book genre), Painting, Travel landmarks, Pets, Shows/Movies/Games
+- Slok's specific activities logged: basketball, cricket, soccer, table tennis, pool, swimming, hiking
+- Slok's music: Post Malone, Khalid, Morgan Wallen, Shawn Mendes, Arijit Singh, Bollywood, Tate McRae, Taylor Swift, Alex Warren, Myles Smith, Shaboozy
+- Slok's books: Rich Dad Poor Dad, The Go-Giver, Crucial Conversations, The Hard Thing About Hard Things, Psychology of Money
+- Other doodle categories: show/movie/game quotes, painting/sketching art, travel landmarks, pets
+
+### Branding
+- Branding + logo MD file to be created in a future session
 
 ---
 
-## PROJECT FILES IN THIS CHAT
-Upload all of these to the Claude.ai project so every session has them:
+## PROJECT FILES — UPLOAD ALL TO CLAUDE.AI PROJECT
 
-| File | Purpose |
-|------|---------|
-| `CLAUDE.md` | Master source of truth — design system, schema, architecture, rules |
-| `references.md` | Design inspo, technical docs, locked tokens |
-| `decisions-log.md` | All product/design/tech decisions with status |
-| `context.md` | This file — condensed session memory |
+| File | Status |
+|------|--------|
+| StructMind_CLAUDE.md | Updated — full design system, doodles, interactions, typography |
+| references.md | Updated — locked tokens, tech docs, design inspo |
+| decisions-log.md | Updated — all new decisions logged |
+| context.md | This file |
 
 ---
 
@@ -45,50 +59,49 @@ Upload all of these to the Claude.ai project so every session has them:
 - Clinical & Operations Manager, Seva Medcare (TX + OK pain clinics)
 - Executive MHA, GWU (in progress)
 - Building FWIU content brand in parallel
-- Direct communicator — no fluff, no over-explaining
+- Direct communicator — no fluff
 - Cares deeply about design quality — premium or nothing
+- Domain: fwiunderstand.com (FWIU landing page, future)
 
 **About StructMind:**
 - Personal life OS — AI brain dump → structured data across 10 Flows
 - Tagline: From Scramble to Structure
 - Personal use first, sellable product second
 - Stack: Next.js 14 + Tailwind + Supabase + Claude API + Vercel
-- Mobile first (iPhone daily), desktop second (Mac for review)
+- Mobile first (iPhone), desktop second (Mac)
 
-**Standing rules for this chat:**
-- Always read CLAUDE.md + references.md + decisions-log.md + context.md before answering
+**Standing rules:**
+- Read all 4 project files before answering
 - Never re-question LOCKED decisions
-- Consult Anthropic docs (docs.anthropic.com) for any Claude API questions
-- Consult Supabase docs for any DB/auth questions
-- Consult Next.js docs for any routing/framework questions
-- Be token-efficient — don't re-explain what's already in these files
+- Consult docs.anthropic.com, supabase.com/docs, nextjs.org/docs as needed
+- Token-efficient — don't re-explain what's already in the files
 
 ---
 
-## OPEN QUESTIONS (unresolved)
+## OPEN QUESTIONS
 - Brain Dump confirmation screen exact design
 - Streak calculation logic (calendar days vs rolling 24hrs)
 - People Flow — auto-log only or manual add too?
+- Branding + logo — future session
 
 ---
 
 ## NEXT TASK FOR CLAUDE CODE
-> Copy this into Claude Code to start Phase 1
 
-```
-Read CLAUDE.md. Your task is Phase 1: Supabase setup + auth + basic routing.
+First check if Phase 1 is complete. If done, verify login/signup works, Supabase auth redirects correctly, 10 Flow routes stubbed, CSS variables in globals.css, committed to git.
 
-Steps in order:
-1. Initialize Next.js 14 project with App Router + Tailwind CSS
-2. Install and configure Supabase client (@supabase/supabase-js + @supabase/auth-helpers-nextjs)
-3. Set up environment variables (.env.local) for Supabase URL + anon key
-4. Build login page at /login — email + password, matches design system exactly
-5. Build signup page at /signup — email + password + name
-6. Set up Supabase Auth middleware for protected routes
-7. Create basic dashboard layout at / — sidebar nav shell, dark theme applied, all 10 Flow routes stubbed
-8. Apply full design system from CLAUDE.md Section 4 — CSS variables in globals.css
-9. Test: login → redirects to dashboard, logout → redirects to login, all routes accessible
-10. Commit to git with message: "Phase 1 complete — auth + routing + shell"
+If Phase 1 complete, paste this for Phase 2:
 
-Rules: mobile first (375px min), no explanations unless blocked, commit after done.
-```
+Read CLAUDE.md, context.md, references.md. Task: Phase 2 — App shell, nav, layout, full design system.
+
+1. Sidebar nav — 10 Flow links, SVG icons (no emoji), active states
+2. Top bar — app name, brain dump trigger, user avatar
+3. Full design system in globals.css — CSS variables, 22px grid, linen texture mixin, shadow tiers, Google Fonts (Cormorant Garamond + DM Sans + DM Mono + Caveat)
+4. DoodleBackground.tsx in /components/ui/ — accepts activeFlows[], SVG art at 4-7% opacity, fixed behind content
+5. Base Card component — linen texture + depth shadow + hover lift interaction
+6. Base Button component — primary (coral) + secondary (ghost), full interaction system
+7. All 10 Flow pages stubbed with empty state (SVG icon + one line, no emoji)
+8. Test at 375px mobile and desktop
+9. Commit: "Phase 2 complete — app shell + design system + base components"
+
+Rules: mobile first, SVG icons only, no emoji, no Inter, commit when done.

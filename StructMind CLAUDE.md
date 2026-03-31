@@ -69,24 +69,39 @@
 ## 4. DESIGN SYSTEM
 
 ### Philosophy
-Dark mode only. Clean, structured, high-contrast. Feels like a premium product — not a side project. Every screen should look like it belongs in the App Store.
+Dark mode only. Clean, structured, high-contrast. Feels like a premium product — not a side project. Every screen should look like it belongs in the App Store. Inspired by GoodNotes dark mode — tight grid, dense information, no wasted space. Quality lives in the details — every surface, every interaction, every doodle.
 
 ### Personality
-- Dark coffee brown base with a subtle gradient — warm, grounded, not cold or sterile
-- Background has a very subtle, low-opacity notebook grid overlay — like graph paper under the surface
-- Hand-drawn construction line sketches and doodle art layered into the background at near-invisible opacity — structural, not decorative noise
-- Rich dark surfaces with depth through subtle borders and layering
+- Dark coffee brown base with subtle gradient — warm, grounded, not cold or sterile
+- Fine notebook grid overlay (20–24px cells) — GoodNotes-style graph paper, barely visible
+- Dynamic doodle layer — hand-drawn SVG art that reacts to the user's logged data
+- Linen/fabric texture on card surfaces — refined, premium, never flat
+- Layered depth — cards visibly lift off the background with directional shadows
+- Tactile interactions — buttons and cards respond to hover with scale + glow
+- No emojis anywhere — ever. Use clean flat SVG symbols or geometric unicode only
+- Information density is a feature — pack data tightly, every pixel earns its place
 - Data visualizations are a design feature, not an afterthought — make them beautiful
 
 ### Background Treatment
 ```
 Background base:       #1A1208  — deep coffee brown
 Background gradient:   linear-gradient(135deg, #1A1208 0%, #110E07 60%, #1C1510 100%)
-Grid overlay:          SVG notebook grid, ~5% opacity, color #C8B89A — subtle warm grid lines
-Doodle layer:          SVG hand-drawn construction lines / sketches, 3–6% opacity, color #C8B89A
-                       Applied as a fixed background layer, never interferes with content
-Surface (cards):       #221A0F  — slightly lifted coffee brown
-Surface elevated:      #2C2216  — for modals, popovers
+
+Grid overlay:          SVG notebook grid, 3–4% opacity, color #C8B89A
+                       Cell size: 20–24px — fine, tight lines. NOT large squares.
+                       Reference: GoodNotes dark mode. Subtle enough to feel like paper texture.
+
+Doodle layer:          Dynamic SVG hand-drawn art, 4–7% opacity, color #C8B89A
+                       Global background: reacts to all Flows combined
+                       Individual Flow pages: more intense (7–10% opacity), Flow-specific art
+                       Art is always line-work only — no fills, no color
+                       Never interferes with content — always behind everything
+                       See Dynamic Doodle System section below for full spec
+
+Noise/grain overlay:   SVG feTurbulence filter, 2–3% opacity — breaks up flat surfaces subtly
+
+Surface (cards):       #221A0F + linen texture overlay
+Surface elevated:      #2C2216 + linen texture overlay  — modals, popovers
 Border subtle:         #332818  — default borders
 Border emphasis:       #4A3C28  — hover/active borders
 ```
@@ -108,27 +123,199 @@ Chart colors (in order): #C4614A, #3D9E8C, #4BA8B8, #6A9E52, #B8893A, #8B6DB8
 
 ### Typography
 ```
-Font: Inter (Google Fonts)
-Headings: 500 weight
-Body: 400 weight
-Labels/captions: 400, text-tertiary
-Never use font-weight above 600
+Display/Headings:      Cormorant Garamond (Google Fonts) — elegant, editorial, not stretched
+Body:                  DM Sans (Google Fonts) — clean, readable, compact
+Mono/labels:           DM Mono (Google Fonts) — data values, timestamps, code
+Doodle handwriting:    Caveat + Kalam (Google Fonts) — varying weights for lyric/quote doodles
+
+Heading sizes:         clamp(24px, 3.5vw, 44px) — never oversized
+Body size:             13–14px — compact, dense
+Label size:            10–11px, letter-spacing 0.15em, uppercase
+Line height:           1.4 body, 1.1 headings
+Weights:               Cormorant 600 display, DM Sans 400/500 body — never above 600
+Never use:             Inter, Roboto, Arial, system-ui — generic and stretched
 ```
 
-### Spacing & Radius
+### Spacing & Radius — Density First
 ```
-Border radius: 10px default, 14px for cards, 20px for pills/badges
-Padding: 16px inside cards, 20px page gutters on mobile, 32px on desktop
-Gap: 12px between cards, 8px between elements inside cards
+Philosophy:            Dense layout. GoodNotes-inspired. No large empty zones.
+Border radius:         8px default, 12px cards, 16px modals, 20px pills/badges
+Card padding:          12px — tighter than standard
+Page gutters:          16px mobile, 24px desktop
+Card gap:              8px
+Element gap:           6px inside cards
+Max content width:     1200px — use full width, never narrow centered columns
+Avoid:                 Hero sections, excessive whitespace, centered narrow text blocks
+```
+
+### Depth & Shadow System
+```
+Philosophy:            Cards must visibly lift off the background. Depth is real, not decorative.
+                       Shadows are directional (light source from top-left). Layered surfaces.
+
+Background:            #1A1208 — z-index 0
+Cards (resting):       box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.3)
+                       — cards sit noticeably above background
+Cards (hover):         box-shadow: 0 8px 24px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4)
+                       + transform: translateY(-2px) scale(1.015)
+                       — cards visibly lift on hover
+Modals/elevated:       box-shadow: 0 16px 48px rgba(0,0,0,0.7), 0 4px 16px rgba(0,0,0,0.5)
+Inner shadow on cards: inset 0 1px 0 rgba(255,255,255,0.04) — subtle top highlight
+```
+
+### Linen Texture — Card Surfaces
+```
+Method:                SVG feTurbulence noise filter applied as pseudo-element overlay
+Opacity:               6–8% — visible enough to feel textured, never distracting
+Pattern:               Fine woven linen grain — horizontal bias, warm tone
+Application:           Applied to all .card and .surface elements via ::after pseudo-element
+                       position: absolute, inset: 0, pointer-events: none, z-index: 1
+Color:                 #C8B89A at low opacity — warm, matches the coffee brown base
+Reference:             Premium notebook cover texture. Refined. Never rough or noisy.
+```
+
+### Interaction System — Tactile UI
+```
+Philosophy:            Every interactive element must feel pressable and alive. No flat clicks.
+
+Buttons (primary):
+  Resting:             coral fill, subtle inner shadow, 1px border top highlight
+  Hover:               scale(1.03), brightness +8%, box-shadow glow in coral at 25% opacity
+  Active/press:        scale(0.97), shadow collapses — feels physically pressed
+  Transition:          all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) — slight spring
+
+Buttons (secondary/ghost):
+  Hover:               border brightens to border-emphasis, background tints to surface2
+  Active:              scale(0.97)
+
+Cards:
+  Hover:               translateY(-2px) scale(1.015), shadow deepens, border brightens
+  Transition:          all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)
+
+Links/icon buttons:
+  Hover:               color brightens to text-primary, scale(1.05)
+
+Focus states:          Always visible — teal outline 2px, offset 2px. Never remove focus rings.
+No emojis:             EVER. Use inline SVG icons or geometric unicode symbols only.
+```
+
+### Icons — SVG Only
+```
+Rule:                  No emojis. No icon libraries (no FontAwesome, no Heroicons).
+                       Build all icons as minimal inline SVG — 2–4 paths max, geometric.
+Style:                 Flat, 1–2 color, stroke-based (not filled). strokeWidth: 1.5px.
+Size:                  16px default, 20px for nav, 12px for labels
+Colors:                Use accent colors per Flow category, or text-secondary for neutral icons
+Examples:
+  Health:              Simple heartbeat line SVG
+  Nutrition:           Minimal fork/plate geometry
+  Money:               Simple upward trend line
+  Reading:             Open book — two diagonal lines
+  Music:               Single music note — stem + flag
+  Brain Dump:          Pencil tip SVG — 3 lines
+  Nav/close/add:       Pure geometric — X, +, →, ←
 ```
 
 ### Component Rules
-- Buttons: filled (coral accent) for primary, ghost (border only) for secondary. No rounded pill buttons on desktop.
-- Cards: `background: surface`, `border: 1px solid border-subtle`, `border-radius: 14px`
-- Inputs: dark background, subtle border, teal focus ring
-- Charts: always use the chart color array in order. No gradients on bars — solid fills at 80% opacity.
-- Empty states: always show an icon + one line of context, never just blank space
-- Loading states: skeleton loaders, never spinners
+```
+Buttons:     Filled coral (primary), ghost border (secondary). No pill buttons on desktop.
+             Both get full interaction system treatment above.
+Cards:       surface bg + linen texture + border-subtle + 12px radius + depth shadow
+             Hover: lift + scale + shadow deepen
+Inputs:      Dark bg, border-subtle, teal focus ring (2px glow), DM Sans font
+Charts:      Chart color array in order. Solid fills 80% opacity. No bar gradients.
+             Chart canvas has subtle grid lines at 10% opacity in border color.
+Empty:       Always icon (SVG) + one line — never blank space
+Loading:     Skeleton loaders only — never spinners. Skeleton uses surface2 + shimmer animation.
+Layout:      3–4 column grids on desktop. Dense. Full width up to 1200px max.
+```
+
+### Dynamic Doodle System
+```
+Concept:     Background SVG art layer that reflects the user's actual logged life.
+             Purely decorative — line art only, low opacity, never interferes with content.
+             This is a detail feature — quality over quantity. Subtle but high craft.
+
+Placement:
+  Global bg:           All Flow doodles combined, randomized positions, 4–7% opacity
+  Flow pages:          Only that Flow's doodle set, higher opacity (7–10%), more dense
+
+Rendering:
+  - SVG elements absolutely positioned in a fixed background layer
+  - Randomized position, rotation (±15°), scale (0.8–1.2x) per session
+  - Never overlap main content areas — respect content z-index
+  - Fade in on page load: opacity transition 1.5s ease
+
+Art style:
+  - Thin single-stroke line art — strokeWidth 1–1.5px
+  - No fills. No color. Monochrome #C8B89A only.
+  - Hand-drawn aesthetic — slight path wobble, not perfectly geometric
+  - Think: architect's sketch pad, not clip art
+
+Doodle library — by Flow/category:
+
+SPORTS FLOW:
+  Basketball:    Court diagram (key + arc), ball cross-section circles, player silhouette
+  Cricket:       Wicket stumps, bat outline, pitch rectangle
+  Soccer:        Goal post, ball pentagon pattern, field arc
+  Table Tennis:  Table outline (top-down), paddle silhouette, ball trajectory arc
+  Pool/Billiards: Table outline, cue stick, triangle rack, ball cluster
+  Swimming:      Lane lines, swimmer silhouette mid-stroke, wave form
+  Hiking:        Mountain ridge line, trail path, compass rose, elevation profile
+
+HEALTH FLOW:
+  Gym:           Barbell with plates, dumbbell, pull-up bar, kettlebell silhouette
+  General:       Heartbeat/ECG line, simple human figure in motion
+
+MUSIC FLOW:
+  General:       Single music note, staff lines (5 lines), vinyl record circles
+  Post Malone:   Star face tattoo dots (abstract), microphone
+  Khalid:        Microphone silhouette, equalizer bars
+  Morgan Wallen: Guitar outline (country aesthetic), hat silhouette
+  Shawn Mendes:  Acoustic guitar outline, single note
+  Arijit Singh:  Sitar outline, treble clef
+  Bollywood:     Film strip outline, classical note patterns
+  Tate McRae/Taylor Swift: Piano keys strip, treble clef, star scatter
+  Myles Smith/Alex Warren/Shaboozy: Microphone, headphone outline
+  Lyrics:        Handwritten lyric fragments in Caveat/Kalam font, varying sizes
+                 Placed at low opacity, rotated slightly, scattered across background
+
+READING FLOW:
+  General:       Open book outline, bookmark, reading glasses
+  Rich Dad Poor Dad: Coin stack, simple house outline, $ symbol (geometric)
+  The Go-Giver:  Handshake outline, upward arrow
+  Psychology of Money: Simple graph line, brain outline
+  Self-improvement: Upward staircase, simple target/bullseye
+  Non-fiction:   Stacked books side view
+
+PERSONAL PROJECTS:
+  Painting/Art:  Canvas on easel outline, paintbrush, palette circles
+  Sketching:     Pencil outline, loose sketch marks
+
+PEOPLE FLOW:
+  General:       Simple connected node graph (social network), two figure silhouettes
+
+TRAVEL (from journal/notes):
+  Landmarks:     Eiffel Tower outline, Colosseum arc, Burj Khalifa, Empire State (detect from entries)
+  General:       Compass rose, map pin, airplane silhouette, passport stamp circle
+
+PETS:
+  Dog:           Simple dog silhouette — sitting pose
+  Cat:           Simple cat silhouette — seated
+
+SHOWS/MOVIES/GAMES (from journal/people notes):
+  General:       Film clapperboard, game controller outline, TV/screen outline
+  Quotes:        Handwritten quote fragments in Caveat font, scattered, very low opacity
+
+Implementation notes:
+  - Doodle set is determined by scanning recent Flow entries (last 30 days)
+  - If no relevant entries exist, fall back to generic geometric construction lines
+  - Library stored in /lib/doodles/ as individual SVG path strings
+  - Background component: /components/ui/DoodleBackground.tsx
+  - Accepts prop: activeFlows[] — array of flow names with recent activity
+  - Re-renders on route change to show relevant doodles per page
+  - Performance: SVGs are static strings, no animation, minimal DOM nodes
+```
 
 ---
 
