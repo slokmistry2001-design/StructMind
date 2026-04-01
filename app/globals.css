@@ -330,4 +330,6 @@
 @media (max-width: 767px) {
   .desktop-sidebar { display: none !important; }
   .mobile-topbar  { display: flex !important; }
+  /* Push content below the fixed 52px mobile top bar */
+  .mobile-main { padding-top: calc(52px + var(--padding-mobile)) !important; }
 }
