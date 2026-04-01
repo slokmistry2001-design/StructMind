@@ -1,107 +1,77 @@
 # context.md — StructMind Session Memory
 > Single overwrite file. Updated at end of every chat session with latest state.
-> Keeps Claude token-efficient by condensing all prior session knowledge.
-> Last updated: March 2026
+> Last updated: April 2026
 
 ---
 
 ## CURRENT BUILD STATE
 
-**Phase:** 0 complete — planning, design system, schema, reference files all finalized
-**Next phase:** Phase 1 — Supabase setup + auth + basic routing (IN PROGRESS in Claude Code)
-**Codebase status:** Phase 1 actively being built by Claude Code. Node.js ✓, Homebrew ✓, Claude Code ✓, Supabase project created ✓
-**Claude Code status:** Running Phase 1. Check Claude Code terminal for current status before starting next session.
+**Phase:** 2 complete — app shell, design system, SVG icons, base components
+**Next phase:** Phase 3 — Brain Dump input + Claude API parser
+**Last commit:** 1dd131a
+**Codebase status:** Running locally at localhost:3000. Build passes (16 routes, 0 errors).
 
 ---
 
-## WHAT'S BEEN DECIDED THIS SESSION
+## WHAT WAS COMPLETED (Phase 1 + 2)
 
-### Design System (all LOCKED)
-1. Background: deep coffee brown #1A1208 + gradient + fine 22px notebook grid (3–4% opacity) + dynamic doodle layer
-2. Card surfaces: linen/fabric texture via SVG feTurbulence, 6–8% opacity — refined, premium
-3. Depth: real directional shadows per elevation tier — cards visibly lift off background
-4. Interactions: tactile — buttons scale(1.03) + glow on hover, scale(0.97) on press, spring cubic-bezier
-5. Icons: SVG only — flat, 2-path stroke-based, 1.5px stroke. No emoji. No icon libraries. Ever.
-6. Typography: Cormorant Garamond (display) + DM Sans (body) + DM Mono (labels) + Caveat (doodle handwriting). Inter banned.
-7. Layout: dense, GoodNotes-inspired, no wasted space, 3–4 column grids on desktop
-8. Dynamic doodle background: global + more intense on individual Flow pages
+### Phase 1 (commit f95b6ab)
+- Next.js 14 App Router + Tailwind CSS v4 initialized
+- Supabase @supabase/ssr — browser client, server client, middleware
+- Auth middleware: unauthenticated → /login, authenticated → /
+- Login page (/login) + Signup page (/signup)
+- All 10 Flow routes stubbed: /flow/health, sports, nutrition, reading, music, academic, work, projects, people, money
+- .env.local with Supabase credentials (gitignored)
 
-### Dynamic Doodle System (DECIDED)
-- Placement: global background (all Flows combined) + more intense on individual Flow pages
-- Art style: single-stroke SVG line art, #C8B89A only, no fills, hand-drawn feel
-- Opacity: 4–7% global, 7–10% on Flow pages
-- Component: DoodleBackground.tsx in /components/ui/
-- Doodle library: Basketball, Cricket, Soccer, Table Tennis, Pool, Swimming, Hiking, Gym, Music (per artist + lyrics), Reading (per book genre), Painting, Travel landmarks, Pets, Shows/Movies/Games
-- Slok's specific activities logged: basketball, cricket, soccer, table tennis, pool, swimming, hiking
-- Slok's music: Post Malone, Khalid, Morgan Wallen, Shawn Mendes, Arijit Singh, Bollywood, Tate McRae, Taylor Swift, Alex Warren, Myles Smith, Shaboozy
-- Slok's books: Rich Dad Poor Dad, The Go-Giver, Crucial Conversations, The Hard Thing About Hard Things, Psychology of Money
-- Other doodle categories: show/movie/game quotes, painting/sketching art, travel landmarks, pets
-
-### Branding
-- Branding + logo MD file to be created in a future session
+### Phase 2 (commits db879cc → 1dd131a)
+- Typography: Cormorant Garamond (headings) + DM Sans (body) + DM Mono (labels). Inter banned.
+- All emoji removed — 15 SVG icon components in components/ui/Icons.tsx
+- Card depth: directional box-shadow, linen horizontal-grain texture, hover lift translateY(-2px) scale(1.015)
+- Tactile interactions: spring cubic-bezier(0.34,1.56,0.64,1), btn scale(1.03) hover + coral glow, scale(0.97) press
+- DoodleBackground.tsx: 8 detailed SVG doodles (basketball court, barbell, cricket, music staff, books, compass rose, vinyl record, mountain). Currently hidden (if true return null) — restore in final phase.
+- Sidebar: SM wordmark, SVG nav icons, coral active state, DM Mono username
+- TopBar.tsx: desktop sticky header — page title, Brain Dump button (disabled), user avatar initial. Hidden on mobile.
+- Mobile fix: .mobile-main adds paddingTop: calc(52px + 20px) to clear fixed top bar
+- Dashboard: 5-col desktop / 3-col tablet / 2-col mobile Flow grid, 8px gaps
+- 22px notebook grid at 3.5% opacity
+- CLAUDE.md replaced with lean version
+- 3 workflow skills created: plan-feature, build-feature, resume-build
 
 ---
 
-## PROJECT FILES — UPLOAD ALL TO CLAUDE.AI PROJECT
+## TECH NOTES (critical for next session)
 
-| File | Status |
-|------|--------|
-| StructMind_CLAUDE.md | Updated — full design system, doodles, interactions, typography |
-| references.md | Updated — locked tokens, tech docs, design inspo |
-| decisions-log.md | Updated — all new decisions logged |
-| context.md | This file |
-
----
-
-## WHAT CLAUDE SHOULD KNOW EVERY SESSION
-
-**About Slok:**
-- Clinical & Operations Manager, Seva Medcare (TX + OK pain clinics)
-- Executive MHA, GWU (in progress)
-- Building FWIU content brand in parallel
-- Direct communicator — no fluff
-- Cares deeply about design quality — premium or nothing
-- Domain: fwiunderstand.com (FWIU landing page, future)
-
-**About StructMind:**
-- Personal life OS — AI brain dump → structured data across 10 Flows
-- Tagline: From Scramble to Structure
-- Personal use first, sellable product second
-- Stack: Next.js 14 + Tailwind + Supabase + Claude API + Vercel
-- Mobile first (iPhone), desktop second (Mac)
-
-**Standing rules:**
-- Read all 4 project files before answering
-- Never re-question LOCKED decisions
-- Consult docs.anthropic.com, supabase.com/docs, nextjs.org/docs as needed
-- Token-efficient — don't re-explain what's already in the files
+- Tailwind v4 is installed — use `@import "tailwindcss"` not `@tailwind base/components/utilities`
+- Google Fonts `@import url(...)` must come BEFORE `@import "tailwindcss"` in globals.css
+- next.config must be `.mjs` not `.ts` (Next.js 14 limitation)
+- Supabase project ref: dfhzfltbhxesmjakxxqi
+- CSS variables: --bg-base, --surface, --surface-elevated, --border-subtle, --border-emphasis, --accent-coral, etc. defined in globals.css :root
+- All CSS component classes (.card, .btn-primary, .btn-ghost, .input, .label, .nav-item) defined in globals.css @layer components
 
 ---
 
-## OPEN QUESTIONS
-- Brain Dump confirmation screen exact design
-- Streak calculation logic (calendar days vs rolling 24hrs)
-- People Flow — auto-log only or manual add too?
+## OPEN DECISIONS
+- Brain Dump confirmation screen exact design (needed before Phase 3)
+- Streak calculation — calendar days or rolling 24hrs?
+- People Flow — auto-log from Brain Dump only, or manual add too?
 - Branding + logo — future session
 
 ---
 
-## NEXT TASK FOR CLAUDE CODE
+## NEXT TASK — PHASE 3
 
-First check if Phase 1 is complete. If done, verify login/signup works, Supabase auth redirects correctly, 10 Flow routes stubbed, CSS variables in globals.css, committed to git.
+Read CLAUDE.md → read skills/plan-feature/SKILL.md → plan Phase 3.
 
-If Phase 1 complete, paste this for Phase 2:
+Phase 3 goal: Brain Dump input + Claude API parser
 
-Read CLAUDE.md, context.md, references.md. Task: Phase 2 — App shell, nav, layout, full design system.
+Key requirements:
+- Floating Brain Dump button accessible from any screen (FAB on mobile, top bar button on desktop)
+- Full-screen or modal input — large textarea, submit button
+- POST to /api/brain-dump — calls Claude API (claude-sonnet-4-20250514), returns JSON
+- Confirmation screen — shows what was detected per Flow, user confirms or edits
+- On confirm — saves parsed data to correct Supabase tables simultaneously
+- System prompt lives in /lib/prompts/brainDumpParser.ts
+- Parser returns valid JSON only — no prose
+- People mentioned by name auto-log to People Flow
 
-1. Sidebar nav — 10 Flow links, SVG icons (no emoji), active states
-2. Top bar — app name, brain dump trigger, user avatar
-3. Full design system in globals.css — CSS variables, 22px grid, linen texture mixin, shadow tiers, Google Fonts (Cormorant Garamond + DM Sans + DM Mono + Caveat)
-4. DoodleBackground.tsx in /components/ui/ — accepts activeFlows[], SVG art at 4-7% opacity, fixed behind content
-5. Base Card component — linen texture + depth shadow + hover lift interaction
-6. Base Button component — primary (coral) + secondary (ghost), full interaction system
-7. All 10 Flow pages stubbed with empty state (SVG icon + one line, no emoji)
-8. Test at 375px mobile and desktop
-9. Commit: "Phase 2 complete — app shell + design system + base components"
-
-Rules: mobile first, SVG icons only, no emoji, no Inter, commit when done.
+Before starting Phase 3: resolve Brain Dump confirmation screen design with Slok.
