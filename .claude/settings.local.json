@@ -16,7 +16,8 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(ipconfig getifaddr:*)",
-      "Bash(ls -lt /Users/slok/Desktop/Claude/structmind/*.md)"
+      "Bash(ls -lt /Users/slok/Desktop/Claude/structmind/*.md)",
+      "Bash(/dev/null -l)"
     ]
   }
 }

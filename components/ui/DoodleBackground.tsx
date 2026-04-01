@@ -133,6 +133,7 @@ const DOODLES = [
 ]
 
 export default function DoodleBackground() {
+  if (true) return null
   return (
     <div
       aria-hidden
