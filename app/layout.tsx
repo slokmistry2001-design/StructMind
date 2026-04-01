@@ -6,11 +6,7 @@ export const metadata: Metadata = {
   description: 'Your personal life OS. AI brain dump → structured data.',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>{children}</body>

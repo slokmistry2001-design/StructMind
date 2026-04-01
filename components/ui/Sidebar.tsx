@@ -5,18 +5,23 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
+import {
+  IconDashboard, IconHealth, IconSports, IconNutrition, IconReading,
+  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
+  IconSignOut, IconMenu, IconClose,
+} from './Icons'
 
 const FLOWS = [
-  { name: 'Health',    path: '/flow/health',    icon: '❤️' },
-  { name: 'Sports',    path: '/flow/sports',    icon: '🏀' },
-  { name: 'Nutrition', path: '/flow/nutrition', icon: '🥗' },
-  { name: 'Reading',   path: '/flow/reading',   icon: '📚' },
-  { name: 'Music',     path: '/flow/music',     icon: '🎵' },
-  { name: 'Academic',  path: '/flow/academic',  icon: '🎓' },
-  { name: 'Work',      path: '/flow/work',      icon: '💼' },
-  { name: 'Projects',  path: '/flow/projects',  icon: '🚀' },
-  { name: 'People',    path: '/flow/people',    icon: '👥' },
-  { name: 'Money',     path: '/flow/money',     icon: '💰' },
+  { name: 'Health',    path: '/flow/health',    Icon: IconHealth    },
+  { name: 'Sports',    path: '/flow/sports',    Icon: IconSports    },
+  { name: 'Nutrition', path: '/flow/nutrition', Icon: IconNutrition },
+  { name: 'Reading',   path: '/flow/reading',   Icon: IconReading   },
+  { name: 'Music',     path: '/flow/music',     Icon: IconMusic     },
+  { name: 'Academic',  path: '/flow/academic',  Icon: IconAcademic  },
+  { name: 'Work',      path: '/flow/work',      Icon: IconWork      },
+  { name: 'Projects',  path: '/flow/projects',  Icon: IconProjects  },
+  { name: 'People',    path: '/flow/people',    Icon: IconPeople    },
+  { name: 'Money',     path: '/flow/money',     Icon: IconMoney     },
 ]
 
 export default function Sidebar({ user }: { user: User }) {
@@ -31,139 +36,142 @@ export default function Sidebar({ user }: { user: User }) {
     router.refresh()
   }
 
-  const displayName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'You'
+  // First word of full_name, or email prefix
+  const fullName = user.user_metadata?.full_name || ''
+  const displayName = fullName.split(' ')[0] || user.email?.split('@')[0] || 'You'
 
-  const SidebarContent = () => (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        padding: '20px 12px',
-        gap: '4px',
-      }}
-    >
-      {/* Logo */}
-      <Link
-        href="/"
-        style={{ textDecoration: 'none' }}
-        onClick={() => setMobileOpen(false)}
+  function SidebarContent() {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          padding: '16px 8px',
+          gap: '2px',
+        }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            padding: '8px 12px',
-            marginBottom: '8px',
-          }}
+        {/* Wordmark */}
+        <Link
+          href="/"
+          style={{ textDecoration: 'none' }}
+          onClick={() => setMobileOpen(false)}
         >
           <div
             style={{
-              width: '32px',
-              height: '32px',
-              background: 'var(--accent-coral)',
-              borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
+              gap: '8px',
+              padding: '8px 10px',
+              marginBottom: '12px',
             }}
           >
-            <span style={{ color: '#fff', fontWeight: 600, fontSize: '1rem' }}>S</span>
+            <div
+              style={{
+                width: '28px',
+                height: '28px',
+                background: 'var(--accent-coral)',
+                borderRadius: '6px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                boxShadow: '0 2px 6px rgba(196,97,74,0.35)',
+              }}
+            >
+              <span
+                style={{
+                  color: '#fff',
+                  fontFamily: 'DM Mono, monospace',
+                  fontWeight: 500,
+                  fontSize: '0.6875rem',
+                  letterSpacing: '0.02em',
+                }}
+              >
+                SM
+              </span>
+            </div>
+            <span
+              style={{
+                color: 'var(--text-primary)',
+                fontFamily: 'Cormorant Garamond, serif',
+                fontWeight: 500,
+                fontSize: '1.0625rem',
+                letterSpacing: '0.01em',
+              }}
+            >
+              StructMind
+            </span>
           </div>
-          <span
+        </Link>
+
+        {/* Dashboard */}
+        <Link
+          href="/"
+          className={`nav-item${pathname === '/' ? ' active' : ''}`}
+          onClick={() => setMobileOpen(false)}
+          style={{ textDecoration: 'none' }}
+        >
+          <IconDashboard size={15} color="currentColor" />
+          <span>Dashboard</span>
+        </Link>
+
+        {/* Divider */}
+        <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '8px 10px 6px' }} />
+
+        {/* Flows section */}
+        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px' }}>
+          Flows
+        </p>
+
+        {FLOWS.map(({ name, path, Icon }) => {
+          const isActive = pathname === path
+          return (
+            <Link
+              key={path}
+              href={path}
+              className={`nav-item${isActive ? ' active' : ''}`}
+              onClick={() => setMobileOpen(false)}
+              style={{ textDecoration: 'none' }}
+            >
+              <Icon size={15} color="currentColor" />
+              <span>{name}</span>
+            </Link>
+          )
+        })}
+
+        {/* Spacer */}
+        <div style={{ flex: 1 }} />
+
+        {/* Divider */}
+        <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '6px 10px 8px' }} />
+
+        {/* User + sign out */}
+        <div style={{ padding: '0 10px' }}>
+          <p
             style={{
-              color: 'var(--text-primary)',
-              fontWeight: 500,
-              fontSize: '1rem',
+              fontFamily: 'DM Mono, monospace',
+              color: 'var(--text-tertiary)',
+              fontSize: '0.625rem',
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              marginBottom: '6px',
             }}
           >
-            StructMind
-          </span>
-        </div>
-      </Link>
-
-      {/* Home */}
-      <Link
-        href="/"
-        className={`nav-item${pathname === '/' ? ' active' : ''}`}
-        onClick={() => setMobileOpen(false)}
-        style={{ textDecoration: 'none' }}
-      >
-        <span style={{ fontSize: '1rem' }}>🏠</span>
-        <span>Dashboard</span>
-      </Link>
-
-      {/* Divider */}
-      <div
-        style={{
-          height: '1px',
-          background: 'var(--border-subtle)',
-          margin: '8px 12px',
-        }}
-      />
-
-      {/* Flows label */}
-      <p
-        style={{
-          color: 'var(--text-tertiary)',
-          fontSize: '0.6875rem',
-          fontWeight: 500,
-          textTransform: 'uppercase',
-          letterSpacing: '0.08em',
-          padding: '0 12px',
-          marginBottom: '4px',
-        }}
-      >
-        Flows
-      </p>
-
-      {/* Flow nav items */}
-      {FLOWS.map((flow) => {
-        const isActive = pathname === flow.path
-        return (
-          <Link
-            key={flow.path}
-            href={flow.path}
-            className={`nav-item${isActive ? ' active' : ''}`}
-            onClick={() => setMobileOpen(false)}
-            style={{ textDecoration: 'none' }}
+            {displayName}
+          </p>
+          <button
+            onClick={handleLogout}
+            className="nav-item"
+            style={{ paddingLeft: 0 }}
           >
-            <span style={{ fontSize: '1rem' }}>{flow.icon}</span>
-            <span>{flow.name}</span>
-          </Link>
-        )
-      })}
-
-      {/* Spacer */}
-      <div style={{ flex: 1 }} />
-
-      {/* Divider */}
-      <div
-        style={{
-          height: '1px',
-          background: 'var(--border-subtle)',
-          margin: '8px 12px',
-        }}
-      />
-
-      {/* User + logout */}
-      <div style={{ padding: '4px 12px 0' }}>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem', marginBottom: '8px' }}>
-          {displayName}
-        </p>
-        <button
-          onClick={handleLogout}
-          className="nav-item"
-          style={{ color: 'var(--text-tertiary)', fontSize: '0.8125rem' }}
-        >
-          <span style={{ fontSize: '1rem' }}>→</span>
-          <span>Sign out</span>
-        </button>
+            <IconSignOut size={14} color="currentColor" />
+            <span>Sign out</span>
+          </button>
+        </div>
       </div>
-    </div>
-  )
+    )
+  }
 
   return (
     <>
@@ -175,7 +183,7 @@ export default function Sidebar({ user }: { user: User }) {
           top: 0,
           left: 0,
           right: 0,
-          height: '56px',
+          height: '52px',
           background: 'var(--surface)',
           borderBottom: '1px solid var(--border-subtle)',
           alignItems: 'center',
@@ -185,7 +193,31 @@ export default function Sidebar({ user }: { user: User }) {
         }}
         className="mobile-topbar"
       >
-        <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>StructMind</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div
+            style={{
+              width: '24px',
+              height: '24px',
+              background: 'var(--accent-coral)',
+              borderRadius: '5px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <span style={{ color: '#fff', fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', fontWeight: 500 }}>SM</span>
+          </div>
+          <span
+            style={{
+              color: 'var(--text-primary)',
+              fontFamily: 'Cormorant Garamond, serif',
+              fontWeight: 500,
+              fontSize: '1rem',
+            }}
+          >
+            StructMind
+          </span>
+        </div>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           style={{
@@ -193,7 +225,6 @@ export default function Sidebar({ user }: { user: User }) {
             border: 'none',
             color: 'var(--text-primary)',
             cursor: 'pointer',
-            fontSize: '1.25rem',
             padding: '8px',
             minHeight: '44px',
             minWidth: '44px',
@@ -201,15 +232,16 @@ export default function Sidebar({ user }: { user: User }) {
             alignItems: 'center',
             justifyContent: 'center',
           }}
+          aria-label="Toggle menu"
         >
-          {mobileOpen ? '✕' : '☰'}
+          {mobileOpen ? <IconClose size={18} color="currentColor" /> : <IconMenu size={18} color="currentColor" />}
         </button>
       </div>
 
       {/* Desktop sidebar */}
       <aside
         style={{
-          width: '220px',
+          width: '210px',
           flexShrink: 0,
           background: 'var(--surface)',
           borderRight: '1px solid var(--border-subtle)',
@@ -217,13 +249,15 @@ export default function Sidebar({ user }: { user: User }) {
           position: 'sticky',
           top: 0,
           overflowY: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
         }}
         className="desktop-sidebar"
       >
         <SidebarContent />
       </aside>
 
-      {/* Mobile drawer overlay */}
+      {/* Mobile overlay */}
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
@@ -241,10 +275,10 @@ export default function Sidebar({ user }: { user: User }) {
       <aside
         style={{
           position: 'fixed',
-          left: mobileOpen ? 0 : '-260px',
+          left: mobileOpen ? 0 : '-220px',
           top: 0,
           bottom: 0,
-          width: '260px',
+          width: '220px',
           background: 'var(--surface)',
           borderRight: '1px solid var(--border-subtle)',
           zIndex: 45,
@@ -255,20 +289,6 @@ export default function Sidebar({ user }: { user: User }) {
       >
         <SidebarContent />
       </aside>
-
-      <style>{`
-        @media (max-width: 767px) {
-          .desktop-sidebar { display: none !important; }
-          .mobile-topbar { display: flex !important; }
-        }
-        @media (min-width: 768px) {
-          .mobile-sidebar { display: none !important; }
-          .mobile-overlay { display: none !important; }
-        }
-        @media (min-width: 768px) {
-          .md-padding { padding: var(--padding-desktop) !important; }
-        }
-      `}</style>
     </>
   )
 }

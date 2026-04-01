@@ -1,22 +1,25 @@
 import { createClient } from '@/lib/supabase/server'
+import { FLOW_ICONS, IconChart, IconPencil } from '@/components/ui/Icons'
 
 const FLOWS = [
-  { name: 'Health',    path: '/flow/health',    icon: '❤️',  accent: '#C4614A' },
-  { name: 'Sports',    path: '/flow/sports',    icon: '🏀',  accent: '#B8893A' },
-  { name: 'Nutrition', path: '/flow/nutrition', icon: '🥗',  accent: '#3D9E8C' },
-  { name: 'Reading',   path: '/flow/reading',   icon: '📚',  accent: '#4BA8B8' },
-  { name: 'Music',     path: '/flow/music',     icon: '🎵',  accent: '#8B6DB8' },
-  { name: 'Academic',  path: '/flow/academic',  icon: '🎓',  accent: '#4BA8B8' },
-  { name: 'Work',      path: '/flow/work',      icon: '💼',  accent: '#8A8990' },
-  { name: 'Projects',  path: '/flow/projects',  icon: '🚀',  accent: '#C4614A' },
-  { name: 'People',    path: '/flow/people',    icon: '👥',  accent: '#3D9E8C' },
-  { name: 'Money',     path: '/flow/money',     icon: '💰',  accent: '#6A9E52' },
+  { name: 'Health',    path: '/flow/health',    key: 'health',    accent: '#C4614A' },
+  { name: 'Sports',    path: '/flow/sports',    key: 'sports',    accent: '#B8893A' },
+  { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', accent: '#3D9E8C' },
+  { name: 'Reading',   path: '/flow/reading',   key: 'reading',   accent: '#4BA8B8' },
+  { name: 'Music',     path: '/flow/music',     key: 'music',     accent: '#8B6DB8' },
+  { name: 'Academic',  path: '/flow/academic',  key: 'academic',  accent: '#4BA8B8' },
+  { name: 'Work',      path: '/flow/work',      key: 'work',      accent: '#8A8990' },
+  { name: 'Projects',  path: '/flow/projects',  key: 'projects',  accent: '#C4614A' },
+  { name: 'People',    path: '/flow/people',    key: 'people',    accent: '#3D9E8C' },
+  { name: 'Money',     path: '/flow/money',     key: 'money',     accent: '#6A9E52' },
 ]
 
 export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  const displayName = user?.user_metadata?.full_name?.split(' ')[0] || 'there'
+
+  const fullName = user?.user_metadata?.full_name || ''
+  const firstName = fullName.split(' ')[0] || user?.email?.split('@')[0] || 'there'
 
   const today = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -25,35 +28,32 @@ export default async function DashboardPage() {
   })
 
   return (
-    <div style={{ maxWidth: '900px' }}>
+    <div style={{ maxWidth: '1100px' }}>
+
       {/* Header */}
-      <div style={{ marginBottom: '32px' }}>
-        <p style={{ color: 'var(--text-tertiary)', fontSize: '0.875rem', marginBottom: '4px' }}>
+      <div style={{ marginBottom: '24px' }}>
+        <p className="mono" style={{ color: 'var(--text-tertiary)', marginBottom: '6px' }}>
           {today}
         </p>
         <h1
           style={{
             color: 'var(--text-primary)',
-            fontSize: '1.625rem',
+            fontSize: 'clamp(1.5rem, 3vw, 2rem)',
             fontWeight: 500,
-            marginBottom: '8px',
+            marginBottom: '4px',
           }}
         >
-          Hey {displayName} 👋
+          Hey {firstName}
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
           Ready to structure your day?
         </p>
       </div>
 
       {/* Brain Dump CTA */}
       <div
-        className="card"
-        style={{
-          marginBottom: '32px',
-          borderColor: 'var(--border-emphasis)',
-          background: 'var(--surface-elevated)',
-        }}
+        className="card-elevated"
+        style={{ marginBottom: '24px' }}
       >
         <div
           style={{
@@ -64,23 +64,34 @@ export default async function DashboardPage() {
             flexWrap: 'wrap',
           }}
         >
-          <div>
-            <p
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div
               style={{
-                color: 'var(--text-primary)',
-                fontWeight: 500,
-                marginBottom: '4px',
+                width: '36px',
+                height: '36px',
+                background: 'rgba(196,97,74,0.12)',
+                border: '1px solid rgba(196,97,74,0.25)',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
-              Brain Dump
-            </p>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-              Type anything — AI routes it to the right Flows automatically.
-            </p>
+              <IconPencil size={16} color="var(--accent-coral)" />
+            </div>
+            <div>
+              <p style={{ color: 'var(--text-primary)', fontWeight: 500, fontSize: '0.9375rem', marginBottom: '2px' }}>
+                Brain Dump
+              </p>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem' }}>
+                Type anything — AI routes it to the right Flows.
+              </p>
+            </div>
           </div>
           <button
             className="btn-primary"
-            style={{ width: 'auto', minWidth: '140px' }}
+            style={{ width: 'auto', minWidth: '120px' }}
             disabled
           >
             Coming soon
@@ -89,32 +100,21 @@ export default async function DashboardPage() {
       </div>
 
       {/* Today's Summary */}
-      <div style={{ marginBottom: '24px' }}>
-        <h2
-          style={{
-            color: 'var(--text-secondary)',
-            fontSize: '0.6875rem',
-            fontWeight: 500,
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            marginBottom: '12px',
-          }}
-        >
-          Today&apos;s Summary
-        </h2>
+      <div style={{ marginBottom: '20px' }}>
+        <p className="section-label" style={{ marginBottom: '10px' }}>Today&apos;s Summary</p>
         <div
           className="card"
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '100px',
+            minHeight: '88px',
             flexDirection: 'column',
-            gap: '8px',
+            gap: '6px',
           }}
         >
-          <span style={{ fontSize: '1.5rem', opacity: 0.4 }}>📊</span>
-          <p style={{ color: 'var(--text-tertiary)', fontSize: '0.875rem' }}>
+          <IconChart size={22} color="var(--text-tertiary)" />
+          <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8125rem' }}>
             No entries yet today
           </p>
         </div>
@@ -122,73 +122,70 @@ export default async function DashboardPage() {
 
       {/* Flows grid */}
       <div>
-        <h2
-          style={{
-            color: 'var(--text-secondary)',
-            fontSize: '0.6875rem',
-            fontWeight: 500,
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            marginBottom: '12px',
-          }}
-        >
-          All Flows
-        </h2>
+        <p className="section-label" style={{ marginBottom: '10px' }}>All Flows</p>
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: 'var(--gap-cards)',
           }}
+          className="flows-grid"
         >
-          {FLOWS.map((flow) => (
-            <a
-              key={flow.path}
-              href={flow.path}
-              style={{ textDecoration: 'none' }}
-            >
-              <div
-                className="card"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.15s ease',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--border-emphasis)'
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--border-subtle)'
-                }}
+          {FLOWS.map((flow) => {
+            const Icon = FLOW_ICONS[flow.key]
+            return (
+              <a
+                key={flow.path}
+                href={flow.path}
+                style={{ textDecoration: 'none' }}
               >
                 <div
+                  className="card flow-card"
                   style={{
-                    width: '36px',
-                    height: '36px',
-                    background: `${flow.accent}20`,
-                    border: `1px solid ${flow.accent}40`,
-                    borderRadius: '8px',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '1rem',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    cursor: 'pointer',
                   }}
                 >
-                  {flow.icon}
+                  <div
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      background: `${flow.accent}18`,
+                      border: `1px solid ${flow.accent}35`,
+                      borderRadius: '7px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Icon size={15} color={flow.accent} />
+                  </div>
+                  <div>
+                    <p style={{ color: 'var(--text-primary)', fontWeight: 500, fontSize: '0.875rem', marginBottom: '2px' }}>
+                      {flow.name}
+                    </p>
+                    <p className="mono" style={{ color: 'var(--text-tertiary)', fontSize: '0.6875rem' }}>
+                      No entries
+                    </p>
+                  </div>
                 </div>
-                <p style={{ color: 'var(--text-primary)', fontWeight: 500, fontSize: '0.9375rem' }}>
-                  {flow.name}
-                </p>
-                <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8125rem' }}>
-                  No entries
-                </p>
-              </div>
-            </a>
-          ))}
+              </a>
+            )
+          })}
         </div>
       </div>
+
+      <style>{`
+        @media (min-width: 768px) {
+          .flows-grid { grid-template-columns: repeat(5, 1fr) !important; }
+        }
+        @media (max-width: 480px) {
+          .flows-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+      `}</style>
     </div>
   )
 }

@@ -1,0 +1,210 @@
+import React from 'react'
+
+interface IconProps {
+  size?: number
+  color?: string
+  strokeWidth?: number
+}
+
+const defaults = { size: 16, color: 'currentColor', strokeWidth: 1.5 }
+
+function base(props: IconProps) {
+  return { ...defaults, ...props }
+}
+
+export function IconHealth({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline
+        points="1,10 4,10 6,4 8,16 10,8 12,12 14,10 19,10"
+        stroke={p.color}
+        strokeWidth={p.strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function IconSports({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="8" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M10 2 C12 5, 12 8, 10 10 C8 12, 8 15, 10 18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <path d="M2 10 L18 10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconNutrition({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="5" y1="2" x2="5" y2="9" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="8" y1="2" x2="8" y2="9" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="11" y1="2" x2="11" y2="9" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <path d="M5 9 Q8 12 11 9" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="8" y1="11" x2="8" y2="18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconReading({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 16 L2 13 L2 4 L10 7 L10 16 Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+      <path d="M10 16 L18 13 L18 4 L10 7 L10 16 Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function IconMusic({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="3" x2="12" y2="13" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="12" y1="3" x2="18" y2="5" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <circle cx="10" cy="14" r="2.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+    </svg>
+  )
+}
+
+export function IconAcademic({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="10,3 19,8 10,13 1,8" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+      <path d="M5 10.5 L5 15 Q10 17 15 15 L15 10.5" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="19" y1="8" x2="19" y2="13" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconWork({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="7" width="16" height="11" rx="2" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M7 7 L7 5 Q7 3 10 3 Q13 3 13 5 L13 7" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="2" y1="12" x2="18" y2="12" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconProjects({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 2 L12 8 L10 14" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 2 L6 8 L8 14" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="10" cy="8" rx="4" ry="6" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M6 14 L5 17 L10 16 L15 17 L14 14" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function IconPeople({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="7" cy="6" r="3" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M1 18 Q1 13 7 13 Q13 13 13 18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <circle cx="14" cy="6" r="2.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M12 13 Q16 13 19 15" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconMoney({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="2,14 7,9 11,12 18,5" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="15,5 18,5 18,8" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function IconDashboard({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="7" height="7" rx="1.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <rect x="11" y="2" width="7" height="7" rx="1.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <rect x="2" y="11" width="7" height="7" rx="1.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <rect x="11" y="11" width="7" height="7" rx="1.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+    </svg>
+  )
+}
+
+export function IconPencil({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 17 L7 16 L16 7 L13 4 L4 13 L3 17 Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+      <line x1="13" y1="4" x2="16" y2="7" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconChart({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="2" y1="2" x2="2" y2="18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="2" y1="18" x2="18" y2="18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <rect x="5" y="10" width="3" height="8" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <rect x="10" y="6" width="3" height="12" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <rect x="15" y="13" width="3" height="5" stroke={p.color} strokeWidth={p.strokeWidth} />
+    </svg>
+  )
+}
+
+export function IconSignOut({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 3 L3 3 L3 17 L8 17" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="13,7 17,10 13,13" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="8" y1="10" x2="17" y2="10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconMenu({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="3" y1="6" x2="17" y2="6" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="3" y1="10" x2="17" y2="10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="3" y1="14" x2="17" y2="14" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconClose({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="4" y1="4" x2="16" y2="16" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="16" y1="4" x2="4" y2="16" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+// Map flow name → icon component
+export const FLOW_ICONS: Record<string, (props: IconProps) => React.ReactElement> = {
+  health:    IconHealth,
+  sports:    IconSports,
+  nutrition: IconNutrition,
+  reading:   IconReading,
+  music:     IconMusic,
+  academic:  IconAcademic,
+  work:      IconWork,
+  projects:  IconProjects,
+  people:    IconPeople,
+  money:     IconMoney,
+}

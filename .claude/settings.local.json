@@ -13,7 +13,10 @@
       "Bash(\"$dir/page.tsx\")",
       "Bash(npm run:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ipconfig getifaddr:*)",
+      "Bash(ls -lt /Users/slok/Desktop/Claude/structmind/*.md)"
     ]
   }
 }

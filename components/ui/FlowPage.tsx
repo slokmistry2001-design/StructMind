@@ -1,55 +1,71 @@
 import Link from 'next/link'
+import { FLOW_ICONS } from './Icons'
 
 interface FlowPageProps {
   name: string
-  icon: string
+  flowKey: string
   accent: string
   desc: string
 }
 
-export default function FlowPage({ name, icon, accent, desc }: FlowPageProps) {
+export default function FlowPage({ name, flowKey, accent, desc }: FlowPageProps) {
+  const Icon = FLOW_ICONS[flowKey]
+
   return (
-    <div style={{ maxWidth: '900px' }}>
-      <div style={{ marginBottom: '32px' }}>
+    <div style={{ maxWidth: '1100px' }}>
+      {/* Back + header */}
+      <div style={{ marginBottom: '24px' }}>
         <Link
           href="/"
           style={{
+            fontFamily: 'DM Mono, monospace',
             color: 'var(--text-tertiary)',
-            fontSize: '0.875rem',
+            fontSize: '0.6875rem',
+            letterSpacing: '0.06em',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '4px',
+            gap: '6px',
             marginBottom: '16px',
+            textTransform: 'uppercase',
           }}
         >
           ← Dashboard
         </Link>
+
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div
             style={{
-              width: '48px',
-              height: '48px',
-              background: `${accent}20`,
-              border: `1px solid ${accent}40`,
-              borderRadius: '12px',
+              width: '44px',
+              height: '44px',
+              background: `${accent}18`,
+              border: `1px solid ${accent}35`,
+              borderRadius: '10px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.375rem',
+              flexShrink: 0,
             }}
           >
-            {icon}
+            {Icon && <Icon size={20} color={accent} />}
           </div>
           <div>
-            <h1 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 500 }}>
+            <h1
+              style={{
+                color: 'var(--text-primary)',
+                fontSize: 'clamp(1.375rem, 2.5vw, 1.75rem)',
+                fontWeight: 500,
+                marginBottom: '3px',
+              }}
+            >
               {name} Flow
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>{desc}</p>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem' }}>{desc}</p>
           </div>
         </div>
       </div>
 
+      {/* Empty state */}
       <div
         className="card"
         style={{
@@ -57,13 +73,17 @@ export default function FlowPage({ name, icon, accent, desc }: FlowPageProps) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          minHeight: '200px',
-          gap: '10px',
+          minHeight: '180px',
+          gap: '8px',
           textAlign: 'center',
         }}
       >
-        <span style={{ fontSize: '2rem', opacity: 0.35 }}>{icon}</span>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem' }}>
+        {Icon && (
+          <div style={{ opacity: 0.3, marginBottom: '4px' }}>
+            <Icon size={28} color={accent} />
+          </div>
+        )}
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
           No {name.toLowerCase()} entries yet
         </p>
         <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8125rem' }}>
