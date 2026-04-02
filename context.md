@@ -6,9 +6,9 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 3B complete — prompt, route, and modal wiring all done
+**Phase:** 3B complete + Whisper mic upgrade done
 **Next task:** Phase 3C — confirmation screen (show parsed results, user confirms, save to Supabase)
-**Last commit:** ea2d8c1
+**Last commit:** c3dbdaa
 **Codebase status:** Running locally at localhost:3000. Build passes, 0 TypeScript errors.
 
 ---
@@ -79,6 +79,12 @@ To get the Mac's local IP: `ipconfig getifaddr en0`
 Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
 
 ---
+
+## MIC / VOICE — COMPLETE (Whisper)
+
+- `app/api/transcribe/route.ts` — POST endpoint: receives `audio` file via FormData, calls `whisper-1` via `openai` SDK, returns `{ transcript }`
+- `BrainDumpModal.tsx` mic button: MediaRecorder records audio (250ms chunks), silence detection via AudioContext AnalyserNode (stops after 30s avg < 5), sends blob to /api/transcribe on stop, appends transcript with `setText(prev => ...)`. Falls back to Web Speech API if mic denied or Whisper fails. `isTranscribing` state shows pulsing coral dot + blinking "Transcribing..." DM Mono label. Web Speech fallback uses `textRef` to avoid stale closures.
+- `openai` SDK installed (for Whisper). `OPENAI_API_KEY` needed in .env.local — not yet added (ask Slok).
 
 ## PHASE 3B — COMPLETE
 
