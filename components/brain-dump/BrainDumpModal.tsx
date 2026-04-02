@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import BrainDumpSkeleton from './BrainDumpSkeleton';
+import { IconMic } from '@/components/ui/Icons';
 
 interface BrainDumpModalProps {
   isOpen: boolean;
@@ -13,8 +14,97 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const [text, setText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
 
+  // Speech recognition
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
+  const isRecordingRef = useRef(false);
+  const baseTextRef = useRef('');
+  const [isRecording, setIsRecording] = useState(false);
+  const [speechSupported, setSpeechSupported] = useState(false);
+
+  useEffect(() => {
+    setSpeechSupported(
+      typeof window !== 'undefined' &&
+      ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+    );
+  }, []);
+
+  function startRecording() {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) return;
+
+    const recognition = new SR();
+    recognition.continuous = false;   // iOS Safari requires false
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    // Snapshot current text as the base before this voice session
+    baseTextRef.current = text;
+
+    recognition.onresult = (e: SpeechRecognitionEvent) => {
+      let sessionTranscript = '';
+      for (let i = 0; i < e.results.length; i++) {
+        sessionTranscript += e.results[i][0].transcript;
+      }
+      const base = baseTextRef.current;
+      const joined = base
+        ? base.trimEnd() + ' ' + sessionTranscript
+        : sessionTranscript;
+      setText(joined);
+
+      // Promote finals into base so next restart appends cleanly
+      let finals = '';
+      for (let i = 0; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finals += e.results[i][0].transcript;
+      }
+      if (finals) {
+        baseTextRef.current = base
+          ? base.trimEnd() + ' ' + finals
+          : finals;
+      }
+    };
+
+    recognition.onerror = (e: { error: string }) => {
+      if (e.error !== 'aborted' && e.error !== 'no-speech') {
+        isRecordingRef.current = false;
+        setIsRecording(false);
+      }
+    };
+
+    // iOS Safari stops on silence — restart automatically if still recording
+    recognition.onend = () => {
+      if (isRecordingRef.current) {
+        try { recognition.start(); } catch { /* already started */ }
+      } else {
+        recognitionRef.current = null;
+      }
+    };
+
+    recognitionRef.current = recognition;
+    isRecordingRef.current = true;
+    setIsRecording(true);
+    recognition.start();
+  }
+
+  function stopRecording() {
+    isRecordingRef.current = false;
+    setIsRecording(false);
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+  }
+
+  function handleMicToggle() {
+    if (isRecording) {
+      stopRecording();
+    } else {
+      startRecording();
+    }
+  }
+
   function handleSubmit() {
     if (!text.trim() || isProcessing) return;
+    if (isRecordingRef.current) stopRecording();
     setIsProcessing(true);
     console.log('[BrainDump] input:', text.trim());
     setTimeout(() => {
@@ -27,6 +117,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   // Reset state when modal closes
   useEffect(() => {
     if (!isOpen) {
+      if (isRecordingRef.current) stopRecording();
       setText('');
       setIsProcessing(false);
     }
@@ -84,15 +175,29 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
             <BrainDumpSkeleton />
           </div>
         ) : (
-          <textarea
-            ref={textareaRef}
-            className="bd-textarea"
-            placeholder="What happened today? Gym, food, expenses, books, anything..."
-            rows={8}
-            aria-label="Brain dump input"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-          />
+          <div className="bd-textarea-wrap">
+            <textarea
+              ref={textareaRef}
+              className={`bd-textarea${isRecording ? ' bd-textarea--recording' : ''}`}
+              placeholder="What happened today? Gym, food, expenses, books, anything..."
+              rows={8}
+              aria-label="Brain dump input"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
+            {speechSupported && (
+              <button
+                className={`bd-mic-btn${isRecording ? ' bd-mic-btn--active' : ''}`}
+                type="button"
+                onClick={handleMicToggle}
+                aria-label={isRecording ? 'Stop recording' : 'Start voice input'}
+                title={isRecording ? 'Stop recording' : 'Speak your dump'}
+              >
+                {isRecording && <span className="bd-rec-dot" aria-hidden="true" />}
+                <IconMic size={15} color={isRecording ? 'var(--accent-coral)' : 'var(--text-tertiary)'} />
+              </button>
+            )}
+          </div>
         )}
 
         {/* Actions */}
@@ -196,6 +301,10 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
           margin-top: 4px;
         }
 
+        .bd-textarea-wrap {
+          position: relative;
+        }
+
         .bd-textarea {
           width: 100%;
           min-height: 180px;
@@ -230,6 +339,63 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
         .bd-textarea:focus {
           border-color: var(--accent-teal);
           box-shadow: 0 0 0 2px rgba(61,158,140,0.18);
+        }
+
+        .bd-textarea--recording {
+          border-color: var(--accent-coral) !important;
+          box-shadow: 0 0 0 2px rgba(196,97,74,0.18) !important;
+          padding-bottom: 44px; /* room for mic button */
+        }
+
+        /* Mic button — absolute bottom-right of textarea */
+        .bd-mic-btn {
+          position: absolute;
+          bottom: 10px;
+          right: 10px;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          border: 1px solid var(--border-subtle);
+          background: var(--surface);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s var(--spring);
+          gap: 0;
+        }
+
+        .bd-mic-btn:hover {
+          border-color: var(--border-emphasis);
+          background: var(--surface-elevated);
+          transform: scale(1.08);
+        }
+
+        .bd-mic-btn:active {
+          transform: scale(0.94);
+        }
+
+        .bd-mic-btn--active {
+          border-color: var(--accent-coral);
+          background: rgba(196,97,74,0.12);
+          gap: 0;
+        }
+
+        /* Pulsing coral recording dot */
+        .bd-rec-dot {
+          position: absolute;
+          top: -3px;
+          right: -3px;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: var(--accent-coral);
+          animation: bd-pulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes bd-pulse {
+          0%, 100% { opacity: 1;   transform: scale(1);    }
+          50%       { opacity: 0.5; transform: scale(1.35); }
         }
 
         .bd-skeleton-wrap {

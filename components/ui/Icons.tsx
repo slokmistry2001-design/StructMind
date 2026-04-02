@@ -185,6 +185,18 @@ export function IconMenu({ size, color, strokeWidth }: IconProps = {}) {
   )
 }
 
+export function IconMic({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="7" y="2" width="6" height="9" rx="3" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M4 10 Q4 15 10 15 Q16 15 16 10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="10" y1="15" x2="10" y2="18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="7" y1="18" x2="13" y2="18" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
 export function IconClose({ size, color, strokeWidth }: IconProps = {}) {
   const p = base({ size, color, strokeWidth })
   return (
