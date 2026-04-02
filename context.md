@@ -6,9 +6,9 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 3B complete + Whisper mic upgrade done
-**Next task:** Phase 3C — confirmation screen (show parsed results, user confirms, save to Supabase)
-**Last commit:** c3dbdaa
+**Phase:** 3C complete — confirmation screen fully wired
+**Next task:** Phase 3D — save confirmed items to Supabase tables
+**Last commit:** 061a774
 **Codebase status:** Running locally at localhost:3000. Build passes, 0 TypeScript errors.
 
 ---
@@ -93,11 +93,26 @@ Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
 - `@anthropic-ai/sdk` installed (^0.82.0)
 - `BrainDumpModal.tsx` — wired to POST /api/brain-dump. Skeleton shows during fetch. On success: `console.log(parsed)` + close. On error: inline coral error message below textarea.
 
-## NEXT TASK — PHASE 3C
+## PHASE 3C — COMPLETE
 
-Confirmation screen — after parsing:
-- Show detected items grouped by Flow
-- User can toggle off any item before confirming
-- On confirm: save to correct Supabase tables simultaneously
-- People mentioned auto-log to People Flow
-- ANTHROPIC_API_KEY must be in .env.local before testing end-to-end (ask Slok for value)
+- `types/brainDump.ts` — `ParsedDump` interface (11-key schema), `ConfirmItem`, `FlowKey`, `FLOW_CONFIG` (label + CSS color var + icon), `flattenParsed()` flattens raw Claude JSON into toggleable items; review[] items come in unchecked + amber-flagged
+- `components/brain-dump/BrainDumpConfirm.tsx` — confirmation view: flow sections with coloured left-border + DM Mono label + icon, item rows with circular checkbox toggle (flow-coloured when checked), DM Mono detail line for numerics, amber "Needs Review" section for ambiguous items, Back + Confirm & Save actions, `bc-enter` fade-in animation
+- `BrainDumpModal.tsx` — `view: 'input'|'confirm'` + `parsed: ParsedDump|null` state; on API success sets parsed + switches to confirm; Back returns to input; `onConfirm` logs confirmed items to console (Phase 3D will save); resets all state on close
+
+## NEXT TASK — PHASE 3D
+
+Save confirmed items to Supabase. For each checked ConfirmItem, insert into the correct table:
+- health.exercises → exercise_sets (linked to workout_logs)
+- health.workout / sleep → workout_logs
+- nutrition.meals → nutrition_logs
+- money.expenses → expenses
+- reading → books (upsert by title)
+- music.songs → songs
+- sports → workout_logs (type = sport)
+- people.mentioned → people + interactions
+- work → work_logs
+- projects → project_logs
+- academic → academic_logs
+- journal → journal_entries
+
+All inserts fire simultaneously (Promise.all). On error: show inline error, do not close modal.
