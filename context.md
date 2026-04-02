@@ -6,9 +6,9 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 3A complete — Brain Dump modal + mic button + Web Speech API
-**Next phase:** Phase 3B — /api/brain-dump/route.ts POST endpoint + /lib/prompts/brainDumpParser.ts system prompt
-**Last commit:** Phase 3A complete
+**Phase:** 3B in progress — backend route + prompt done, UI wiring next
+**Next task:** Wire BrainDumpModal to POST /api/brain-dump, then build confirmation screen
+**Last commit:** 96c452e
 **Codebase status:** Running locally at localhost:3000. Build passes, 0 TypeScript errors.
 
 ---
@@ -80,20 +80,18 @@ Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
 
 ---
 
-## NEXT TASK — PHASE 3B
+## NEXT TASK — PHASE 3B (continued)
 
-Read CLAUDE.md → read skills/plan-feature/SKILL.md → plan Phase 3B.
+Phase 3B remaining:
+1. Wire BrainDumpModal.tsx — replace console.log with real POST to /api/brain-dump, handle loading + error states
+2. Confirmation screen — show detected items per Flow, user can toggle/edit before confirming
+3. On confirm — save parsed data to correct Supabase tables simultaneously
+4. People mentioned by name auto-log to People Flow
 
-Phase 3B goal: Wire Brain Dump to Claude API
+Resolve confirmation screen design with Slok before building step 2.
 
-Key files to create:
-- `lib/prompts/brainDumpParser.ts` — system prompt, returns JSON only, model: claude-sonnet-4-20250514
-- `app/api/brain-dump/route.ts` — POST endpoint, receives `{ text }`, calls Claude API, returns parsed JSON
+## PHASE 3B DONE SO FAR
 
-Key requirements:
-- Modal replaces console.log with real POST to /api/brain-dump
-- Confirmation screen: show detected items per Flow, user confirms or edits before saving
-- On confirm: save parsed data to correct Supabase tables simultaneously
-- People mentioned by name auto-log to People Flow
-
-Before starting Phase 3B: resolve confirmation screen design with Slok.
+- `lib/prompts/brainDumpParser.ts` — system prompt with full 10-flow JSON schema, rules for inference, model constant `BRAIN_DUMP_MODEL = 'claude-sonnet-4-20250514'`
+- `app/api/brain-dump/route.ts` — POST endpoint: validates `{ text }`, calls Claude via `@anthropic-ai/sdk`, JSON.parses response, returns `{ parsed }`. Error handling for bad input, non-JSON Claude output, and internal errors.
+- `@anthropic-ai/sdk` installed (^0.82.0)
