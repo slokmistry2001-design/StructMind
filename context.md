@@ -6,14 +6,27 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 3A complete — Brain Dump input modal UI + voice input
-**Next phase:** Phase 3B — POST to /api/brain-dump, call Claude API, return parsed JSON
-**Last commit:** 4ecb2e8
+**Phase:** 3A complete — Brain Dump modal + mic button + Web Speech API
+**Next phase:** Phase 3B — /api/brain-dump/route.ts POST endpoint + /lib/prompts/brainDumpParser.ts system prompt
+**Last commit:** Phase 3A complete
 **Codebase status:** Running locally at localhost:3000. Build passes, 0 TypeScript errors.
 
 ---
 
-## WHAT WAS COMPLETED (Phase 1 + 2 + 3A)
+## WHAT WAS BUILT — PHASE 3A
+
+- `components/brain-dump/BrainDumpModal.tsx` — full-screen bottom sheet (mobile) / centered modal (desktop), linen texture, depth shadow, Cormorant Garamond title, backdrop blur, Escape-to-close, body scroll lock, controlled textarea (16px iOS-safe font), coral "Dump It" button, ghost "Cancel", submit handler with 1.5s fake delay + skeleton + console.log
+- `components/brain-dump/BrainDumpSkeleton.tsx` — 3 staggered shimmer bars, CSS var colors, no spinner
+- Mic button with Web Speech API — `webkitSpeechRecognition` for iOS Safari, `continuous: false` + auto-restart on `onend` for seamless capture through silence, `baseTextRef` accumulates utterances cleanly, overlaid bottom-right of textarea, hidden if API unsupported
+- Pulsing coral dot recording indicator — absolute positioned on mic button, CSS keyframe pulse animation, coral border on textarea while active
+- `components/ui/DashboardShell.tsx` — client wrapper holds `isOpen` state, mounts `<BrainDumpModal>` at layout level
+- `components/ui/TopBar.tsx` — Brain Dump button live (was disabled), accepts `onOpenBrainDump` prop
+- `app/(dashboard)/layout.tsx` — uses DashboardShell, stays server component
+- `components/ui/Icons.tsx` — `IconMic` added
+
+---
+
+## WHAT WAS COMPLETED BEFORE (Phase 1 + 2)
 
 ### Phase 1 (commit f95b6ab)
 - Next.js 14 App Router + Tailwind CSS v4 initialized
@@ -34,33 +47,20 @@
 - Mobile fix: .mobile-main adds paddingTop: calc(52px + 20px) to clear fixed top bar
 - Dashboard: 5-col desktop / 3-col tablet / 2-col mobile Flow grid, 8px gaps
 - 22px notebook grid at 3.5% opacity
-- CLAUDE.md replaced with lean version
 - 3 workflow skills created: plan-feature, build-feature, resume-build
-
-### Phase 3A (commits 680dcea → 4ecb2e8)
-- BrainDumpSkeleton.tsx: 3 staggered shimmer bars, CSS var colors, no spinner
-- BrainDumpModal.tsx: full-screen bottom sheet (mobile) / centered modal (desktop), linen texture, depth shadow, Cormorant Garamond title, backdrop blur, Escape-to-close, body scroll lock
-- Textarea: 16px font (iOS auto-zoom safe), linen texture, teal focus ring, coral border while recording
-- Buttons: coral "Dump It" (disabled when empty or processing), ghost "Cancel"
-- Submit handler: validates non-empty → console.log → 1.5s fake delay → skeleton → reset + close
-- Voice input: Web Speech API (webkitSpeechRecognition for iOS Safari), continuous mode via auto-restart on onend, baseTextRef accumulates utterances cleanly, pulsing coral dot while recording, mic button overlaid bottom-right of textarea, hidden if API unsupported
-- DashboardShell.tsx: client wrapper holds isOpen state, mounts BrainDumpModal at layout level
-- TopBar.tsx: Brain Dump button now live (onOpenBrainDump prop)
-- layout.tsx: uses DashboardShell, stays server component
-- Icons.tsx: IconMic added
 
 ---
 
 ## TECH NOTES (critical for next session)
 
-- Tailwind v4 is installed — use `@import "tailwindcss"` not `@tailwind base/components/utilities`
+- Tailwind v4 — use `@import "tailwindcss"` not `@tailwind base/components/utilities`
 - Google Fonts `@import url(...)` must come BEFORE `@import "tailwindcss"` in globals.css
 - next.config must be `.mjs` not `.ts` (Next.js 14 limitation)
 - Supabase project ref: dfhzfltbhxesmjakxxqi
 - CSS variables: --bg-base, --surface, --surface-elevated, --border-subtle, --border-emphasis, --accent-coral, etc. defined in globals.css :root
 - All CSS component classes (.card, .btn-primary, .btn-ghost, .input, .label, .nav-item) defined in globals.css @layer components
-- Brain Dump modal uses scoped <style> tags inside the component (not globals.css)
-- Web Speech API: use webkitSpeechRecognition for iOS Safari, continuous=false + auto-restart on onend
+- Brain Dump modal uses scoped `<style>` tags inside the component (not globals.css)
+- Web Speech API: use `webkitSpeechRecognition` for iOS Safari, `continuous: false` + auto-restart on `onend`
 
 ---
 
@@ -72,16 +72,26 @@
 
 ---
 
+## OPEN ISSUE
+
+**Mobile access:** app only accessible from same WiFi network as the Mac running `next dev`.
+To get the Mac's local IP: `ipconfig getifaddr en0`
+Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
+
+---
+
 ## NEXT TASK — PHASE 3B
 
 Read CLAUDE.md → read skills/plan-feature/SKILL.md → plan Phase 3B.
 
 Phase 3B goal: Wire Brain Dump to Claude API
 
+Key files to create:
+- `lib/prompts/brainDumpParser.ts` — system prompt, returns JSON only, model: claude-sonnet-4-20250514
+- `app/api/brain-dump/route.ts` — POST endpoint, receives `{ text }`, calls Claude API, returns parsed JSON
+
 Key requirements:
-- lib/prompts/brainDumpParser.ts — system prompt, returns JSON only
-- POST /api/brain-dump — receives text, calls claude-sonnet-4-20250514, returns parsed JSON
-- Modal: replace console.log with real API call
+- Modal replaces console.log with real POST to /api/brain-dump
 - Confirmation screen: show detected items per Flow, user confirms or edits before saving
 - On confirm: save parsed data to correct Supabase tables simultaneously
 - People mentioned by name auto-log to People Flow
