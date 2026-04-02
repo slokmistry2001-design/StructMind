@@ -6,9 +6,9 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 3B in progress — backend route + prompt done, UI wiring next
-**Next task:** Wire BrainDumpModal to POST /api/brain-dump, then build confirmation screen
-**Last commit:** 96c452e
+**Phase:** 3B complete — prompt, route, and modal wiring all done
+**Next task:** Phase 3C — confirmation screen (show parsed results, user confirms, save to Supabase)
+**Last commit:** ea2d8c1
 **Codebase status:** Running locally at localhost:3000. Build passes, 0 TypeScript errors.
 
 ---
@@ -80,18 +80,18 @@ Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
 
 ---
 
-## NEXT TASK — PHASE 3B (continued)
+## PHASE 3B — COMPLETE
 
-Phase 3B remaining:
-1. Wire BrainDumpModal.tsx — replace console.log with real POST to /api/brain-dump, handle loading + error states
-2. Confirmation screen — show detected items per Flow, user can toggle/edit before confirming
-3. On confirm — save parsed data to correct Supabase tables simultaneously
-4. People mentioned by name auto-log to People Flow
-
-Resolve confirmation screen design with Slok before building step 2.
-
-## PHASE 3B DONE SO FAR
-
-- `lib/prompts/brainDumpParser.ts` — system prompt with full 10-flow JSON schema, rules for inference, model constant `BRAIN_DUMP_MODEL = 'claude-sonnet-4-20250514'`
-- `app/api/brain-dump/route.ts` — POST endpoint: validates `{ text }`, calls Claude via `@anthropic-ai/sdk`, JSON.parses response, returns `{ parsed }`. Error handling for bad input, non-JSON Claude output, and internal errors.
+- `lib/prompts/brainDumpParser.ts` — system prompt with 11-key JSON schema (objects not arrays), `review: string[]` for ambiguous items, `journal` key, inference rules, model constant `BRAIN_DUMP_MODEL = 'claude-sonnet-4-20250514'`
+- `app/api/brain-dump/route.ts` — POST endpoint: validates `{ text }`, calls Claude via `@anthropic-ai/sdk`, JSON.parses response, returns `{ parsed }`. Handles bad input, non-JSON Claude output, and internal errors.
 - `@anthropic-ai/sdk` installed (^0.82.0)
+- `BrainDumpModal.tsx` — wired to POST /api/brain-dump. Skeleton shows during fetch. On success: `console.log(parsed)` + close. On error: inline coral error message below textarea.
+
+## NEXT TASK — PHASE 3C
+
+Confirmation screen — after parsing:
+- Show detected items grouped by Flow
+- User can toggle off any item before confirming
+- On confirm: save to correct Supabase tables simultaneously
+- People mentioned auto-log to People Flow
+- ANTHROPIC_API_KEY must be in .env.local before testing end-to-end (ask Slok for value)
