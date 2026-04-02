@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import BrainDumpSkeleton from './BrainDumpSkeleton';
 
 interface BrainDumpModalProps {
   isOpen: boolean;
@@ -9,6 +10,28 @@ interface BrainDumpModalProps {
 
 export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [text, setText] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  function handleSubmit() {
+    if (!text.trim() || isProcessing) return;
+    setIsProcessing(true);
+    console.log('[BrainDump] input:', text.trim());
+    setTimeout(() => {
+      setIsProcessing(false);
+      setText('');
+      onClose();
+    }, 1500);
+  }
+
+  // Reset state when modal closes
+  useEffect(() => {
+    if (!isOpen) {
+      setText('');
+      setIsProcessing(false);
+    }
+  }, [isOpen]);
+
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -54,21 +77,40 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
           <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
         </div>
 
-        {/* Textarea */}
-        <textarea
-          ref={textareaRef}
-          className="bd-textarea"
-          placeholder="What happened today? Gym, food, expenses, books, anything..."
-          rows={8}
-          aria-label="Brain dump input"
-        />
+        {/* Textarea or skeleton */}
+        {isProcessing ? (
+          <div className="bd-skeleton-wrap">
+            <p className="bd-processing-label">Parsing your dump...</p>
+            <BrainDumpSkeleton />
+          </div>
+        ) : (
+          <textarea
+            ref={textareaRef}
+            className="bd-textarea"
+            placeholder="What happened today? Gym, food, expenses, books, anything..."
+            rows={8}
+            aria-label="Brain dump input"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+        )}
 
         {/* Actions */}
         <div className="bd-actions">
-          <button className="btn-ghost bd-cancel" onClick={onClose} type="button">
+          <button
+            className="btn-ghost bd-cancel"
+            onClick={onClose}
+            type="button"
+            disabled={isProcessing}
+          >
             Cancel
           </button>
-          <button className="btn-primary bd-submit" type="button">
+          <button
+            className="btn-primary bd-submit"
+            type="button"
+            onClick={handleSubmit}
+            disabled={!text.trim() || isProcessing}
+          >
             Dump It
           </button>
         </div>
@@ -188,6 +230,31 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
         .bd-textarea:focus {
           border-color: var(--accent-teal);
           box-shadow: 0 0 0 2px rgba(61,158,140,0.18);
+        }
+
+        .bd-skeleton-wrap {
+          border: 1px solid var(--border-subtle);
+          border-radius: 10px;
+          padding: 14px;
+          background:
+            repeating-linear-gradient(
+              0deg,
+              rgba(200,184,154,0) 0px,
+              rgba(200,184,154,0) 3px,
+              rgba(200,184,154,0.018) 3px,
+              rgba(200,184,154,0.018) 4px
+            ),
+            var(--surface-elevated);
+          min-height: 180px;
+        }
+
+        .bd-processing-label {
+          font-family: 'DM Mono', monospace;
+          font-size: 0.6875rem;
+          letter-spacing: 0.07em;
+          text-transform: uppercase;
+          color: var(--text-tertiary);
+          margin-bottom: 16px;
         }
 
         .bd-actions {
