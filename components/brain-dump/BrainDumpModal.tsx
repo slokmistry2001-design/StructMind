@@ -15,65 +15,136 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Speech recognition
+  // Voice recording — MediaRecorder + Whisper primary, Web Speech API fallback
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const streamRef = useRef<MediaStream | null>(null);
+  const isRecordingRef = useRef(false);
+  const textRef = useRef(''); // mirrors text for async callbacks
+  const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+  // Web Speech fallback
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
-  const isRecordingRef = useRef(false);
   const baseTextRef = useRef('');
-  const [isRecording, setIsRecording] = useState(false);
-  const [speechSupported, setSpeechSupported] = useState(false);
 
-  useEffect(() => {
-    setSpeechSupported(
-      typeof window !== 'undefined' &&
-      ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
-    );
-  }, []);
+  useEffect(() => { textRef.current = text; }, [text]);
 
-  function startRecording() {
+  async function startRecording() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+
+      const mimeType =
+        ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4']
+          .find(t => MediaRecorder.isTypeSupported(t)) ?? 'audio/mp4';
+
+      const recorder = new MediaRecorder(stream, { mimeType });
+      audioChunksRef.current = [];
+
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) audioChunksRef.current.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        streamRef.current = null;
+        const blob = new Blob(audioChunksRef.current, { type: mimeType });
+        if (blob.size > 0) sendToWhisper(blob, mimeType);
+        mediaRecorderRef.current = null;
+      };
+
+      // Silence detection — stop after 30s of low audio
+      const audioCtx = new AudioContext();
+      const source = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      let silenceStart: number | null = null;
+
+      const checkSilence = () => {
+        if (!isRecordingRef.current) { audioCtx.close(); return; }
+        analyser.getByteFrequencyData(dataArray);
+        const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+        if (avg < 5) {
+          if (silenceStart === null) silenceStart = Date.now();
+          else if (Date.now() - silenceStart > 30_000) { stopRecording(); audioCtx.close(); return; }
+        } else {
+          silenceStart = null;
+        }
+        requestAnimationFrame(checkSilence);
+      };
+      requestAnimationFrame(checkSilence);
+
+      recorder.start(250);
+      mediaRecorderRef.current = recorder;
+      isRecordingRef.current = true;
+      setIsRecording(true);
+    } catch {
+      // Mic denied or MediaRecorder unavailable — fall back to Web Speech
+      startWebSpeech();
+    }
+  }
+
+  function stopRecording() {
+    isRecordingRef.current = false;
+    setIsRecording(false);
+    if (mediaRecorderRef.current?.state !== 'inactive') {
+      mediaRecorderRef.current?.stop();
+    }
+    streamRef.current?.getTracks().forEach(t => t.stop());
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+  }
+
+  async function sendToWhisper(blob: Blob, mimeType: string) {
+    setIsTranscribing(true);
+    try {
+      const ext = mimeType.includes('mp4') ? 'm4a' : 'webm';
+      const form = new FormData();
+      form.append('audio', new File([blob], `recording.${ext}`, { type: mimeType }));
+      const res = await fetch('/api/transcribe', { method: 'POST', body: form });
+      if (!res.ok) throw new Error('Transcription failed');
+      const { transcript } = await res.json() as { transcript: string };
+      if (transcript?.trim()) {
+        setText(prev => prev ? prev.trimEnd() + ' ' + transcript.trim() : transcript.trim());
+      }
+    } catch {
+      // Whisper failed — fall back to Web Speech
+      startWebSpeech();
+    } finally {
+      setIsTranscribing(false);
+    }
+  }
+
+  function startWebSpeech() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SR) return;
-
     const recognition = new SR();
-    recognition.continuous = false;   // iOS Safari requires false
+    recognition.continuous = false;
     recognition.interimResults = true;
     recognition.lang = 'en-US';
-
-    // Snapshot current text as the base before this voice session
-    baseTextRef.current = text;
+    baseTextRef.current = textRef.current;
 
     recognition.onresult = (e: SpeechRecognitionEvent) => {
-      let sessionTranscript = '';
-      for (let i = 0; i < e.results.length; i++) {
-        sessionTranscript += e.results[i][0].transcript;
-      }
+      let transcript = '';
+      for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript;
       const base = baseTextRef.current;
-      const joined = base
-        ? base.trimEnd() + ' ' + sessionTranscript
-        : sessionTranscript;
-      setText(joined);
-
-      // Promote finals into base so next restart appends cleanly
+      setText(base ? base.trimEnd() + ' ' + transcript : transcript);
       let finals = '';
       for (let i = 0; i < e.results.length; i++) {
         if (e.results[i].isFinal) finals += e.results[i][0].transcript;
       }
-      if (finals) {
-        baseTextRef.current = base
-          ? base.trimEnd() + ' ' + finals
-          : finals;
-      }
+      if (finals) baseTextRef.current = base ? base.trimEnd() + ' ' + finals : finals;
     };
-
     recognition.onerror = (e: { error: string }) => {
       if (e.error !== 'aborted' && e.error !== 'no-speech') {
         isRecordingRef.current = false;
         setIsRecording(false);
       }
     };
-
-    // iOS Safari stops on silence — restart automatically if still recording
     recognition.onend = () => {
       if (isRecordingRef.current) {
         try { recognition.start(); } catch { /* already started */ }
@@ -81,23 +152,16 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
         recognitionRef.current = null;
       }
     };
-
     recognitionRef.current = recognition;
     isRecordingRef.current = true;
     setIsRecording(true);
     recognition.start();
   }
 
-  function stopRecording() {
-    isRecordingRef.current = false;
-    setIsRecording(false);
-    recognitionRef.current?.stop();
-    recognitionRef.current = null;
-  }
-
   function handleMicToggle() {
-    if (isRecording) {
+    if (isRecording || isTranscribing) {
       stopRecording();
+      setIsTranscribing(false);
     } else {
       startRecording();
     }
@@ -133,6 +197,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   useEffect(() => {
     if (!isOpen) {
       if (isRecordingRef.current) stopRecording();
+      setIsTranscribing(false);
       setText('');
       setIsProcessing(false);
       setError(null);
@@ -201,17 +266,18 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
               value={text}
               onChange={(e) => setText(e.target.value)}
             />
-            {speechSupported && (
-              <button
-                className={`bd-mic-btn${isRecording ? ' bd-mic-btn--active' : ''}`}
-                type="button"
-                onClick={handleMicToggle}
-                aria-label={isRecording ? 'Stop recording' : 'Start voice input'}
-                title={isRecording ? 'Stop recording' : 'Speak your dump'}
-              >
-                {isRecording && <span className="bd-rec-dot" aria-hidden="true" />}
-                <IconMic size={15} color={isRecording ? 'var(--accent-coral)' : 'var(--text-tertiary)'} />
-              </button>
+            <button
+              className={`bd-mic-btn${(isRecording || isTranscribing) ? ' bd-mic-btn--active' : ''}`}
+              type="button"
+              onClick={handleMicToggle}
+              aria-label={isRecording ? 'Stop recording' : isTranscribing ? 'Transcribing...' : 'Record voice input'}
+              title={isRecording ? 'Tap to stop' : isTranscribing ? 'Transcribing with Whisper...' : 'Record voice (Whisper AI)'}
+            >
+              {(isRecording || isTranscribing) && <span className="bd-rec-dot" aria-hidden="true" />}
+              <IconMic size={15} color={(isRecording || isTranscribing) ? 'var(--accent-coral)' : 'var(--text-tertiary)'} />
+            </button>
+            {isTranscribing && (
+              <p className="bd-transcribing-label">Transcribing...</p>
             )}
           </div>
         )}
@@ -417,6 +483,21 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
         @keyframes bd-pulse {
           0%, 100% { opacity: 1;   transform: scale(1);    }
           50%       { opacity: 0.5; transform: scale(1.35); }
+        }
+
+        .bd-transcribing-label {
+          font-family: 'DM Mono', monospace;
+          font-size: 0.6875rem;
+          letter-spacing: 0.07em;
+          text-transform: uppercase;
+          color: var(--accent-coral);
+          margin-top: 8px;
+          animation: bd-blink 1s ease-in-out infinite;
+        }
+
+        @keyframes bd-blink {
+          0%, 100% { opacity: 1; }
+          50%       { opacity: 0.35; }
         }
 
         .bd-skeleton-wrap {
