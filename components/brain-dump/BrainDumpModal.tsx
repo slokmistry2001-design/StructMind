@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 interface BrainDumpModalProps {
   isOpen: boolean;
@@ -8,6 +8,7 @@ interface BrainDumpModalProps {
 }
 
 export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps) {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -17,6 +18,14 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [isOpen, onClose]);
+
+  // Focus textarea when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      const t = setTimeout(() => textareaRef.current?.focus(), 50);
+      return () => clearTimeout(t);
+    }
+  }, [isOpen]);
 
   // Prevent body scroll while open
   useEffect(() => {
@@ -39,8 +48,30 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
       aria-label="Brain Dump"
     >
       <div className="bd-panel">
-        <h2 className="bd-title">Brain Dump</h2>
-        <p className="bd-subtitle">Content goes here — Step 3</p>
+        {/* Header */}
+        <div className="bd-header">
+          <h2 className="bd-title">Brain Dump</h2>
+          <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
+        </div>
+
+        {/* Textarea */}
+        <textarea
+          ref={textareaRef}
+          className="bd-textarea"
+          placeholder="What happened today? Gym, food, expenses, books, anything..."
+          rows={8}
+          aria-label="Brain dump input"
+        />
+
+        {/* Actions */}
+        <div className="bd-actions">
+          <button className="btn-ghost bd-cancel" onClick={onClose} type="button">
+            Cancel
+          </button>
+          <button className="btn-primary bd-submit" type="button">
+            Dump It
+          </button>
+        </div>
       </div>
 
       <style>{`
@@ -103,6 +134,10 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
           }
         }
 
+        .bd-header {
+          margin-bottom: 20px;
+        }
+
         .bd-title {
           font-family: 'Cormorant Garamond', Georgia, serif;
           font-size: 1.875rem;
@@ -116,6 +151,69 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
           font-family: 'DM Sans', sans-serif;
           font-size: 0.875rem;
           color: var(--text-secondary);
+          margin-top: 4px;
+        }
+
+        .bd-textarea {
+          width: 100%;
+          min-height: 180px;
+          resize: vertical;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 16px; /* 16px minimum — prevents iOS auto-zoom */
+          line-height: 1.6;
+          color: var(--text-primary);
+          border: 1px solid var(--border-subtle);
+          border-radius: 10px;
+          padding: 14px;
+          outline: none;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+          /* Linen texture on textarea */
+          background:
+            repeating-linear-gradient(
+              0deg,
+              rgba(200,184,154,0) 0px,
+              rgba(200,184,154,0) 3px,
+              rgba(200,184,154,0.018) 3px,
+              rgba(200,184,154,0.018) 4px
+            ),
+            var(--surface-elevated);
+        }
+
+        .bd-textarea::placeholder {
+          color: var(--text-tertiary);
+          font-style: italic;
+        }
+
+        .bd-textarea:focus {
+          border-color: var(--accent-teal);
+          box-shadow: 0 0 0 2px rgba(61,158,140,0.18);
+        }
+
+        .bd-actions {
+          display: flex;
+          gap: 10px;
+          margin-top: 16px;
+          justify-content: flex-end;
+        }
+
+        .bd-cancel {
+          min-width: 88px;
+        }
+
+        .bd-submit {
+          min-width: 110px;
+          flex: 1;
+        }
+
+        @media (min-width: 640px) {
+          .bd-textarea {
+            min-height: 200px;
+          }
+          .bd-submit {
+            flex: unset;
+            min-width: 130px;
+          }
         }
 
         @keyframes bd-fade-in {
