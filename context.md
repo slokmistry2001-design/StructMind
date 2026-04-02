@@ -84,7 +84,7 @@ Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
 
 - `app/api/transcribe/route.ts` — POST endpoint: receives `audio` file via FormData, calls `whisper-1` via `openai` SDK, returns `{ transcript }`
 - `BrainDumpModal.tsx` mic button: MediaRecorder records audio (250ms chunks), silence detection via AudioContext AnalyserNode (stops after 30s avg < 5), sends blob to /api/transcribe on stop, appends transcript with `setText(prev => ...)`. Falls back to Web Speech API if mic denied or Whisper fails. `isTranscribing` state shows pulsing coral dot + blinking "Transcribing..." DM Mono label. Web Speech fallback uses `textRef` to avoid stale closures.
-- `openai` SDK installed (for Whisper). `OPENAI_API_KEY` needed in .env.local — not yet added (ask Slok).
+- `openai` SDK installed (for Whisper). `OPENAI_API_KEY` added to .env.local.
 
 ## PHASE 3B — COMPLETE
 
