@@ -13,6 +13,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   // Speech recognition
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -102,16 +103,30 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
     }
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (!text.trim() || isProcessing) return;
     if (isRecordingRef.current) stopRecording();
     setIsProcessing(true);
-    console.log('[BrainDump] input:', text.trim());
-    setTimeout(() => {
-      setIsProcessing(false);
+    setError(null);
+    try {
+      const res = await fetch('/api/brain-dump', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error ?? 'Something went wrong. Try again.');
+        return;
+      }
+      console.log('[BrainDump] parsed:', data.parsed);
       setText('');
       onClose();
-    }, 1500);
+    } catch {
+      setError('Could not reach the server. Check your connection.');
+    } finally {
+      setIsProcessing(false);
+    }
   }
 
   // Reset state when modal closes
@@ -120,6 +135,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
       if (isRecordingRef.current) stopRecording();
       setText('');
       setIsProcessing(false);
+      setError(null);
     }
   }, [isOpen]);
 
@@ -198,6 +214,11 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
               </button>
             )}
           </div>
+        )}
+
+        {/* Inline error */}
+        {error && (
+          <p className="bd-error" role="alert">{error}</p>
         )}
 
         {/* Actions */}
@@ -421,6 +442,13 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
           text-transform: uppercase;
           color: var(--text-tertiary);
           margin-bottom: 16px;
+        }
+
+        .bd-error {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.8125rem;
+          color: var(--accent-coral);
+          margin-top: 10px;
         }
 
         .bd-actions {
