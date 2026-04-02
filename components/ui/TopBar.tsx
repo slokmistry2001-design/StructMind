@@ -4,9 +4,10 @@ import { IconPencil } from './Icons'
 interface TopBarProps {
   user: User
   pageTitle?: string
+  onOpenBrainDump?: () => void
 }
 
-export default function TopBar({ user, pageTitle }: TopBarProps) {
+export default function TopBar({ user, pageTitle, onOpenBrainDump }: TopBarProps) {
   const fullName = user.user_metadata?.full_name || ''
   const initial = (fullName[0] || user.email?.[0] || 'S').toUpperCase()
 
@@ -48,8 +49,7 @@ export default function TopBar({ user, pageTitle }: TopBarProps) {
         <button
           className="btn-primary"
           style={{ width: 'auto', padding: '7px 14px', fontSize: '0.8125rem', gap: '6px', minHeight: '34px' }}
-          disabled
-          title="Brain Dump (coming soon)"
+          onClick={onOpenBrainDump}
         >
           <IconPencil size={13} color="currentColor" />
           Brain Dump
