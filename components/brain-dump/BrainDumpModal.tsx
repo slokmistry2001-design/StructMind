@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import BrainDumpSkeleton from './BrainDumpSkeleton';
+import BrainDumpConfirm from './BrainDumpConfirm';
 import { IconMic } from '@/components/ui/Icons';
+import { type ParsedDump, type ConfirmItem } from '@/types/brainDump';
 
 interface BrainDumpModalProps {
   isOpen: boolean;
@@ -14,6 +16,8 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const [text, setText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [view, setView] = useState<'input' | 'confirm'>('input');
+  const [parsed, setParsed] = useState<ParsedDump | null>(null);
 
   // Voice recording — MediaRecorder + Whisper primary, Web Speech API fallback
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -183,9 +187,8 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
         setError(data.error ?? 'Something went wrong. Try again.');
         return;
       }
-      console.log('[BrainDump] parsed:', data.parsed);
-      setText('');
-      onClose();
+      setParsed(data.parsed as ParsedDump);
+      setView('confirm');
     } catch {
       setError('Could not reach the server. Check your connection.');
     } finally {
@@ -193,7 +196,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
     }
   }
 
-  // Reset state when modal closes
+  // Reset all state when modal closes
   useEffect(() => {
     if (!isOpen) {
       if (isRecordingRef.current) stopRecording();
@@ -201,6 +204,8 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
       setText('');
       setIsProcessing(false);
       setError(null);
+      setView('input');
+      setParsed(null);
     }
   }, [isOpen]);
 
@@ -243,69 +248,90 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
       aria-label="Brain Dump"
     >
       <div className="bd-panel">
-        {/* Header */}
-        <div className="bd-header">
-          <h2 className="bd-title">Brain Dump</h2>
-          <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
-        </div>
 
-        {/* Textarea or skeleton */}
-        {isProcessing ? (
-          <div className="bd-skeleton-wrap">
-            <p className="bd-processing-label">Parsing your dump...</p>
-            <BrainDumpSkeleton />
-          </div>
-        ) : (
-          <div className="bd-textarea-wrap">
-            <textarea
-              ref={textareaRef}
-              className={`bd-textarea${isRecording ? ' bd-textarea--recording' : ''}`}
-              placeholder="What happened today? Gym, food, expenses, books, anything..."
-              rows={8}
-              aria-label="Brain dump input"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
+        {/* ── Confirm view ────────────────────────────────── */}
+        {view === 'confirm' && parsed ? (
+          <>
+            <div className="bd-header">
+              <h2 className="bd-title">Review &amp; Save</h2>
+              <p className="bd-subtitle">Uncheck anything you don&apos;t want saved.</p>
+            </div>
+            <BrainDumpConfirm
+              parsed={parsed}
+              onBack={() => setView('input')}
+              onConfirm={(items: ConfirmItem[]) => {
+                console.log('[3C] confirmed items:', items);
+                onClose();
+              }}
             />
-            <button
-              className={`bd-mic-btn${(isRecording || isTranscribing) ? ' bd-mic-btn--active' : ''}`}
-              type="button"
-              onClick={handleMicToggle}
-              aria-label={isRecording ? 'Stop recording' : isTranscribing ? 'Transcribing...' : 'Record voice input'}
-              title={isRecording ? 'Tap to stop' : isTranscribing ? 'Transcribing with Whisper...' : 'Record voice (Whisper AI)'}
-            >
-              {(isRecording || isTranscribing) && <span className="bd-rec-dot" aria-hidden="true" />}
-              <IconMic size={15} color={(isRecording || isTranscribing) ? 'var(--accent-coral)' : 'var(--text-tertiary)'} />
-            </button>
-            {isTranscribing && (
-              <p className="bd-transcribing-label">Transcribing...</p>
+          </>
+        ) : (
+          <>
+            {/* ── Input view ──────────────────────────────── */}
+            <div className="bd-header">
+              <h2 className="bd-title">Brain Dump</h2>
+              <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
+            </div>
+
+            {/* Textarea or skeleton */}
+            {isProcessing ? (
+              <div className="bd-skeleton-wrap">
+                <p className="bd-processing-label">Parsing your dump...</p>
+                <BrainDumpSkeleton />
+              </div>
+            ) : (
+              <div className="bd-textarea-wrap">
+                <textarea
+                  ref={textareaRef}
+                  className={`bd-textarea${isRecording ? ' bd-textarea--recording' : ''}`}
+                  placeholder="What happened today? Gym, food, expenses, books, anything..."
+                  rows={8}
+                  aria-label="Brain dump input"
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                />
+                <button
+                  className={`bd-mic-btn${(isRecording || isTranscribing) ? ' bd-mic-btn--active' : ''}`}
+                  type="button"
+                  onClick={handleMicToggle}
+                  aria-label={isRecording ? 'Stop recording' : isTranscribing ? 'Transcribing...' : 'Record voice input'}
+                  title={isRecording ? 'Tap to stop' : isTranscribing ? 'Transcribing with Whisper...' : 'Record voice (Whisper AI)'}
+                >
+                  {(isRecording || isTranscribing) && <span className="bd-rec-dot" aria-hidden="true" />}
+                  <IconMic size={15} color={(isRecording || isTranscribing) ? 'var(--accent-coral)' : 'var(--text-tertiary)'} />
+                </button>
+                {isTranscribing && (
+                  <p className="bd-transcribing-label">Transcribing...</p>
+                )}
+              </div>
             )}
-          </div>
-        )}
 
-        {/* Inline error */}
-        {error && (
-          <p className="bd-error" role="alert">{error}</p>
-        )}
+            {/* Inline error */}
+            {error && (
+              <p className="bd-error" role="alert">{error}</p>
+            )}
 
-        {/* Actions */}
-        <div className="bd-actions">
-          <button
-            className="btn-ghost bd-cancel"
-            onClick={onClose}
-            type="button"
-            disabled={isProcessing}
-          >
-            Cancel
-          </button>
-          <button
-            className="btn-primary bd-submit"
-            type="button"
-            onClick={handleSubmit}
-            disabled={!text.trim() || isProcessing}
-          >
-            Dump It
-          </button>
-        </div>
+            {/* Actions */}
+            <div className="bd-actions">
+              <button
+                className="btn-ghost bd-cancel"
+                onClick={onClose}
+                type="button"
+                disabled={isProcessing}
+              >
+                Cancel
+              </button>
+              <button
+                className="btn-primary bd-submit"
+                type="button"
+                onClick={handleSubmit}
+                disabled={!text.trim() || isProcessing}
+              >
+                Dump It
+              </button>
+            </div>
+          </>
+        )}
       </div>
 
       <style>{`
