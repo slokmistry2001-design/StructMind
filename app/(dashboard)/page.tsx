@@ -14,7 +14,8 @@ import {
 } from '@/components/ui/Icons'
 import Badge from '@/components/ui/Badge'
 import ActivityCalendar from '@/components/dashboard/ActivityCalendar'
-import TodoWidget, { GoalsStub } from '@/components/dashboard/TodoWidget'
+import TodoWidget from '@/components/dashboard/TodoWidget'
+import GoalsWidget from '@/components/dashboard/GoalsWidget'
 
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
@@ -89,10 +90,14 @@ export default async function DashboardPage() {
           </p>
         </div>
 
-        {/* Middle — Todo + Goals stub stacked, width aligned with calendar */}
-        <div className="dash-middle-col" style={{ flex: '0 0 214px', display: 'flex', flexDirection: 'column' }}>
-          <TodoWidget />
-          <GoalsStub />
+        {/* Middle — Goals + Todo side by side */}
+        <div className="dash-middle-col" style={{ flex: '0 0 420px', display: 'flex', flexDirection: 'row', gap: '12px', alignItems: 'stretch' }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <GoalsWidget />
+          </div>
+          <div style={{ flex: '1.2', minWidth: 0 }}>
+            <TodoWidget />
+          </div>
         </div>
 
         {/* Right — Activity Calendar */}

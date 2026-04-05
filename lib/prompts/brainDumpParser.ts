@@ -47,6 +47,9 @@ Output this exact shape. All 11 keys must be present. Use null or empty arrays f
     "mood": string | null,
     "note": string | null
   },
+  "goals": {
+    "items": [{ "text": string, "flow": string | null, "current_best": string | null }]
+  },
   "review": string[]
 }
 
@@ -61,6 +64,7 @@ Rules:
 - For health.exercises: only populate if specific exercises with sets/reps/weight are mentioned. A general "worked out" goes in health.workout instead.
 - For sports: use this for team sports, recreational sport, or activity that isn't a gym workout (e.g. football, tennis, cycling).
 - For reading: if the user mentions finishing or starting a book, set book_progress accordingly.
-- If something could belong to multiple flows, pick the best fit and note it in "review" only if genuinely ambiguous.`
+- If something could belong to multiple flows, pick the best fit and note it in "review" only if genuinely ambiguous.
+- For goals: detect aspirational statements. Trigger phrases: "I want to", "my goal is", "I'm trying to", "one day", "eventually", "bucket list", "I want to be able to", "aiming to". Extract the goal text, the best matching flow (health/academic/work/money etc.), and any current best performance mentioned (e.g. "I ran it in 10 minutes" → current_best: "10 min"). Goals must always be present as an array (empty if none).`
 
 export const BRAIN_DUMP_MODEL = 'claude-sonnet-4-20250514'

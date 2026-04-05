@@ -211,9 +211,11 @@ export default function TodoWidget() {
 
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.025)',
-      border: '1px solid rgba(61,46,30,0.25)',
+      background: '#1E1508',
+      border: '1px solid #2C2010',
       borderRadius: '8px',
+      backdropFilter: 'blur(2px)',
+      WebkitBackdropFilter: 'blur(2px)',
       padding: '12px 12px 10px',
     }}>
 
@@ -425,51 +427,6 @@ export default function TodoWidget() {
           )}
         </div>
       )}
-    </div>
-  )
-}
-
-// ── Goals stub — separate export for page layout ──────────────────────────────
-
-export function GoalsStub() {
-  return (
-    <div style={{
-      padding: '10px 12px',
-      borderTop: '1px solid rgba(61,46,30,0.15)',
-      marginTop: '2px',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-        <span style={{
-          fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
-          color: '#4A3C2A', letterSpacing: '0.12em', textTransform: 'uppercase',
-        }}>
-          Goals
-        </span>
-      </div>
-      {/* Example goal item */}
-      <div style={{
-        display: 'flex', alignItems: 'flex-start', gap: '7px',
-        padding: '5px 6px 5px 8px',
-        borderLeft: '1.5px solid #7A4A8A55',
-        opacity: 0.5,
-      }}>
-        <div style={{
-          width: '13px', height: '13px', borderRadius: '3px', flexShrink: 0, marginTop: '2px',
-          border: '1px solid #7A4A8A88',
-        }} />
-        <span style={{
-          fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem',
-          color: '#8A7A6A', fontStyle: 'italic', flex: 1,
-        }}>
-          Run 1 mile under 9 mins
-        </span>
-      </div>
-      <p style={{
-        fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
-        color: '#3D2E1E', letterSpacing: '0.06em', marginTop: '8px',
-      }}>
-        Goals & bucket list — coming soon
-      </p>
     </div>
   )
 }

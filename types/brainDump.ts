@@ -78,6 +78,9 @@ export interface ParsedDump {
     mood: string | null
     note: string | null
   }
+  goals: {
+    items: Array<{ text: string; flow: string | null; current_best: string | null }>
+  }
   review: string[]
 }
 
@@ -85,7 +88,7 @@ export interface ParsedDump {
 
 export type FlowKey =
   | 'health' | 'nutrition' | 'money' | 'reading' | 'music'
-  | 'sports' | 'people' | 'work' | 'projects' | 'academic' | 'journal'
+  | 'sports' | 'people' | 'work' | 'projects' | 'academic' | 'journal' | 'goal'
 
 export interface ConfirmItem {
   id: string        // stable key for toggle state
@@ -116,6 +119,7 @@ export const FLOW_CONFIG: Record<FlowKey, {
   projects:  { label: 'Projects',  color: 'var(--accent-coral)',  Icon: IconProjects  },
   academic:  { label: 'Academic',  color: 'var(--accent-purple)', Icon: IconAcademic  },
   journal:   { label: 'Journal',   color: 'var(--accent-cyan)',   Icon: IconMusic     },
+  goal:      { label: 'Goals',     color: 'var(--accent-purple)', Icon: IconProjects  },
 }
 
 // ── Flatten ParsedDump → ConfirmItem[] ────────────────────────────────────────
@@ -263,6 +267,17 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       detail: parsed.journal.mood ? `Mood: ${parsed.journal.mood}` : null,
       checked: true,
       rawData: { mood: parsed.journal.mood, text: parsed.journal.note },
+    })
+  }
+
+  // Goals
+  for (const goal of parsed.goals?.items ?? []) {
+    items.push({
+      id: id('goal'), flow: 'goal',
+      label: goal.text,
+      detail: goal.current_best ? `Best: ${goal.current_best}` : null,
+      checked: true,
+      rawData: { text: goal.text, flow: goal.flow, current_best: goal.current_best },
     })
   }
 

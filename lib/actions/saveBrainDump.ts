@@ -219,6 +219,20 @@ export async function saveBrainDump(
     );
   }
 
+  // ── Goals ─────────────────────────────────────────────────────────────────
+  if (byFlow.goal?.length) {
+    inserts.push(
+      supabase.from('goals').insert(
+        byFlow.goal.map(i => ({
+          user_id: uid,
+          text: i.rawData!.text as string,
+          flow: i.rawData!.flow as string | null,
+          current_best: i.rawData!.current_best as string | null,
+        }))
+      )
+    );
+  }
+
   // ── Journal ───────────────────────────────────────────────────────────────
   if (byFlow.journal?.length) {
     inserts.push(

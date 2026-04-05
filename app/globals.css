@@ -118,7 +118,7 @@
       linear-gradient(to right, #C8B89A 1px, transparent 1px),
       linear-gradient(to bottom, #C8B89A 1px, transparent 1px);
     background-size: 22px 22px;
-    opacity: 0.04;
+    opacity: 0.02;
     pointer-events: none;
     z-index: 0;
   }
@@ -140,6 +140,8 @@
     border-radius: var(--radius-card);
     padding: var(--padding-card);
     box-shadow: var(--shadow-card);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease-out), border-color 0.15s ease;
     position: relative;
     overflow: hidden;
@@ -196,6 +198,8 @@
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease;
     box-shadow: var(--shadow-card);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     position: relative;
     overflow: hidden;
     text-decoration: none;
