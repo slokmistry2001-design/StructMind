@@ -35,7 +35,11 @@ export default async function DashboardPage() {
   const uid = user!.id
 
   const fullName = user?.user_metadata?.full_name || ''
-  const firstName = fullName.split(' ')[0] || user?.email?.split('@')[0] || 'there'
+  const rawFirst = user?.user_metadata?.given_name
+    || (fullName.includes(' ') ? fullName.split(' ')[0] : null)
+    || user?.email?.split('@')[0]
+    || 'there'
+  const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1)
 
   const [todayCount, weekly, activeFlows, monthlySpend, streak, flowStreaks] = await Promise.all([
     getTodayEntryCount(uid),
@@ -64,12 +68,13 @@ export default async function DashboardPage() {
         <h1 style={{
           fontFamily: 'Cormorant Garamond, Georgia, serif',
           fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
-          fontWeight: 500,
+          fontWeight: 400,
           color: 'var(--text-primary)',
           lineHeight: 1.05,
           marginBottom: '6px',
         }}>
-          Hey, <em style={{ fontStyle: 'italic', color: 'var(--accent-coral)' }}>{firstName}.</em>
+          Hey,{' '}
+          <em style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--accent-coral)' }}>{firstName}.</em>
         </h1>
         <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
           {todayCount === 0
@@ -172,16 +177,16 @@ export default async function DashboardPage() {
         </div>
 
         {todayCount === 0 ? (
-          <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '6px', minHeight: '90px', maxHeight: '90px', textAlign: 'center' }}>
-            <div style={{ opacity: 0.25 }}>
-              <IconDashboard size={24} color="var(--text-tertiary)" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'var(--surface)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+            <div style={{ opacity: 0.3 }}>
+              <IconDashboard size={13} color="var(--text-tertiary)" />
             </div>
             <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
-              No entries yet today
+              No entries yet — start with a Brain Dump
             </p>
           </div>
         ) : (
-          <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '90px', maxHeight: '90px' }}>
+          <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px' }}>
             <div style={{ opacity: 0.4 }}>
               <IconDashboard size={20} color="var(--accent-teal)" />
             </div>

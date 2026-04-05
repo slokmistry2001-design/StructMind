@@ -37,6 +37,7 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
             linear-gradient(160deg, rgba(255,255,255,0.025) 0%, transparent 60%),
             var(--surface);
           border: 1px solid var(--border-subtle);
+          border-top: 2px solid var(--kpi-accent);
           border-radius: 12px;
           padding: 14px;
           box-shadow: var(--shadow-card);
