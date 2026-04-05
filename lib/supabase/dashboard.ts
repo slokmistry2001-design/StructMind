@@ -184,3 +184,20 @@ export async function getCurrentBook(userId: string): Promise<CurrentBook | null
   if (!data) return null
   return { title: data.title, author: data.author }
 }
+
+export type FlowStreakMap = Record<string, number>
+
+export async function getFlowStreaks(userId: string): Promise<FlowStreakMap> {
+  const supabase = await createClient()
+  const { data } = await supabase
+    .from('user_streaks')
+    .select('flow_name, current_streak')
+    .eq('user_id', userId)
+    .neq('flow_name', 'global')
+    .gt('current_streak', 0)
+  const map: FlowStreakMap = {}
+  for (const row of data ?? []) {
+    map[row.flow_name] = row.current_streak
+  }
+  return map
+}

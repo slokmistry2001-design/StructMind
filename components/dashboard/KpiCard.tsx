@@ -34,11 +34,6 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
       <style>{`
         .kpi-card {
           background:
-            repeating-linear-gradient(
-              0deg,
-              rgba(200,184,154,0) 0px, rgba(200,184,154,0) 3px,
-              rgba(200,184,154,0.022) 3px, rgba(200,184,154,0.022) 4px
-            ),
             linear-gradient(160deg, rgba(255,255,255,0.025) 0%, transparent 60%),
             var(--surface);
           border: 1px solid var(--border-subtle);
@@ -50,6 +45,17 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
           overflow: hidden;
           cursor: default;
         }
+        .kpi-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          z-index: 0;
+          background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='kn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23kn)' opacity='0.04'/%3E%3C/svg%3E");
+          opacity: 0.4;
+        }
+        .kpi-card > * { position: relative; z-index: 1; }
         .kpi-card:hover {
           transform: translateY(-2px) scale(1.01);
           box-shadow: 0 8px 40px rgba(0,0,0,0.55);

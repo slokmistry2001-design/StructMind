@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { IconHealth, IconReading, IconMoney } from '@/components/ui/Icons'
 
 interface QuickGlanceData {
   lastWorkout: { name: string; detail: string | null; daysAgo: number } | null
@@ -19,23 +18,27 @@ function SkeletonCard() {
   )
 }
 
-function GlanceCard({ icon, label, title, sub, accent }: {
-  icon: React.ReactNode; label: string; title: string; sub: string; accent: string
+function GlanceCard({ label, title, sub, leftBorder }: {
+  label: string; title: string; sub: string; leftBorder: string
 }) {
   return (
     <div style={{
-      background: 'var(--surface)', border: '1px solid var(--border-subtle)', borderRadius: '12px',
-      padding: '14px', transition: 'transform 0.2s var(--spring), box-shadow 0.2s var(--ease-out)',
+      background: 'var(--surface)',
+      borderTop: '1px solid var(--border-subtle)',
+      borderRight: '1px solid var(--border-subtle)',
+      borderBottom: '1px solid var(--border-subtle)',
+      borderLeft: `3px solid ${leftBorder}`,
+      borderRadius: '10px',
+      padding: '14px 16px',
+      transition: 'transform 0.2s var(--spring), box-shadow 0.2s var(--ease-out)',
+      position: 'relative', overflow: 'hidden',
     }}
       className="qg-card"
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-        <span style={{ color: accent, display: 'flex', alignItems: 'center' }}>{icon}</span>
-        <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-tertiary)' }}>{label}</span>
-      </div>
-      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</p>
-      <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', color: 'var(--text-secondary)' }}>{sub}</p>
-      <style>{`.qg-card:hover { transform: translateY(-2px) scale(1.015); box-shadow: var(--shadow-card-hover); }`}</style>
+      <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-tertiary)', marginBottom: '6px' }}>{label}</p>
+      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</p>
+      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.65rem', color: 'var(--text-tertiary)' }}>{sub}</p>
+      <style>{`.qg-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-card-hover); }`}</style>
     </div>
   )
 }
@@ -60,7 +63,12 @@ export default function QuickGlance() {
 
   return (
     <div>
-      <p className="section-label" style={{ marginBottom: '10px' }}>Quick Glance</p>
+      {/* Section header */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+        <div style={{ width: '18px', height: '1px', background: 'var(--border-emphasis)' }} />
+        <span className="section-label">Quick Glance</span>
+      </div>
+
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }} className="qg-grid">
         {loading ? (
           <><SkeletonCard /><SkeletonCard /><SkeletonCard /></>
@@ -68,9 +76,8 @@ export default function QuickGlance() {
           <>
             {/* Last Workout */}
             <GlanceCard
-              icon={<IconHealth size={13} color="currentColor" />}
               label="Last Workout"
-              accent="var(--accent-teal)"
+              leftBorder="#3D9E8C"
               title={data?.lastWorkout?.name ?? 'No workouts yet'}
               sub={data?.lastWorkout
                 ? [data.lastWorkout.detail, daysLabel(data.lastWorkout.daysAgo)].filter(Boolean).join(' · ')
@@ -80,18 +87,16 @@ export default function QuickGlance() {
 
             {/* Currently Reading */}
             <GlanceCard
-              icon={<IconReading size={13} color="currentColor" />}
               label="Currently Reading"
-              accent="var(--accent-purple)"
+              leftBorder="#B8893A"
               title={data?.currentBook?.title ?? 'No book in progress'}
               sub={data?.currentBook?.author ?? 'Add a book via Brain Dump'}
             />
 
             {/* Budget */}
             <GlanceCard
-              icon={<IconMoney size={13} color="currentColor" />}
               label="Budget This Month"
-              accent={budgetOver ? 'var(--accent-coral)' : 'var(--accent-grass)'}
+              leftBorder="#6A9E52"
               title={`$${(data?.monthlySpend.spent ?? 0).toFixed(2)} spent`}
               sub={
                 budgetPct !== null

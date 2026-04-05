@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import type { User } from '@supabase/supabase-js';
 import TopBar from './TopBar';
 import Toast from './Toast';
@@ -17,6 +17,13 @@ export default function DashboardShell({ user, children }: DashboardShellProps) 
 
   const handleSaveSuccess = useCallback((msg: string) => {
     setToastMsg(msg);
+  }, []);
+
+  // Allow any child (e.g. BrainDumpBanner) to open the modal via custom event
+  useEffect(() => {
+    const handler = () => setModalOpen(true);
+    window.addEventListener('brain-dump-open', handler);
+    return () => window.removeEventListener('brain-dump-open', handler);
   }, []);
 
   return (
