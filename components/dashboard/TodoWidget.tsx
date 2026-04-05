@@ -4,7 +4,6 @@ import { useEffect, useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getTodos, addTodo, completeTodo, getCompletedToday, type Todo } from '@/lib/supabase/todos'
 
-// Flow color mapping
 const FLOW_COLORS: Record<string, string> = {
   academic: '#3A8A8A',
   work:     '#3A5F8A',
@@ -23,85 +22,102 @@ function flowColor(flow: string | null): string {
   return FLOW_COLORS[flow] ?? '#6B5540'
 }
 
-type TabKey = 'short_term' | 'long_term' | 'goals'
+// Demo items shown when real list is empty (visualization aid)
+const DEMO_TODOS: Todo[] = [
+  {
+    id: 'demo-1', user_id: '', text: 'Module 3 week 1 homework',
+    flow: 'academic', category: 'short_term', due_date: null,
+    completed: false, completed_at: null, created_at: '', sort_order: 0,
+  },
+  {
+    id: 'demo-2', user_id: '', text: 'Book tickets for Italy',
+    flow: null, category: 'long_term', due_date: null,
+    completed: false, completed_at: null, created_at: '', sort_order: 1,
+  },
+]
 
-function dueDateStyle(due: string | null): { color: string; text: string } | null {
+type FilterKey = 'all' | 'short_term' | 'long_term'
+
+function dueDateLabel(due: string | null): { color: string; text: string } | null {
   if (!due) return null
   const today = new Date().toISOString().slice(0, 10)
-  if (due < today) return { color: '#B84A4A', text: due }
-  if (due === today) return { color: '#B8A83A', text: 'Today' }
-  // Format nicely
+  if (due < today)   return { color: '#B84A4A', text: 'overdue' }
+  if (due === today) return { color: '#B8A83A', text: 'today' }
   const d = new Date(due + 'T12:00:00')
-  const text = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-  return { color: '#6B5540', text }
+  return { color: '#4A3C2A', text: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }
 }
 
-// Skeleton row
-function SkeletonRow() {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '7px 0', borderLeft: '2px solid #3D2E1E', paddingLeft: '8px' }}>
-      <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#2C2216', flexShrink: 0 }} />
-      <div style={{ height: '10px', borderRadius: '4px', background: '#2C2216', flex: 1, maxWidth: '160px' }} />
-    </div>
-  )
-}
-
-interface TodoRowProps {
+interface RowProps {
   todo: Todo
   onComplete: (id: string) => void
   fading: boolean
+  isDemo?: boolean
 }
 
-function TodoRow({ todo, onComplete, fading }: TodoRowProps) {
+function TodoRow({ todo, onComplete, fading, isDemo }: RowProps) {
   const [expanded, setExpanded] = useState(false)
   const color = flowColor(todo.flow)
-  const due = dueDateStyle(todo.due_date)
+  const isLater = todo.category === 'long_term'
+  const due = dueDateLabel(todo.due_date)
 
   return (
     <div
-      onClick={() => setExpanded(v => !v)}
+      onClick={() => !isDemo && setExpanded(v => !v)}
       style={{
         display: 'flex',
         alignItems: 'flex-start',
-        gap: '8px',
-        padding: '7px 8px',
-        borderLeft: `2px solid ${color}`,
-        cursor: 'pointer',
-        borderRadius: '0 4px 4px 0',
+        gap: '7px',
+        padding: '5px 6px 5px 8px',
+        borderLeft: isLater
+          ? `1.5px dashed ${color}55`
+          : `1.5px solid ${color}`,
+        borderRadius: '0 3px 3px 0',
+        opacity: fading ? 0 : isLater ? 0.65 : 1,
+        cursor: isDemo ? 'default' : 'pointer',
         transition: fading
           ? 'opacity 0.3s ease'
-          : 'transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s cubic-bezier(.34,1.56,.64,1)',
-        opacity: fading ? 0 : 1,
-        transform: expanded ? 'scale(1.02) translateY(-1px)' : 'scale(1) translateY(0)',
-        boxShadow: expanded ? '0 8px 24px rgba(0,0,0,0.5)' : 'none',
-        background: expanded ? 'rgba(255,255,255,0.03)' : 'transparent',
-        userSelect: 'none',
+          : 'transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s cubic-bezier(.34,1.56,.64,1), opacity 0.2s ease',
+        transform: expanded ? 'scale(1.02) translateY(-1px)' : undefined,
+        boxShadow: expanded ? '0 6px 20px rgba(0,0,0,0.45)' : undefined,
+        background: expanded ? 'rgba(255,255,255,0.03)' : undefined,
       }}
     >
       {/* Checkbox */}
-      <button
-        onClick={e => { e.stopPropagation(); onComplete(todo.id) }}
-        style={{
-          width: '14px', height: '14px', borderRadius: '50%', flexShrink: 0, marginTop: '2px',
-          border: `1.5px solid ${color}`,
-          background: 'transparent',
-          cursor: 'pointer',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          transition: 'background 0.15s ease',
-          padding: 0,
-        }}
-        onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = color + '33' }}
-        onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent' }}
-        aria-label="Complete task"
-      />
+      {!isDemo && (
+        <button
+          onClick={e => { e.stopPropagation(); onComplete(todo.id) }}
+          style={{
+            width: '13px', height: '13px', borderRadius: '50%', flexShrink: 0, marginTop: '2px',
+            border: `1px solid ${isLater ? color + '55' : color + 'AA'}`,
+            background: 'transparent', cursor: 'pointer', padding: 0,
+            transition: 'background 0.15s ease, border-color 0.15s ease',
+          }}
+          onMouseEnter={e => {
+            (e.currentTarget as HTMLButtonElement).style.background = color + '33'
+            ;(e.currentTarget as HTMLButtonElement).style.borderColor = color
+          }}
+          onMouseLeave={e => {
+            (e.currentTarget as HTMLButtonElement).style.background = 'transparent'
+            ;(e.currentTarget as HTMLButtonElement).style.borderColor = isLater ? color + '55' : color + 'AA'
+          }}
+          aria-label="Complete"
+        />
+      )}
+      {isDemo && (
+        <div style={{
+          width: '13px', height: '13px', borderRadius: '50%', flexShrink: 0, marginTop: '2px',
+          border: `1px solid ${isLater ? color + '44' : color + '88'}`,
+        }} />
+      )}
 
       {/* Text */}
       <span style={{
         fontFamily: 'DM Sans, sans-serif',
-        fontSize: '0.75rem',
-        color: '#C8B89A',
+        fontSize: '0.7rem',
+        color: isLater ? '#8A7A6A' : '#C8B89A',
         flex: 1,
         lineHeight: 1.4,
+        fontStyle: isLater ? 'italic' : 'normal',
         overflow: expanded ? 'visible' : 'hidden',
         textOverflow: expanded ? 'clip' : 'ellipsis',
         whiteSpace: expanded ? 'normal' : 'nowrap',
@@ -109,15 +125,11 @@ function TodoRow({ todo, onComplete, fading }: TodoRowProps) {
         {todo.text}
       </span>
 
-      {/* Due date */}
+      {/* Due */}
       {due && (
         <span style={{
-          fontFamily: 'DM Mono, monospace',
-          fontSize: '0.5625rem',
-          color: due.color,
-          flexShrink: 0,
-          marginTop: '2px',
-          letterSpacing: '0.03em',
+          fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+          color: due.color, flexShrink: 0, marginTop: '3px', letterSpacing: '0.02em',
         }}>
           {due.text}
         </span>
@@ -127,29 +139,28 @@ function TodoRow({ todo, onComplete, fading }: TodoRowProps) {
 }
 
 const FLOW_PILLS = [
-  { key: 'academic', label: 'Academic', color: '#3A8A8A' },
-  { key: 'work',     label: 'Work',     color: '#3A5F8A' },
-  { key: null,       label: 'Life',     color: '#6B5540' },
+  { key: 'academic' as const, label: 'Academic', color: '#3A8A8A' },
+  { key: 'work'     as const, label: 'Work',     color: '#3A5F8A' },
+  { key: null,                label: 'Life',     color: '#6B5540' },
 ]
 
 export default function TodoWidget() {
-  const [tab, setTab] = useState<TabKey>('short_term')
+  const [filter, setFilter] = useState<FilterKey>('all')
   const [todos, setTodos] = useState<Todo[]>([])
   const [completedToday, setCompletedToday] = useState<Todo[]>([])
   const [loading, setLoading] = useState(true)
   const [adding, setAdding] = useState(false)
   const [newText, setNewText] = useState('')
   const [newFlow, setNewFlow] = useState<string | null>(null)
+  const [newCategory, setNewCategory] = useState<'short_term' | 'long_term'>('short_term')
   const [newDue, setNewDue] = useState('')
   const [fadingIds, setFadingIds] = useState<Set<string>>(new Set())
   const [archiveOpen, setArchiveOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    if (adding) inputRef.current?.focus()
-  }, [adding])
+  useEffect(() => { if (adding) inputRef.current?.focus() }, [adding])
 
-  async function loadTodos() {
+  async function load() {
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
@@ -162,117 +173,114 @@ export default function TodoWidget() {
     setLoading(false)
   }
 
-  useEffect(() => { loadTodos() }, [])
+  useEffect(() => { load() }, [])
 
   async function handleAdd() {
     if (!newText.trim()) { setAdding(false); return }
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
-    const category = tab === 'long_term' ? 'long_term' : 'short_term'
-    const todo = await addTodo(user.id, newText.trim(), newFlow, category, newDue || null)
+    const todo = await addTodo(user.id, newText.trim(), newFlow, newCategory, newDue || null)
     setTodos(prev => [...prev, todo])
-    setNewText('')
-    setNewFlow(null)
-    setNewDue('')
-    setAdding(false)
+    setNewText(''); setNewFlow(null); setNewDue(''); setAdding(false)
   }
 
   async function handleComplete(id: string) {
-    // Start fade
     setFadingIds(prev => new Set(prev).add(id))
-    // After fade delay, complete in DB and remove from list
     setTimeout(async () => {
       await completeTodo(id)
       setTodos(prev => prev.filter(t => t.id !== id))
       setFadingIds(prev => { const s = new Set(prev); s.delete(id); return s })
-      // Refresh completed today
       const supabase = createClient()
       const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
-        const completed = await getCompletedToday(user.id)
-        setCompletedToday(completed)
-      }
+      if (user) setCompletedToday(await getCompletedToday(user.id))
     }, 1500)
   }
 
-  const filtered = todos.filter(t =>
-    tab === 'goals' ? false : t.category === tab
-  )
+  const displayTodos = loading ? [] : todos.length === 0 ? DEMO_TODOS : todos
+  const isDemo = todos.length === 0 && !loading
 
-  const tabs: { key: TabKey; label: string }[] = [
-    { key: 'short_term', label: 'NOW' },
-    { key: 'long_term',  label: 'LATER' },
-    { key: 'goals',      label: 'GOALS' },
-  ]
+  const filtered = displayTodos.filter(t =>
+    filter === 'all' ? true : t.category === filter
+  )
+  // Sort: short_term first, then long_term
+  const sorted = [...filtered].sort((a, b) => {
+    if (a.category === b.category) return 0
+    return a.category === 'short_term' ? -1 : 1
+  })
 
   return (
-    <div className="card" style={{
-      padding: '14px',
-      position: 'relative',
-      overflow: 'hidden',
+    <div style={{
+      background: 'rgba(255,255,255,0.025)',
+      border: '1px solid rgba(61,46,30,0.25)',
+      borderRadius: '8px',
+      padding: '12px 12px 10px',
     }}>
+
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '9px' }}>
         <span style={{
-          fontFamily: 'DM Mono, monospace',
-          fontSize: '0.625rem',
-          color: '#6B5540',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
+          fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+          color: '#4A3C2A', letterSpacing: '0.12em', textTransform: 'uppercase',
         }}>
           To-Do
         </span>
-        <button
-          onClick={() => setAdding(v => !v)}
-          style={{
-            width: '20px', height: '20px', borderRadius: '5px',
-            border: '1px solid rgba(184,74,74,0.35)',
-            background: 'rgba(184,74,74,0.1)',
-            cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: 'var(--accent-coral)',
-            transition: 'background 0.15s ease, border-color 0.15s ease',
-            padding: 0,
-          }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(184,74,74,0.2)' }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(184,74,74,0.1)' }}
-          aria-label="Add task"
-        >
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-            <line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-            <line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        </button>
-      </div>
 
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: '12px', marginBottom: '10px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '8px' }}>
-        {tabs.map(t => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          {/* Filters */}
+          {(['all', 'short_term', 'long_term'] as FilterKey[]).map(f => {
+            const label = f === 'all' ? 'All' : f === 'short_term' ? 'Now' : 'Later'
+            const active = filter === f
+            return (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                style={{
+                  fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+                  letterSpacing: '0.08em', textTransform: 'uppercase',
+                  padding: '2px 6px', borderRadius: '3px', cursor: 'pointer',
+                  border: active ? '1px solid rgba(107,85,64,0.5)' : '1px solid transparent',
+                  background: active ? 'rgba(107,85,64,0.12)' : 'transparent',
+                  color: active ? '#C8B89A' : '#4A3C2A',
+                  transition: 'all 0.1s ease',
+                }}
+              >
+                {label}
+              </button>
+            )
+          })}
+
+          {/* Add button */}
           <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
+            onClick={() => setAdding(v => !v)}
             style={{
-              fontFamily: 'DM Mono, monospace',
-              fontSize: '0.5625rem',
-              letterSpacing: '0.08em',
-              color: tab === t.key ? '#C8B89A' : '#55545A',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: '0 0 6px',
-              borderBottom: tab === t.key ? '1px solid #6B5540' : '1px solid transparent',
-              marginBottom: '-9px',
-              transition: 'color 0.15s ease',
+              width: '18px', height: '18px', borderRadius: '4px',
+              border: '1px solid rgba(184,74,74,0.3)',
+              background: adding ? 'rgba(184,74,74,0.15)' : 'transparent',
+              cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#B84A4A', marginLeft: '2px', padding: 0,
+              transition: 'background 0.15s ease',
             }}
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(184,74,74,0.15)' }}
+            onMouseLeave={e => { if (!adding) (e.currentTarget as HTMLButtonElement).style.background = 'transparent' }}
+            aria-label="Add task"
           >
-            {t.label}
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+              <line x1="4" y1="1" x2="4" y2="7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              <line x1="1" y1="4" x2="7" y2="4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
           </button>
-        ))}
+        </div>
       </div>
 
-      {/* Inline add input */}
+      {/* Inline add */}
       {adding && (
-        <div style={{ marginBottom: '8px', padding: '8px', background: 'rgba(255,255,255,0.03)', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
+        <div style={{
+          marginBottom: '8px', padding: '8px',
+          background: 'rgba(255,255,255,0.025)',
+          border: '1px solid rgba(61,46,30,0.3)',
+          borderRadius: '5px',
+        }}>
           <input
             ref={inputRef}
             type="text"
@@ -285,118 +293,130 @@ export default function TodoWidget() {
             placeholder="Add a task..."
             style={{
               width: '100%', background: 'none', border: 'none', outline: 'none',
-              fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: '#C8B89A',
-              marginBottom: '8px',
+              fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#C8B89A',
+              marginBottom: '7px',
             }}
           />
-          {/* Flow pills */}
           <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', marginBottom: '6px' }}>
+            {/* Category */}
+            {(['short_term', 'long_term'] as const).map(cat => (
+              <button
+                key={cat}
+                onClick={() => setNewCategory(cat)}
+                style={{
+                  fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.06em',
+                  padding: '2px 6px', borderRadius: '3px', cursor: 'pointer',
+                  border: `1px solid ${newCategory === cat ? '#6B5540' : 'rgba(61,46,30,0.3)'}`,
+                  background: newCategory === cat ? 'rgba(107,85,64,0.2)' : 'transparent',
+                  color: newCategory === cat ? '#C8B89A' : '#4A3C2A',
+                  transition: 'all 0.1s ease',
+                }}
+              >
+                {cat === 'short_term' ? 'Now' : 'Later'}
+              </button>
+            ))}
+            <div style={{ width: '1px', background: 'rgba(61,46,30,0.3)', margin: '0 2px' }} />
+            {/* Flow */}
             {FLOW_PILLS.map(pill => (
               <button
                 key={String(pill.key)}
                 onClick={() => setNewFlow(newFlow === pill.key ? null : pill.key)}
                 style={{
-                  fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', letterSpacing: '0.06em',
-                  padding: '2px 7px', borderRadius: '4px', cursor: 'pointer',
-                  border: `1px solid ${pill.color}`,
-                  background: newFlow === pill.key ? pill.color + '33' : 'transparent',
-                  color: newFlow === pill.key ? pill.color : '#6B5540',
-                  transition: 'background 0.1s ease, color 0.1s ease',
+                  fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.06em',
+                  padding: '2px 6px', borderRadius: '3px', cursor: 'pointer',
+                  border: `1px solid ${newFlow === pill.key ? pill.color + 'AA' : 'rgba(61,46,30,0.3)'}`,
+                  background: newFlow === pill.key ? pill.color + '22' : 'transparent',
+                  color: newFlow === pill.key ? pill.color : '#4A3C2A',
+                  transition: 'all 0.1s ease',
                 }}
               >
                 {pill.label}
               </button>
             ))}
           </div>
-          {/* Due date */}
           <input
             type="date"
             value={newDue}
             onChange={e => setNewDue(e.target.value)}
             style={{
-              background: 'none', border: '1px solid var(--border-subtle)', borderRadius: '4px',
-              padding: '2px 6px', fontSize: '0.625rem',
-              fontFamily: 'DM Mono, monospace', color: '#6B5540', outline: 'none', cursor: 'pointer',
+              background: 'none', border: '1px solid rgba(61,46,30,0.3)', borderRadius: '3px',
+              padding: '2px 5px', fontSize: '0.5625rem',
+              fontFamily: 'DM Mono, monospace', color: '#4A3C2A', outline: 'none', cursor: 'pointer',
             }}
           />
         </div>
       )}
 
-      {/* List area */}
+      {/* Task list */}
       <div style={{
-        maxHeight: '200px',
-        overflowY: 'auto',
-        maskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
-        WebkitMaskImage: 'linear-gradient(to bottom, black 85%, transparent 100%)',
+        display: 'flex', flexDirection: 'column', gap: '3px',
+        maxHeight: '180px', overflowY: 'auto',
+        maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+        WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
       }}>
         {loading ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            <SkeletonRow /><SkeletonRow /><SkeletonRow />
-          </div>
-        ) : tab === 'goals' ? (
-          <p style={{
-            fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem',
-            color: '#55545A', fontStyle: 'italic', padding: '12px 0',
-          }}>
-            Coming soon
-          </p>
-        ) : filtered.length === 0 ? (
-          <p style={{
-            fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem',
-            color: '#55545A', fontStyle: 'italic', padding: '8px 0',
-          }}>
-            {tab === 'short_term' ? 'No active tasks' : 'No long-term tasks'}
+          // Skeleton
+          [0,1,2].map(i => (
+            <div key={i} style={{ display: 'flex', gap: '7px', padding: '5px 6px 5px 8px', borderLeft: '1.5px solid #2C1E10' }}>
+              <div style={{ width: '13px', height: '13px', borderRadius: '50%', background: '#2A1E10', flexShrink: 0, marginTop: '2px' }} />
+              <div style={{ height: '9px', borderRadius: '3px', background: '#2A1E10', width: `${60 + i * 20}%`, marginTop: '2px' }} />
+            </div>
+          ))
+        ) : sorted.length === 0 ? (
+          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#3D2E1E', fontStyle: 'italic', padding: '4px 0' }}>
+            No tasks
           </p>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            {filtered.map(todo => (
-              <TodoRow
-                key={todo.id}
-                todo={todo}
-                onComplete={handleComplete}
-                fading={fadingIds.has(todo.id)}
-              />
-            ))}
-          </div>
+          sorted.map(todo => (
+            <TodoRow
+              key={todo.id}
+              todo={todo}
+              onComplete={handleComplete}
+              fading={fadingIds.has(todo.id)}
+              isDemo={isDemo}
+            />
+          ))
         )}
       </div>
 
-      {/* Completed today / archive */}
-      {(completedToday.length > 0 || !loading) && (
-        <div style={{ marginTop: '10px', borderTop: '1px solid var(--border-subtle)', paddingTop: '8px' }}>
+      {/* Demo label */}
+      {isDemo && (
+        <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', color: '#3D2E1E', letterSpacing: '0.06em', marginTop: '8px' }}>
+          example tasks — add yours with +
+        </p>
+      )}
+
+      {/* Completed today */}
+      {completedToday.length > 0 && (
+        <div style={{ marginTop: '8px', borderTop: '1px solid rgba(61,46,30,0.2)', paddingTop: '6px' }}>
           <button
             onClick={() => setArchiveOpen(v => !v)}
             style={{
-              fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', letterSpacing: '0.08em',
-              color: '#55545A', background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-              display: 'flex', alignItems: 'center', gap: '4px',
+              fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.06em',
+              color: '#4A3C2A', background: 'none', border: 'none', cursor: 'pointer', padding: 0,
+              display: 'flex', alignItems: 'center', gap: '3px',
             }}
           >
             <span style={{ transition: 'transform 0.15s ease', display: 'inline-block', transform: archiveOpen ? 'rotate(90deg)' : 'rotate(0)' }}>›</span>
-            Completed today ({completedToday.length})
+            Done today ({completedToday.length})
           </button>
-          {archiveOpen && completedToday.length > 0 && (
-            <div style={{ marginTop: '6px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          {archiveOpen && (
+            <div style={{ marginTop: '5px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
               {completedToday.map(todo => (
                 <div key={todo.id} style={{
-                  display: 'flex', alignItems: 'center', gap: '8px',
-                  padding: '5px 8px', borderLeft: `2px solid ${flowColor(todo.flow)}`,
-                  opacity: 0.4,
+                  display: 'flex', gap: '7px', padding: '4px 6px 4px 8px',
+                  borderLeft: `1.5px solid ${flowColor(todo.flow)}55`, opacity: 0.4,
                 }}>
-                  {/* Filled checkbox */}
                   <div style={{
-                    width: '14px', height: '14px', borderRadius: '50%', flexShrink: 0,
+                    width: '13px', height: '13px', borderRadius: '50%', flexShrink: 0, marginTop: '2px',
                     background: flowColor(todo.flow),
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
-                    <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                      <polyline points="1.5,4 3,6 6.5,2" stroke="#1A1208" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <svg width="7" height="7" viewBox="0 0 7 7" fill="none">
+                      <polyline points="1,3.5 2.8,5.5 6,1.5" stroke="#1A1208" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </div>
-                  <span style={{
-                    fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: '#C8B89A',
-                    textDecoration: 'line-through',
-                  }}>
+                  <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#C8B89A', textDecoration: 'line-through' }}>
                     {todo.text}
                   </span>
                 </div>
@@ -405,6 +425,51 @@ export default function TodoWidget() {
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+// ── Goals stub — separate export for page layout ──────────────────────────────
+
+export function GoalsStub() {
+  return (
+    <div style={{
+      padding: '10px 12px',
+      borderTop: '1px solid rgba(61,46,30,0.15)',
+      marginTop: '2px',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+        <span style={{
+          fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+          color: '#4A3C2A', letterSpacing: '0.12em', textTransform: 'uppercase',
+        }}>
+          Goals
+        </span>
+      </div>
+      {/* Example goal item */}
+      <div style={{
+        display: 'flex', alignItems: 'flex-start', gap: '7px',
+        padding: '5px 6px 5px 8px',
+        borderLeft: '1.5px solid #7A4A8A55',
+        opacity: 0.5,
+      }}>
+        <div style={{
+          width: '13px', height: '13px', borderRadius: '3px', flexShrink: 0, marginTop: '2px',
+          border: '1px solid #7A4A8A88',
+        }} />
+        <span style={{
+          fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem',
+          color: '#8A7A6A', fontStyle: 'italic', flex: 1,
+        }}>
+          Run 1 mile under 9 mins
+        </span>
+      </div>
+      <p style={{
+        fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+        color: '#3D2E1E', letterSpacing: '0.06em', marginTop: '8px',
+      }}>
+        Goals & bucket list — coming soon
+      </p>
     </div>
   )
 }
