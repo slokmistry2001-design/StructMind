@@ -6,9 +6,9 @@
 
 ## CURRENT BUILD STATE
 
-**Phase:** 3C complete — confirmation screen fully wired
-**Next task:** Phase 3D — save confirmed items to Supabase tables
-**Last commit:** 061a774
+**Phase:** 3D complete — Brain Dump fully wired end-to-end
+**Next task:** Phase 4 — Health + Nutrition Flow pages (/flow/health, /flow/nutrition)
+**Last commit:** d3eb9a3
 **Codebase status:** Running locally at localhost:3000. Build passes, 0 TypeScript errors.
 
 ---
@@ -99,20 +99,17 @@ Then open `http://<IP>:3000` on iPhone (both must be on same WiFi).
 - `components/brain-dump/BrainDumpConfirm.tsx` — confirmation view: flow sections with coloured left-border + DM Mono label + icon, item rows with circular checkbox toggle (flow-coloured when checked), DM Mono detail line for numerics, amber "Needs Review" section for ambiguous items, Back + Confirm & Save actions, `bc-enter` fade-in animation
 - `BrainDumpModal.tsx` — `view: 'input'|'confirm'` + `parsed: ParsedDump|null` state; on API success sets parsed + switches to confirm; Back returns to input; `onConfirm` logs confirmed items to console (Phase 3D will save); resets all state on close
 
-## NEXT TASK — PHASE 3D
+## PHASE 3D — COMPLETE
 
-Save confirmed items to Supabase. For each checked ConfirmItem, insert into the correct table:
-- health.exercises → exercise_sets (linked to workout_logs)
-- health.workout / sleep → workout_logs
-- nutrition.meals → nutrition_logs
-- money.expenses → expenses
-- reading → books (upsert by title)
-- music.songs → songs
-- sports → workout_logs (type = sport)
-- people.mentioned → people + interactions
-- work → work_logs
-- projects → project_logs
-- academic → academic_logs
-- journal → journal_entries
+- Supabase migration applied: 13 tables with RLS (workout_logs, exercise_sets, nutrition_logs, books, songs, expenses, journal_entries, people, interactions, academic_logs, work_logs, project_logs, brain_dumps)
+- `types/brainDump.ts` — `ConfirmItem.rawData?: Record<string, unknown>` added; `flattenParsed` attaches raw insert payloads
+- `lib/actions/saveBrainDump.ts` — browser Supabase client; inserts all confirmed items into correct tables concurrently (Promise.allSettled); people upserted by name + interaction logged; books upserted by title; exercise_sets linked to parent workout_log
+- `BrainDumpModal.tsx` — `onConfirm` calls `saveBrainDump`, `isSaving`/`saveError` states, save errors shown inline without closing modal
+- `BrainDumpConfirm.tsx` — `isSaving` prop: button disabled + "Saving..." label while in flight
 
-All inserts fire simultaneously (Promise.all). On error: show inline error, do not close modal.
+## NEXT TASK — PHASE 4
+
+Build Health + Nutrition Flow pages:
+- `/flow/health` — list of workout_logs + exercise_sets, stats (total sessions, volume), add-entry form
+- `/flow/nutrition` — list of nutrition_logs, stats (avg protein, avg calories), add-entry form
+Both follow the same page structure: list view + stats card + add-entry button.
