@@ -67,7 +67,7 @@ export default async function DashboardPage() {
     <div>
 
       {/* ── Header — 3-col: greeting | todo+note | calendar ─────────────────── */}
-      <div className="dash-header-row" style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', marginBottom: '24px' }}>
+      <div className="dash-header-row" style={{ display: 'flex', alignItems: 'stretch', gap: '20px', marginBottom: '24px' }}>
 
         {/* Left — greeting */}
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -92,10 +92,10 @@ export default async function DashboardPage() {
 
         {/* Middle — Goals + Todo side by side */}
         <div className="dash-middle-col" style={{ flex: '0 0 420px', display: 'flex', flexDirection: 'row', gap: '12px', alignItems: 'stretch' }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ flex: 1, minWidth: 0, height: '100%' }}>
             <GoalsWidget />
           </div>
-          <div style={{ flex: '1.2', minWidth: 0 }}>
+          <div style={{ flex: '1.2', minWidth: 0, height: '100%' }}>
             <TodoWidget />
           </div>
         </div>

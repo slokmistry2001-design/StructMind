@@ -1,25 +1,47 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { DayEntry } from '@/lib/supabase/calendar'
 
 interface DayModalProps {
   date: string   // YYYY-MM-DD
   onClose: () => void
+  demoEntries?: DayEntry[]
+  clickPos?: { x: number; y: number }
 }
 
-export default function DayModal({ date, onClose }: DayModalProps) {
-  const [entries, setEntries] = useState<DayEntry[]>([])
-  const [loading, setLoading] = useState(true)
+export default function DayModal({ date, onClose, demoEntries, clickPos }: DayModalProps) {
+  const [entries, setEntries] = useState<DayEntry[]>(demoEntries ?? [])
+  const [loading, setLoading]   = useState(!demoEntries)
+  const [pos, setPos]           = useState<{ top: number; left: number } | null>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (demoEntries) return
     fetch(`/api/dashboard/calendar/day?date=${date}`)
       .then(r => r.json())
       .then(d => { setEntries(Array.isArray(d) ? d : []); setLoading(false) })
       .catch(() => setLoading(false))
-  }, [date])
+  }, [date, demoEntries])
 
-  // Close on Escape
+  // Position near click, flip if near viewport edge
+  useEffect(() => {
+    if (!clickPos) return
+    const W = 320
+    const H = cardRef.current?.offsetHeight ?? 280
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+
+    let left = clickPos.x + 8
+    if (left + W > vw - 12) left = clickPos.x - W - 14
+
+    let top = clickPos.y - H / 2
+    if (top + H > vh - 12) top = vh - H - 12
+    if (top < 12) top = 12
+
+    setPos({ top, left })
+  }, [clickPos, loading])
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', handler)
@@ -27,9 +49,9 @@ export default function DayModal({ date, onClose }: DayModalProps) {
   }, [onClose])
 
   const d = new Date(date + 'T12:00:00')
-  const dateLabel = d.toLocaleDateString('en-US', {
-    weekday: 'long', month: 'long', day: 'numeric',
-  }).toUpperCase()
+  const weekday = d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()
+  const dayNum  = d.getDate()
+  const headerLabel = `${weekday} ${dayNum}`
 
   // Group by flow
   const groups: Record<string, DayEntry[]> = {}
@@ -37,6 +59,10 @@ export default function DayModal({ date, onClose }: DayModalProps) {
     if (!groups[e.flow]) groups[e.flow] = []
     groups[e.flow].push(e)
   })
+  const flowKeys = Object.keys(groups)
+
+  // Positioning: if no clickPos → centered fallback
+  const isCentered = !clickPos || !pos
 
   return (
     <>
@@ -45,59 +71,79 @@ export default function DayModal({ date, onClose }: DayModalProps) {
         onClick={onClose}
         style={{
           position: 'fixed', inset: 0,
-          background: 'rgba(10,7,3,0.75)',
-          backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)',
+          background: 'rgba(10,7,3,0.6)',
+          backdropFilter: 'blur(2px)', WebkitBackdropFilter: 'blur(2px)',
           zIndex: 200,
-          animation: 'dmFadeIn 0.2s ease forwards',
+          animation: 'dmFadeIn 0.15s ease forwards',
         }}
       />
 
       {/* Modal card */}
       <div
+        ref={cardRef}
         role="dialog"
         aria-modal="true"
-        style={{
+        style={isCentered ? {
           position: 'fixed', top: '50%', left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: '420px', maxWidth: 'calc(100vw - 32px)',
-          background: 'var(--surface)',
+          width: '320px', maxWidth: 'calc(100vw - 24px)',
+          background: '#1E1508',
           border: '1px solid #4A3828',
-          borderRadius: '14px',
-          padding: '24px',
+          borderRadius: '10px',
+          padding: '14px 14px 12px',
           zIndex: 201,
-          animation: 'dmModalIn 0.25s cubic-bezier(.34,1.56,.64,1) forwards',
+          boxShadow: '0 24px 60px rgba(0,0,0,0.8)',
+          animation: 'dmModalIn 0.2s cubic-bezier(.34,1.56,.64,1) forwards',
+          maxHeight: '75vh',
           display: 'flex', flexDirection: 'column',
-          maxHeight: '85vh',
+        } : {
+          position: 'fixed',
+          top: pos!.top,
+          left: pos!.left,
+          width: '320px', maxWidth: 'calc(100vw - 24px)',
+          background: '#1E1508',
+          border: '1px solid #4A3828',
+          borderRadius: '10px',
+          padding: '14px 14px 12px',
+          zIndex: 201,
+          boxShadow: '0 24px 60px rgba(0,0,0,0.8)',
+          animation: 'dmModalIn 0.2s cubic-bezier(.34,1.56,.64,1) forwards',
+          maxHeight: '75vh',
+          display: 'flex', flexDirection: 'column',
         }}
       >
         {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px', flexShrink: 0 }}>
-          <div>
-            <p style={{
-              fontFamily: 'DM Mono, monospace', fontSize: '0.75rem',
-              color: '#C8B89A', textTransform: 'uppercase', letterSpacing: '0.06em',
-              marginBottom: '6px',
+        <div style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          marginBottom: '10px', flexShrink: 0,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{
+              fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem',
+              fontWeight: 600, color: '#C8B89A',
+              letterSpacing: '0.06em',
             }}>
-              {dateLabel}
-            </p>
-            <div style={{
-              display: 'inline-flex', alignItems: 'center',
-              background: '#2C2216', borderRadius: '5px', padding: '2px 8px',
-              fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: '#8A7660',
-            }}>
-              {loading ? '…' : `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`}
-            </div>
+              {headerLabel}
+            </span>
+            {!loading && (
+              <span style={{
+                fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+                color: '#55545A', letterSpacing: '0.04em',
+              }}>
+                · {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+              </span>
+            )}
           </div>
           <button
             onClick={onClose}
             style={{
               background: 'none', border: 'none', cursor: 'pointer',
-              color: '#6B5540', fontSize: '1.4rem', lineHeight: 1,
-              padding: '0 4px', borderRadius: '4px',
-              transition: 'color 0.15s ease', flexShrink: 0, marginTop: '-2px',
+              color: '#55545A', fontSize: '1.1rem', lineHeight: 1,
+              padding: '0 2px', borderRadius: '3px',
+              transition: 'color 0.15s ease', flexShrink: 0,
             }}
             onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#C8B89A' }}
-            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = '#6B5540' }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = '#55545A' }}
             aria-label="Close"
           >
             ×
@@ -105,79 +151,74 @@ export default function DayModal({ date, onClose }: DayModalProps) {
         </div>
 
         {/* Body */}
-        <div style={{ overflowY: 'auto', flex: 1, maxHeight: '60vh' }}>
+        <div style={{ overflowY: 'auto', flex: 1 }}>
           {loading ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {[1, 2, 3].map(i => (
-                <div key={i} className="skeleton" style={{ height: '52px', borderRadius: '8px' }} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {[70, 55, 80].map((w, i) => (
+                <div key={i} style={{
+                  height: '8px', borderRadius: '3px',
+                  background: '#2C2010', width: `${w}%`,
+                }}/>
               ))}
             </div>
           ) : entries.length === 0 ? (
             <div style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center',
-              justifyContent: 'center', padding: '36px 0', gap: '12px',
+              justifyContent: 'center', padding: '24px 0', gap: '8px',
             }}>
               <div style={{
-                width: '32px', height: '32px', borderRadius: '50%',
+                width: '24px', height: '24px', borderRadius: '50%',
                 border: '1px solid #3D2E1E', opacity: 0.4,
-              }} />
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: '#6B5540' }}>
-                Nothing logged this day
+              }}/>
+              <p style={{
+                fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: '#55545A',
+              }}>
+                Nothing logged
               </p>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {Object.entries(groups).map(([flow, flowEntries]) => (
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {flowKeys.map((flow, fi) => (
                 <div key={flow}>
-                  {/* Flow header */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                  {/* Divider between flow groups */}
+                  {fi > 0 && (
+                    <div style={{ height: '1px', background: '#2C2010', margin: '8px 0' }}/>
+                  )}
+
+                  {/* Flow label */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
                     <div style={{
-                      width: '6px', height: '6px', borderRadius: '50%',
-                      background: flowEntries[0].flowColor, flexShrink: 0,
-                    }} />
+                      width: '5px', height: '5px', borderRadius: '50%',
+                      background: groups[flow][0].flowColor, flexShrink: 0,
+                    }}/>
                     <span style={{
-                      fontFamily: 'DM Mono, monospace', fontSize: '0.6rem',
-                      color: flowEntries[0].flowColor,
-                      letterSpacing: '0.08em', textTransform: 'uppercase',
+                      fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+                      color: groups[flow][0].flowColor,
+                      letterSpacing: '0.1em', textTransform: 'uppercase',
                     }}>
                       {flow}
                     </span>
                   </div>
+
                   {/* Entries */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    {flowEntries.map((e, i) => (
-                      <div key={i} style={{
-                        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                        padding: '8px 10px',
-                        background: 'var(--surface-elevated)',
-                        borderRadius: '7px',
-                        gap: '12px',
-                      }}>
-                        <div style={{ minWidth: 0 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', paddingLeft: '10px' }}>
+                    {groups[flow].map((e, i) => (
+                      <div key={i}>
+                        <p style={{
+                          fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem',
+                          fontWeight: 500, color: '#C8B89A',
+                          lineHeight: 1.3,
+                        }}>
+                          {e.type}
+                        </p>
+                        {e.detail && (
                           <p style={{
-                            fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem',
-                            color: '#C8B89A', marginBottom: e.detail ? '1px' : 0,
-                            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                            fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem',
+                            fontWeight: 400, color: '#6B5540',
+                            lineHeight: 1.3, marginTop: '1px',
                           }}>
-                            {e.type}
+                            {e.detail}
                           </p>
-                          {e.detail && (
-                            <p style={{
-                              fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem',
-                              color: '#8A7660',
-                              overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                            }}>
-                              {e.detail}
-                            </p>
-                          )}
-                        </div>
-                        {e.time && (
-                          <span style={{
-                            fontFamily: 'DM Mono, monospace', fontSize: '0.6rem',
-                            color: '#55545A', flexShrink: 0,
-                          }}>
-                            {e.time}
-                          </span>
                         )}
                       </div>
                     ))}
@@ -192,8 +233,8 @@ export default function DayModal({ date, onClose }: DayModalProps) {
       <style>{`
         @keyframes dmFadeIn  { from { opacity: 0 } to { opacity: 1 } }
         @keyframes dmModalIn {
-          from { opacity: 0; transform: translate(-50%, -50%) scale(0.92) }
-          to   { opacity: 1; transform: translate(-50%, -50%) scale(1)    }
+          from { opacity: 0; transform: ${isCentered ? 'translate(-50%, -50%) ' : ''}scale(0.9) }
+          to   { opacity: 1; transform: ${isCentered ? 'translate(-50%, -50%) ' : ''}scale(1) }
         }
       `}</style>
     </>
