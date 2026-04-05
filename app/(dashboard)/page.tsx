@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/Icons'
 import Badge from '@/components/ui/Badge'
 import ActivityCalendar from '@/components/dashboard/ActivityCalendar'
+import TodoWidget from '@/components/dashboard/TodoWidget'
 
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
@@ -64,9 +65,11 @@ export default async function DashboardPage() {
   return (
     <div>
 
-      {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <div className="dash-header-row" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '24px', marginBottom: '24px' }}>
-        <div>
+      {/* ── Header — 3-col: greeting | todo+note | calendar ─────────────────── */}
+      <div className="dash-header-row" style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', marginBottom: '24px' }}>
+
+        {/* Left — greeting */}
+        <div style={{ flex: 1, minWidth: 0 }}>
           <h1 style={{
             fontFamily: 'Cormorant Garamond, Georgia, serif',
             fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
@@ -85,12 +88,23 @@ export default async function DashboardPage() {
             }
           </p>
         </div>
-        <ActivityCalendar />
+
+        {/* Middle — Todo + Pinned Note stacked */}
+        <div className="dash-middle-col" style={{ flex: '1.2', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <TodoWidget />
+        </div>
+
+        {/* Right — Activity Calendar */}
+        <div className="dash-calendar-col" style={{ flexShrink: 0 }}>
+          <ActivityCalendar />
+        </div>
+
       </div>
       <style>{`
-        @media (max-width: 899px) {
+        @media (max-width: 1023px) {
           .dash-header-row { flex-direction: column !important; }
-          .dash-header-row > :last-child { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+          .dash-middle-col { width: 100% !important; }
+          .dash-calendar-col { width: 100% !important; }
         }
       `}</style>
 
