@@ -23,7 +23,9 @@
       "Bash(git -C /Users/slok/Desktop/Claude/structmind diff -- components/ui/DoodleBackground.tsx)",
       "Bash(git -C /Users/slok/Desktop/Claude/structmind show HEAD:components/ui/DoodleBackground.tsx)",
       "mcp__claude_ai_Supabase__list_tables",
-      "mcp__claude_ai_Supabase__apply_migration"
+      "mcp__claude_ai_Supabase__apply_migration",
+      "Bash(open:*)",
+      "Bash(ls -la /Users/slok/Desktop/Claude/structmind/*.md)"
     ]
   }
 }

@@ -1,91 +1,248 @@
+'use client'
+
+import { useState, useRef, useEffect } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import type { User } from '@supabase/supabase-js'
-import { IconPencil } from './Icons'
+import { createClient } from '@/lib/supabase/client'
+import {
+  IconPencil, IconSearch, IconBell, IconPlus,
+  IconHealth, IconSports, IconNutrition, IconReading,
+  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
+  IconSignOut,
+} from './Icons'
+
+const QUICK_ADD_FLOWS = [
+  { label: 'Health',    path: '/flow/health',    Icon: IconHealth    },
+  { label: 'Sports',    path: '/flow/sports',    Icon: IconSports    },
+  { label: 'Nutrition', path: '/flow/nutrition', Icon: IconNutrition },
+  { label: 'Reading',   path: '/flow/reading',   Icon: IconReading   },
+  { label: 'Music',     path: '/flow/music',     Icon: IconMusic     },
+  { label: 'Academic',  path: '/flow/academic',  Icon: IconAcademic  },
+  { label: 'Work',      path: '/flow/work',      Icon: IconWork      },
+  { label: 'Projects',  path: '/flow/projects',  Icon: IconProjects  },
+  { label: 'People',    path: '/flow/people',    Icon: IconPeople    },
+  { label: 'Money',     path: '/flow/money',     Icon: IconMoney     },
+]
+
+const BREADCRUMB_MAP: Record<string, string> = {
+  '/': 'Dashboard',
+  '/flow/health': 'Health', '/flow/sports': 'Sports', '/flow/nutrition': 'Nutrition',
+  '/flow/reading': 'Reading', '/flow/music': 'Music', '/flow/academic': 'Academic',
+  '/flow/work': 'Work', '/flow/projects': 'Projects', '/flow/people': 'People', '/flow/money': 'Money',
+}
 
 interface TopBarProps {
   user: User
-  pageTitle?: string
   onOpenBrainDump?: () => void
 }
 
-export default function TopBar({ user, pageTitle, onOpenBrainDump }: TopBarProps) {
-  const fullName = user.user_metadata?.full_name || ''
-  const initial = (fullName[0] || user.email?.[0] || 'S').toUpperCase()
+export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
+  const pathname = usePathname()
+  const router = useRouter()
+  const [quickAddOpen, setQuickAddOpen] = useState(false)
+  const [avatarOpen, setAvatarOpen] = useState(false)
+  const [searchFocused, setSearchFocused] = useState(false)
+  const quickAddRef = useRef<HTMLDivElement>(null)
+  const avatarRef = useRef<HTMLDivElement>(null)
+
+  const initial = ((user.user_metadata?.full_name?.[0]) || user.email?.[0] || 'S').toUpperCase()
+
+  // Build breadcrumb
+  const isFlow = pathname.startsWith('/flow/')
+  const crumbLabel = BREADCRUMB_MAP[pathname] ?? 'Flow'
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (quickAddRef.current && !quickAddRef.current.contains(e.target as Node)) setQuickAddOpen(false)
+      if (avatarRef.current && !avatarRef.current.contains(e.target as Node)) setAvatarOpen(false)
+    }
+    document.addEventListener('mousedown', handleClick)
+    return () => document.removeEventListener('mousedown', handleClick)
+  }, [])
+
+  async function handleSignOut() {
+    const supabase = createClient()
+    await supabase.auth.signOut()
+    router.push('/login')
+    router.refresh()
+  }
 
   return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 20,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '16px',
-        padding: '0 var(--padding-desktop)',
-        height: '52px',
-        background: 'rgba(26,18,8,0.85)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid var(--border-subtle)',
-        flexShrink: 0,
-      }}
-      className="desktop-topbar"
-    >
-      {/* Left — page title */}
-      <p
-        style={{
-          fontFamily: 'Cormorant Garamond, serif',
-          color: 'var(--text-secondary)',
-          fontSize: '0.9375rem',
-          fontWeight: 500,
-          letterSpacing: '0.01em',
-        }}
-      >
-        {pageTitle ?? 'Dashboard'}
-      </p>
+    <header style={{
+      position: 'sticky', top: 0, zIndex: 20, flexShrink: 0,
+      display: 'flex', alignItems: 'center', gap: '12px',
+      padding: '0 20px', height: '56px',
+      background: 'rgba(26,18,8,0.88)',
+      backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+      borderBottom: '1px solid var(--border-subtle)',
+    }} className="desktop-topbar">
 
-      {/* Right — Brain Dump trigger + avatar */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      {/* Left — breadcrumb */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: '0 0 auto' }}>
+        {isFlow ? (
+          <>
+            <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
+              Dashboard
+            </span>
+            <span style={{ color: 'var(--text-tertiary)', fontSize: '0.6875rem' }}>/</span>
+            <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
+              {crumbLabel}
+            </span>
+          </>
+        ) : (
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
+            Dashboard
+          </span>
+        )}
+      </div>
+
+      {/* Center — search */}
+      <div style={{ flex: 1, maxWidth: '320px', margin: '0 auto', position: 'relative' }}>
+        <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
+          <IconSearch size={13} color="var(--text-tertiary)" />
+        </div>
+        <input
+          type="text"
+          placeholder="Search entries..."
+          onFocus={() => setSearchFocused(true)}
+          onBlur={() => setSearchFocused(false)}
+          style={{
+            width: '100%', height: '32px', paddingLeft: '30px', paddingRight: '12px',
+            background: searchFocused ? 'var(--surface-elevated)' : 'rgba(255,255,255,0.04)',
+            border: `1px solid ${searchFocused ? 'var(--border-emphasis)' : 'var(--border-subtle)'}`,
+            borderRadius: '7px', outline: 'none',
+            fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-primary)',
+            transition: 'background 0.15s ease, border-color 0.15s ease',
+          }}
+        />
+      </div>
+
+      {/* Right — actions */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+
+        {/* Notification bell */}
+        <button style={{
+          width: '32px', height: '32px', borderRadius: '7px', border: '1px solid var(--border-subtle)',
+          background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: 'var(--text-tertiary)', transition: 'border-color 0.15s ease, color 0.15s ease, background 0.15s ease',
+        }}
+          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border-emphasis)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)' }}
+          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border-subtle)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-tertiary)' }}
+          aria-label="Notifications"
+        >
+          <IconBell size={13} color="currentColor" />
+        </button>
+
+        {/* Quick Add dropdown */}
+        <div ref={quickAddRef} style={{ position: 'relative' }}>
+          <button
+            onClick={() => setQuickAddOpen(v => !v)}
+            style={{
+              height: '32px', padding: '0 10px', borderRadius: '7px',
+              border: '1px solid var(--border-subtle)', background: 'transparent',
+              cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px',
+              fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', fontWeight: 500,
+              color: 'var(--text-secondary)', transition: 'border-color 0.15s ease, color 0.15s ease, background 0.15s ease',
+            }}
+            onMouseEnter={e => { const b = e.currentTarget; b.style.borderColor = 'var(--border-emphasis)'; b.style.color = 'var(--text-primary)' }}
+            onMouseLeave={e => { const b = e.currentTarget; b.style.borderColor = 'var(--border-subtle)'; b.style.color = 'var(--text-secondary)' }}
+          >
+            <IconPlus size={12} color="currentColor" />
+            <span>Quick Add</span>
+          </button>
+
+          {quickAddOpen && (
+            <div style={{
+              position: 'absolute', top: 'calc(100% + 6px)', right: 0,
+              width: '176px', background: 'var(--surface-elevated)',
+              border: '1px solid var(--border-emphasis)', borderRadius: '10px',
+              padding: '4px', boxShadow: 'var(--shadow-elevated)', zIndex: 100,
+            }}>
+              <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', color: 'var(--text-tertiary)', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '6px 10px 4px' }}>
+                Add to Flow
+              </p>
+              {QUICK_ADD_FLOWS.map(({ label, path, Icon }) => (
+                <button
+                  key={path}
+                  onClick={() => { router.push(path); setQuickAddOpen(false) }}
+                  style={{
+                    width: '100%', display: 'flex', alignItems: 'center', gap: '8px',
+                    padding: '7px 10px', borderRadius: '7px', border: 'none',
+                    background: 'transparent', cursor: 'pointer',
+                    fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)',
+                    transition: 'background 0.1s ease, color 0.1s ease', textAlign: 'left',
+                  }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-primary)' }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)' }}
+                >
+                  <Icon size={13} color="currentColor" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Brain Dump button */}
         <button
           className="btn-primary"
-          style={{ width: 'auto', padding: '7px 14px', fontSize: '0.8125rem', gap: '6px', minHeight: '34px' }}
+          style={{ height: '32px', padding: '0 12px', fontSize: '0.8125rem', gap: '5px', minHeight: 'unset' }}
           onClick={onOpenBrainDump}
         >
-          <IconPencil size={13} color="currentColor" />
+          <IconPencil size={12} color="currentColor" />
           Brain Dump
         </button>
 
-        {/* Avatar */}
-        <div
-          style={{
-            width: '32px',
-            height: '32px',
-            borderRadius: '50%',
-            background: 'var(--surface-elevated)',
-            border: '1px solid var(--border-emphasis)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-          }}
-        >
-          <span
+        {/* Avatar + dropdown */}
+        <div ref={avatarRef} style={{ position: 'relative' }}>
+          <button
+            onClick={() => setAvatarOpen(v => !v)}
             style={{
-              fontFamily: 'DM Mono, monospace',
-              color: 'var(--text-secondary)',
-              fontSize: '0.6875rem',
-              fontWeight: 500,
+              width: '32px', height: '32px', borderRadius: '50%',
+              background: 'var(--surface-elevated)', border: '1px solid var(--border-emphasis)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              cursor: 'pointer', flexShrink: 0, transition: 'border-color 0.15s ease',
             }}
+            aria-label="Account menu"
           >
-            {initial}
-          </span>
+            <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.625rem', fontWeight: 500 }}>
+              {initial}
+            </span>
+          </button>
+
+          {avatarOpen && (
+            <div style={{
+              position: 'absolute', top: 'calc(100% + 6px)', right: 0,
+              width: '148px', background: 'var(--surface-elevated)',
+              border: '1px solid var(--border-emphasis)', borderRadius: '10px',
+              padding: '4px', boxShadow: 'var(--shadow-elevated)', zIndex: 100,
+            }}>
+              <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', color: 'var(--text-tertiary)', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '6px 10px 4px' }}>
+                {user.email?.split('@')[0]}
+              </p>
+              <button
+                onClick={handleSignOut}
+                style={{
+                  width: '100%', display: 'flex', alignItems: 'center', gap: '8px',
+                  padding: '7px 10px', borderRadius: '7px', border: 'none',
+                  background: 'transparent', cursor: 'pointer',
+                  fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)',
+                  transition: 'background 0.1s ease, color 0.1s ease',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-primary)' }}
+                onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)' }}
+              >
+                <IconSignOut size={13} color="currentColor" />
+                <span>Sign out</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 767px) {
-          .desktop-topbar { display: none !important; }
-        }
+        @media (max-width: 899px) { .desktop-topbar { display: none !important; } }
       `}</style>
     </header>
   )

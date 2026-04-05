@@ -197,6 +197,54 @@ export function IconMic({ size, color, strokeWidth }: IconProps = {}) {
   )
 }
 
+export function IconSearch({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="8.5" cy="8.5" r="5.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <line x1="12.5" y1="12.5" x2="17" y2="17" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconBell({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 2 Q14 2 15 7 L16 13 L4 13 L5 7 Q6 2 10 2 Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+      <path d="M8 13 Q8 16 10 16 Q12 16 12 13" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconPlus({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="3" x2="10" y2="17" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <line x1="3" y1="10" x2="17" y2="10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconChevronDown({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="5,8 10,13 15,8" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function IconChevronRight({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="8,5 13,10 8,15" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function IconClose({ size, color, strokeWidth }: IconProps = {}) {
   const p = base({ size, color, strokeWidth })
   return (
