@@ -4,7 +4,7 @@
 ## CURRENT STATE
 **Phase:** Dashboard KPIs + streak engine complete
 **Next:** Phase 4 — Health + Nutrition Flow pages
-**Last commit:** 2e4d9aa
+**Last commit:** 8656c25
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -14,6 +14,7 @@
 | 2 | App shell, design system, SVG icons, sidebar, topbar, dashboard grid | 1dd131a |
 | 2-redo | Sidebar (220px, Caveat tagline, collapsible flows, 900px), TopBar (breadcrumb, search, bell, Quick Add, avatar dropdown), Card/Button/Badge, shadow/grid tokens | 5829ef0 |
 | 3 (Brain Dump) | Modal · Whisper · Claude parser · confirm screen · Supabase save (13 tables) | d3eb9a3 |
+| 4 (additions) | Cycling placeholder · Toast notification · Inline entry editing on confirm screen | 8656c25 |
 | 3 (Dashboard) | KPI row (streak, weekly, active flows, money), streak engine, QuickGlance skeletons, IconFlame, milestone badges | 2e4d9aa |
 
 ## TECH NOTES
