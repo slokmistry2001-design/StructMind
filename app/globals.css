@@ -428,6 +428,20 @@
   align-items: start;
 }
 
+/* ── Second widget row ───────────────────────────────────────────────────── */
+.second-widget-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .second-widget-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive — sidebar breakpoint at 900px */
 @media (min-width: 900px) {
   .md-padding { padding: var(--padding-desktop) !important; }

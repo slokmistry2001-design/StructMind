@@ -100,6 +100,34 @@ export default async function DashboardPage() {
         </div>
       </div>
 
+      {/* ── Row 3: Stub widgets ─────────────────────────────────────────────── */}
+      <div className="second-widget-row">
+        <div style={{
+          background: '#1E1508', border: '1px solid #2C2010', borderRadius: '8px',
+          padding: '12px 14px', height: '80px', display: 'flex', flexDirection: 'column',
+          justifyContent: 'space-between', boxSizing: 'border-box',
+        }}>
+          <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 600, color: '#55545A', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            Focus Note
+          </span>
+          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', fontStyle: 'italic', color: '#3D2E1E' }}>
+            Pin a note here — coming soon
+          </p>
+        </div>
+        <div style={{
+          background: '#1E1508', border: '1px solid #2C2010', borderRadius: '8px',
+          padding: '12px 14px', height: '80px', display: 'flex', flexDirection: 'column',
+          justifyContent: 'space-between', boxSizing: 'border-box',
+        }}>
+          <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 600, color: '#55545A', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            Daily Quote
+          </span>
+          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', fontStyle: 'italic', color: '#3D2E1E' }}>
+            Motivational quote — coming soon
+          </p>
+        </div>
+      </div>
+
       {/* ── KPI Row ─────────────────────────────────────────────────────────── */}
       <div className="kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '24px' }}>
         <KpiCard

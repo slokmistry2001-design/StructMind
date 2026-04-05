@@ -176,9 +176,11 @@ export default function ActivityCalendar() {
       padding: '14px',
       minHeight: '260px',
       height: '100%',
+      width: '100%',
       display: 'flex',
       flexDirection: 'column',
       boxSizing: 'border-box',
+      overflow: 'hidden',
     }}>
 
       {/* Navigation header */}
