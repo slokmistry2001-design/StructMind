@@ -25,7 +25,8 @@
       "mcp__claude_ai_Supabase__list_tables",
       "mcp__claude_ai_Supabase__apply_migration",
       "Bash(open:*)",
-      "Bash(ls -la /Users/slok/Desktop/Claude/structmind/*.md)"
+      "Bash(ls -la /Users/slok/Desktop/Claude/structmind/*.md)",
+      "Bash(kill 6630)"
     ]
   }
 }

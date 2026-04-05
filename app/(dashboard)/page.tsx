@@ -1,190 +1,158 @@
 import { createClient } from '@/lib/supabase/server'
-import { FLOW_ICONS, IconChart, IconPencil } from '@/components/ui/Icons'
+import {
+  getTodayEntryCount, getWeeklyStats, getActiveFlows,
+  getMonthlySpend, getGlobalStreak,
+} from '@/lib/supabase/dashboard'
+import KpiCard from '@/components/dashboard/KpiCard'
+import QuickGlance from '@/components/dashboard/QuickGlance'
+import { IconFlame } from '@/components/ui/Icons'
+import Badge from '@/components/ui/Badge'
 
-const FLOWS = [
-  { name: 'Health',    path: '/flow/health',    key: 'health',    accent: '#C4614A' },
-  { name: 'Sports',    path: '/flow/sports',    key: 'sports',    accent: '#B8893A' },
-  { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', accent: '#3D9E8C' },
-  { name: 'Reading',   path: '/flow/reading',   key: 'reading',   accent: '#4BA8B8' },
-  { name: 'Music',     path: '/flow/music',     key: 'music',     accent: '#8B6DB8' },
-  { name: 'Academic',  path: '/flow/academic',  key: 'academic',  accent: '#4BA8B8' },
-  { name: 'Work',      path: '/flow/work',      key: 'work',      accent: '#8A8990' },
-  { name: 'Projects',  path: '/flow/projects',  key: 'projects',  accent: '#C4614A' },
-  { name: 'People',    path: '/flow/people',    key: 'people',    accent: '#3D9E8C' },
-  { name: 'Money',     path: '/flow/money',     key: 'money',     accent: '#6A9E52' },
-]
+const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
 export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
+  const uid = user!.id
 
   const fullName = user?.user_metadata?.full_name || ''
   const firstName = fullName.split(' ')[0] || user?.email?.split('@')[0] || 'there'
 
-  const today = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  })
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+
+  const [todayCount, weekly, activeFlows, monthlySpend, streak] = await Promise.all([
+    getTodayEntryCount(uid),
+    getWeeklyStats(uid),
+    getActiveFlows(uid),
+    getMonthlySpend(uid),
+    getGlobalStreak(uid),
+  ])
+
+  // KPI derived values
+  const streakProgress = Math.round((streak.current / 7) * 100)
+  const weeklyProgress = Math.min(Math.round((weekly.thisWeek / 7) * 100), 100)
+  const activeProgress = Math.round((activeFlows.activeCount / 10) * 100)
+  const moneyProgress = monthlySpend.budget > 0
+    ? Math.round((monthlySpend.spent / monthlySpend.budget) * 100)
+    : 0
+  const moneyOver = monthlySpend.budget > 0 && monthlySpend.spent > monthlySpend.budget
+  const milestonesHit = STREAK_MILESTONES.filter(m => streak.current >= m)
 
   return (
     <div style={{ maxWidth: '1100px' }}>
 
-      {/* Header */}
-      <div style={{ marginBottom: '24px' }}>
-        <p className="mono" style={{ color: 'var(--text-tertiary)', marginBottom: '6px' }}>
+      {/* ── Header ──────────────────────────────────────────── */}
+      <div style={{ marginBottom: '28px' }}>
+        <p className="mono" style={{ color: 'var(--accent-amber)', fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
           {today}
         </p>
-        <h1
-          style={{
-            color: 'var(--text-primary)',
-            fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-            fontWeight: 500,
-            marginBottom: '4px',
-          }}
-        >
-          Hey {firstName}
+        <h1 style={{
+          fontFamily: 'Cormorant Garamond, Georgia, serif',
+          fontStyle: 'italic',
+          fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
+          fontWeight: 500,
+          color: 'var(--text-primary)',
+          lineHeight: 1.1,
+          marginBottom: '6px',
+        }}>
+          Hey, <span style={{ color: 'var(--accent-coral)' }}>{firstName}.</span>
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-          Ready to structure your day?
+        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
+          {todayCount === 0
+            ? '0 entries today — start with a Brain Dump'
+            : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
+          }
         </p>
       </div>
 
-      {/* Brain Dump CTA */}
-      <div
-        className="card-elevated"
-        style={{ marginBottom: '24px' }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '16px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '36px',
-                height: '36px',
-                background: 'rgba(196,97,74,0.12)',
-                border: '1px solid rgba(196,97,74,0.25)',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <IconPencil size={16} color="var(--accent-coral)" />
-            </div>
-            <div>
-              <p style={{ color: 'var(--text-primary)', fontWeight: 500, fontSize: '0.9375rem', marginBottom: '2px' }}>
-                Brain Dump
-              </p>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.8125rem' }}>
-                Type anything — AI routes it to the right Flows.
-              </p>
-            </div>
-          </div>
-          <button
-            className="btn-primary"
-            style={{ width: 'auto', minWidth: '120px' }}
-            disabled
-          >
-            Coming soon
-          </button>
-        </div>
-      </div>
+      {/* ── KPI Row ─────────────────────────────────────────── */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginBottom: '28px' }} className="kpi-grid">
 
-      {/* Today's Summary */}
-      <div style={{ marginBottom: '20px' }}>
-        <p className="section-label" style={{ marginBottom: '10px' }}>Today&apos;s Summary</p>
-        <div
-          className="card"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: '88px',
-            flexDirection: 'column',
-            gap: '6px',
-          }}
-        >
-          <IconChart size={22} color="var(--text-tertiary)" />
-          <p style={{ color: 'var(--text-tertiary)', fontSize: '0.8125rem' }}>
-            No entries yet today
-          </p>
-        </div>
-      </div>
+        {/* Weekly Streak */}
+        <KpiCard
+          label="Weekly Streak"
+          value={`${streak.current}`}
+          accent="var(--accent-teal)"
+          progress={streakProgress}
+          icon={streak.current >= 3 ? <IconFlame size={14} color="currentColor" /> : undefined}
+          sub={
+            <span>
+              {streak.current === 1 ? 'day streak' : 'day streak'}
+              {streak.longest > 0 && (
+                <span style={{ color: 'var(--text-tertiary)', marginLeft: '4px' }}>· best {streak.longest}</span>
+              )}
+            </span>
+          }
+        />
 
-      {/* Flows grid */}
-      <div>
-        <p className="section-label" style={{ marginBottom: '10px' }}>All Flows</p>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 'var(--gap-cards)',
-          }}
-          className="flows-grid"
-        >
-          {FLOWS.map((flow) => {
-            const Icon = FLOW_ICONS[flow.key]
-            return (
-              <a
-                key={flow.path}
-                href={flow.path}
-                style={{ textDecoration: 'none' }}
-              >
-                <div
-                  className="card flow-card"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      background: `${flow.accent}18`,
-                      border: `1px solid ${flow.accent}35`,
-                      borderRadius: '7px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Icon size={15} color={flow.accent} />
-                  </div>
-                  <div>
-                    <p style={{ color: 'var(--text-primary)', fontWeight: 500, fontSize: '0.875rem', marginBottom: '2px' }}>
-                      {flow.name}
-                    </p>
-                    <p className="mono" style={{ color: 'var(--text-tertiary)', fontSize: '0.6875rem' }}>
-                      No entries
-                    </p>
-                  </div>
-                </div>
-              </a>
+        {/* Entries This Week */}
+        <KpiCard
+          label="This Week"
+          value={`${weekly.thisWeek}`}
+          accent="var(--accent-cyan)"
+          progress={weeklyProgress}
+          sub={
+            weekly.pctChange === null ? (
+              <span style={{ color: 'var(--text-tertiary)' }}>no data last week</span>
+            ) : (
+              <span style={{ color: weekly.pctChange >= 0 ? 'var(--accent-grass)' : 'var(--accent-coral)', fontWeight: 500 }}>
+                {weekly.pctChange >= 0 ? '+' : ''}{weekly.pctChange}% vs last week
+              </span>
             )
-          })}
-        </div>
+          }
+        />
+
+        {/* Active Flows */}
+        <KpiCard
+          label="Active Flows"
+          value={`${activeFlows.activeCount}/10`}
+          accent="var(--accent-amber)"
+          progress={activeProgress}
+          sub={
+            activeFlows.staleFlows.length > 0 ? (
+              <span style={{ color: 'var(--accent-amber)' }}>
+                {activeFlows.staleFlows.length} flow{activeFlows.staleFlows.length > 1 ? 's' : ''} untouched &gt;7d
+              </span>
+            ) : (
+              <span style={{ color: 'var(--accent-grass)' }}>all flows active</span>
+            )
+          }
+        />
+
+        {/* Money This Month */}
+        <KpiCard
+          label="Money This Month"
+          value={`$${monthlySpend.spent.toFixed(0)}`}
+          accent={moneyOver ? 'var(--accent-coral)' : 'var(--accent-grass)'}
+          progress={moneyProgress}
+          sub={
+            monthlySpend.budget > 0 ? (
+              <span style={{ color: moneyOver ? 'var(--accent-coral)' : 'var(--accent-grass)' }}>
+                {moneyOver ? 'over' : 'under'} ${monthlySpend.budget} budget
+              </span>
+            ) : (
+              <span style={{ color: 'var(--text-tertiary)' }}>no budget set</span>
+            )
+          }
+        />
       </div>
+
+      {/* ── Streak milestones ───────────────────────────────── */}
+      {milestonesHit.length > 0 && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '24px', flexWrap: 'wrap' }}>
+          <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', color: 'var(--text-tertiary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Streak milestones</span>
+          {milestonesHit.map(m => (
+            <Badge key={m} color="var(--accent-amber)">{m} days</Badge>
+          ))}
+        </div>
+      )}
+
+      {/* ── Quick Glance ─────────────────────────────────────── */}
+      <QuickGlance />
 
       <style>{`
-        @media (min-width: 768px) {
-          .flows-grid { grid-template-columns: repeat(5, 1fr) !important; }
-        }
-        @media (max-width: 480px) {
-          .flows-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
+        @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+        @media (max-width: 374px) { .kpi-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </div>
   )

@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/client';
 import type { ConfirmItem, ParsedDump } from '@/types/brainDump';
+import { updateStreak } from './updateStreak';
 
 export async function saveBrainDump(
   rawText: string,
@@ -238,4 +239,7 @@ export async function saveBrainDump(
     const reasons = (failed as PromiseRejectedResult[]).map(f => String(f.reason)).join('; ');
     throw new Error(`Some items failed to save: ${reasons}`);
   }
+
+  // Update global streak on every successful Brain Dump save
+  await updateStreak(uid, 'global').catch(() => {/* non-fatal */});
 }

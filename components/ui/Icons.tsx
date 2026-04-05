@@ -197,6 +197,16 @@ export function IconMic({ size, color, strokeWidth }: IconProps = {}) {
   )
 }
 
+export function IconFlame({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 2 C10 2 14 6 14 10 C14 12 13 13.5 12 14 C12.5 12 11.5 11 10.5 11.5 C11 9.5 9.5 8 8 9 C7 9.5 6 11 6 13 C6 15.5 7.8 17.5 10 18 C12.5 17.5 15 15 15 12 C15 8 12 4 10 2 Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10 18 C8 17 7 15.5 7 14 C7 12.5 8 11.5 9 12 C9.5 12.5 9.5 13.5 9 14 C10 14 11 13 11 12 C12 13 12 15 10 18 Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function IconSearch({ size, color, strokeWidth }: IconProps = {}) {
   const p = base({ size, color, strokeWidth })
   return (
