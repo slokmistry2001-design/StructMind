@@ -265,6 +265,16 @@ export function IconClose({ size, color, strokeWidth }: IconProps = {}) {
   )
 }
 
+export function IconSettings({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="2.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M10 2.5 L10 4 M10 16 L10 17.5 M2.5 10 L4 10 M16 10 L17.5 10 M4.7 4.7 L5.75 5.75 M14.25 14.25 L15.3 15.3 M15.3 4.7 L14.25 5.75 M5.75 14.25 L4.7 15.3" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
 // Map flow name → icon component
 export const FLOW_ICONS: Record<string, (props: IconProps) => React.ReactElement> = {
   health:    IconHealth,

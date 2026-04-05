@@ -48,14 +48,13 @@ export default async function DashboardPage() {
         </p>
         <h1 style={{
           fontFamily: 'Cormorant Garamond, Georgia, serif',
-          fontStyle: 'italic',
           fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
           fontWeight: 500,
           color: 'var(--text-primary)',
           lineHeight: 1.1,
           marginBottom: '6px',
         }}>
-          Hey, <span style={{ color: 'var(--accent-coral)' }}>{firstName}.</span>
+          Hey, <em style={{ fontStyle: 'italic', color: 'var(--accent-coral)' }}>{firstName}.</em>
         </h1>
         <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
           {todayCount === 0
@@ -77,7 +76,8 @@ export default async function DashboardPage() {
           icon={streak.current >= 3 ? <IconFlame size={14} color="currentColor" /> : undefined}
           sub={
             <span>
-              {streak.current === 1 ? 'day streak' : 'day streak'}
+              <span style={{ color: 'var(--accent-teal)', marginRight: '3px' }}>↑</span>
+              days active
               {streak.longest > 0 && (
                 <span style={{ color: 'var(--text-tertiary)', marginLeft: '4px' }}>· best {streak.longest}</span>
               )}
@@ -95,8 +95,8 @@ export default async function DashboardPage() {
             weekly.pctChange === null ? (
               <span style={{ color: 'var(--text-tertiary)' }}>no data last week</span>
             ) : (
-              <span style={{ color: weekly.pctChange >= 0 ? 'var(--accent-grass)' : 'var(--accent-coral)', fontWeight: 500 }}>
-                {weekly.pctChange >= 0 ? '+' : ''}{weekly.pctChange}% vs last week
+              <span style={{ color: weekly.pctChange >= 0 ? 'var(--accent-teal)' : 'var(--accent-coral)' }}>
+                {weekly.pctChange >= 0 ? '↑' : '↓'} {Math.abs(weekly.pctChange)}% vs last week
               </span>
             )
           }
@@ -128,7 +128,7 @@ export default async function DashboardPage() {
           sub={
             monthlySpend.budget > 0 ? (
               <span style={{ color: moneyOver ? 'var(--accent-coral)' : 'var(--accent-grass)' }}>
-                {moneyOver ? 'over' : 'under'} ${monthlySpend.budget} budget
+                {moneyOver ? '↑' : '↓'} ${Math.abs(monthlySpend.spent - monthlySpend.budget).toFixed(0)} vs budget
               </span>
             ) : (
               <span style={{ color: 'var(--text-tertiary)' }}>no budget set</span>

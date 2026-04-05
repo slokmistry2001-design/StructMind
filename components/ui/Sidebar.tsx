@@ -6,52 +6,35 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
 import {
-  IconDashboard, IconHealth, IconSports, IconNutrition, IconReading,
-  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
+  IconDashboard, IconChart, IconSettings,
   IconSignOut, IconMenu, IconClose, IconChevronDown, IconChevronRight,
 } from './Icons'
 
+// Unique accent color per flow — no repeats
+const FLOW_COLORS: Record<string, string> = {
+  health:    '#3D9E8C',
+  sports:    '#4BA8B8',
+  nutrition: '#6A9E52',
+  reading:   '#B8893A',
+  music:     '#8B6DB8',
+  academic:  '#C4614A',
+  work:      '#4A7FA8',
+  projects:  '#C4883A',
+  people:    '#A8647A',
+  money:     '#7DB84A',
+}
+
 const FLOWS = [
-  {
-    name: 'Health',    path: '/flow/health',    key: 'health',    Icon: IconHealth,
-    sub: [{ label: 'Workouts', path: '/flow/health/workouts' }, { label: 'Sleep', path: '/flow/health/sleep' }],
-  },
-  {
-    name: 'Sports',    path: '/flow/sports',    key: 'sports',    Icon: IconSports,
-    sub: [{ label: 'Sessions', path: '/flow/sports/sessions' }],
-  },
-  {
-    name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', Icon: IconNutrition,
-    sub: [{ label: 'Meals', path: '/flow/nutrition/meals' }],
-  },
-  {
-    name: 'Reading',   path: '/flow/reading',   key: 'reading',   Icon: IconReading,
-    sub: [{ label: 'Books', path: '/flow/reading/books' }],
-  },
-  {
-    name: 'Music',     path: '/flow/music',     key: 'music',     Icon: IconMusic,
-    sub: [{ label: 'Songs', path: '/flow/music/songs' }],
-  },
-  {
-    name: 'Academic',  path: '/flow/academic',  key: 'academic',  Icon: IconAcademic,
-    sub: [{ label: 'Courses', path: '/flow/academic/courses' }],
-  },
-  {
-    name: 'Work',      path: '/flow/work',      key: 'work',      Icon: IconWork,
-    sub: [{ label: 'Logs', path: '/flow/work/logs' }],
-  },
-  {
-    name: 'Projects',  path: '/flow/projects',  key: 'projects',  Icon: IconProjects,
-    sub: [{ label: 'All Projects', path: '/flow/projects/list' }],
-  },
-  {
-    name: 'People',    path: '/flow/people',    key: 'people',    Icon: IconPeople,
-    sub: [{ label: 'Contacts', path: '/flow/people/contacts' }],
-  },
-  {
-    name: 'Money',     path: '/flow/money',     key: 'money',     Icon: IconMoney,
-    sub: [{ label: 'Expenses', path: '/flow/money/expenses' }],
-  },
+  { name: 'Health',    path: '/flow/health',    key: 'health',    sub: [{ label: 'Workouts', path: '/flow/health/workouts' }, { label: 'Sleep', path: '/flow/health/sleep' }] },
+  { name: 'Sports',    path: '/flow/sports',    key: 'sports',    sub: [{ label: 'Sessions', path: '/flow/sports/sessions' }] },
+  { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', sub: [{ label: 'Meals', path: '/flow/nutrition/meals' }] },
+  { name: 'Reading',   path: '/flow/reading',   key: 'reading',   sub: [{ label: 'Books', path: '/flow/reading/books' }] },
+  { name: 'Music',     path: '/flow/music',     key: 'music',     sub: [{ label: 'Songs', path: '/flow/music/songs' }] },
+  { name: 'Academic',  path: '/flow/academic',  key: 'academic',  sub: [{ label: 'Courses', path: '/flow/academic/courses' }] },
+  { name: 'Work',      path: '/flow/work',      key: 'work',      sub: [{ label: 'Logs', path: '/flow/work/logs' }] },
+  { name: 'Projects',  path: '/flow/projects',  key: 'projects',  sub: [{ label: 'All Projects', path: '/flow/projects/list' }] },
+  { name: 'People',    path: '/flow/people',    key: 'people',    sub: [{ label: 'Contacts', path: '/flow/people/contacts' }] },
+  { name: 'Money',     path: '/flow/money',     key: 'money',     sub: [{ label: 'Expenses', path: '/flow/money/expenses' }] },
 ]
 
 export default function Sidebar({ user }: { user: User }) {
@@ -94,13 +77,15 @@ export default function Sidebar({ user }: { user: User }) {
                 StructMind
               </span>
             </div>
-            <p style={{ fontFamily: 'Caveat, cursive', color: 'var(--text-tertiary)', fontSize: '0.8125rem', paddingLeft: '34px', lineHeight: 1.2 }}>
+            <p style={{ fontFamily: 'Caveat, cursive', color: 'var(--accent-amber)', fontSize: '0.8125rem', paddingLeft: '34px', lineHeight: 1.2, opacity: 0.85 }}>
               From Scramble to Structure
             </p>
           </div>
         </Link>
 
-        {/* Dashboard */}
+        {/* OVERVIEW section */}
+        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px' }}>Overview</p>
+
         <Link
           href="/"
           className={`nav-item${pathname === '/' ? ' active' : ''}`}
@@ -111,14 +96,25 @@ export default function Sidebar({ user }: { user: User }) {
           <span>Dashboard</span>
         </Link>
 
+        <Link
+          href="/weekly"
+          className={`nav-item${pathname === '/weekly' ? ' active' : ''}`}
+          onClick={() => setMobileOpen(false)}
+          style={{ textDecoration: 'none' }}
+        >
+          <IconChart size={14} color="currentColor" />
+          <span>Weekly Summary</span>
+        </Link>
+
         {/* Divider */}
         <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '8px 10px 6px' }} />
         <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px' }}>Flows</p>
 
         {/* Flow nav items with collapsible sub-items */}
-        {FLOWS.map(({ name, path, key, Icon, sub }) => {
+        {FLOWS.map(({ name, path, key, sub }) => {
           const isActive = pathname === path || pathname.startsWith(path + '/')
           const isExpanded = expandedFlow === key
+          const dotColor = FLOW_COLORS[key]
           return (
             <div key={key}>
               <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -128,7 +124,7 @@ export default function Sidebar({ user }: { user: User }) {
                   onClick={() => setMobileOpen(false)}
                   style={{ textDecoration: 'none', flex: 1 }}
                 >
-                  <Icon size={14} color="currentColor" />
+                  <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: dotColor, flexShrink: 0, opacity: 0.9 }} />
                   <span style={{ flex: 1 }}>{name}</span>
                 </Link>
                 <button
@@ -170,15 +166,48 @@ export default function Sidebar({ user }: { user: User }) {
 
         <div style={{ flex: 1 }} />
 
-        {/* Divider + user */}
+        {/* Divider + bottom */}
         <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '6px 10px 8px' }} />
-        <div style={{ padding: '0 10px' }}>
-          <p style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.5625rem', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '6px' }}>
-            {displayName}
-          </p>
-          <button onClick={handleLogout} className="nav-item" style={{ paddingLeft: 0 }}>
-            <IconSignOut size={13} color="currentColor" />
-            <span>Sign out</span>
+        <div style={{ padding: '0 2px' }}>
+
+          {/* Settings link */}
+          <button className="nav-item" style={{ border: 'none' }}>
+            <IconSettings size={13} color="currentColor" />
+            <span>Settings</span>
+          </button>
+
+          {/* User row */}
+          <button
+            onClick={handleLogout}
+            style={{
+              width: '100%', display: 'flex', alignItems: 'center', gap: '9px',
+              padding: '8px 10px', borderRadius: '7px', border: 'none',
+              background: 'transparent', cursor: 'pointer',
+              transition: 'background 0.15s ease',
+            }}
+            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(200,184,154,0.06)' }}
+            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent' }}
+            title="Sign out"
+          >
+            <div style={{
+              width: '28px', height: '28px', borderRadius: '50%',
+              background: 'var(--accent-coral)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              flexShrink: 0,
+            }}>
+              <span style={{ color: '#fff', fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 600 }}>
+                {(fullName[0] || user.email?.[0] || 'S').toUpperCase()}
+              </span>
+            </div>
+            <div style={{ flex: 1, textAlign: 'left', minWidth: 0 }}>
+              <div style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.78rem', fontWeight: 500, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {fullName || displayName}
+              </div>
+              <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: 'var(--accent-amber)', letterSpacing: '0.04em' }}>
+                Free Plan
+              </div>
+            </div>
+            <span style={{ color: 'var(--text-tertiary)', fontSize: '0.75rem', flexShrink: 0 }}>›</span>
           </button>
         </div>
       </div>

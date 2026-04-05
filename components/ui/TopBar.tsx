@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import type { User } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 import {
-  IconPencil, IconSearch, IconBell, IconPlus,
+  IconPencil, IconSearch, IconBell, IconPlus, IconChevronDown,
   IconHealth, IconSports, IconNutrition, IconReading,
   IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
   IconSignOut,
@@ -74,27 +74,19 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
       display: 'flex', alignItems: 'center', gap: '12px',
       padding: '0 20px', height: '56px',
       background: 'rgba(26,18,8,0.88)',
-      backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+      backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
       borderBottom: '1px solid var(--border-subtle)',
     }} className="desktop-topbar">
 
       {/* Left — breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: '0 0 auto' }}>
-        {isFlow ? (
-          <>
-            <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
-              Dashboard
-            </span>
-            <span style={{ color: 'var(--text-tertiary)', fontSize: '0.6875rem' }}>/</span>
-            <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
-              {crumbLabel}
-            </span>
-          </>
-        ) : (
-          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
-            Dashboard
-          </span>
-        )}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', minWidth: 0, flex: '0 0 auto' }}>
+        <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
+          Home
+        </span>
+        <span style={{ color: 'var(--text-tertiary)', fontSize: '0.75rem', lineHeight: 1 }}>›</span>
+        <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.6875rem', letterSpacing: '0.06em', fontWeight: 500 }}>
+          {isFlow ? crumbLabel : 'Dashboard'}
+        </span>
       </div>
 
       {/* Center — search */}
@@ -123,15 +115,21 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
 
         {/* Notification bell */}
         <button style={{
-          width: '32px', height: '32px', borderRadius: '7px', border: '1px solid var(--border-subtle)',
+          height: '32px', padding: '0 8px', borderRadius: '7px', border: '1px solid var(--border-subtle)',
           background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'var(--text-tertiary)', transition: 'border-color 0.15s ease, color 0.15s ease, background 0.15s ease',
+          gap: '5px', color: 'var(--text-tertiary)', transition: 'border-color 0.15s ease, color 0.15s ease',
+          position: 'relative',
         }}
           onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border-emphasis)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)' }}
           onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border-subtle)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-tertiary)' }}
           aria-label="Notifications"
         >
           <IconBell size={13} color="currentColor" />
+          <span style={{
+            background: 'var(--accent-amber)', color: '#fff',
+            borderRadius: '8px', fontSize: '0.5625rem', fontWeight: 600,
+            padding: '1px 4px', lineHeight: 1.4, fontFamily: 'DM Mono, monospace',
+          }}>3</span>
         </button>
 
         {/* Quick Add dropdown */}
@@ -150,6 +148,7 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
           >
             <IconPlus size={12} color="currentColor" />
             <span>Quick Add</span>
+            <IconChevronDown size={10} color="currentColor" />
           </button>
 
           {quickAddOpen && (
