@@ -8,6 +8,8 @@ import type { User } from '@supabase/supabase-js'
 import {
   IconDashboard, IconChart, IconSettings,
   IconSignOut, IconMenu, IconClose, IconChevronDown, IconChevronRight,
+  IconHealth, IconSports, IconNutrition, IconReading,
+  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
 } from './Icons'
 
 // Unique accent color per flow — no repeats
@@ -25,16 +27,16 @@ const FLOW_COLORS: Record<string, string> = {
 }
 
 const FLOWS = [
-  { name: 'Health',    path: '/flow/health',    key: 'health',    sub: [{ label: 'Workouts', path: '/flow/health/workouts' }, { label: 'Sleep', path: '/flow/health/sleep' }] },
-  { name: 'Sports',    path: '/flow/sports',    key: 'sports',    sub: [{ label: 'Sessions', path: '/flow/sports/sessions' }] },
-  { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', sub: [{ label: 'Meals', path: '/flow/nutrition/meals' }] },
-  { name: 'Reading',   path: '/flow/reading',   key: 'reading',   sub: [{ label: 'Books', path: '/flow/reading/books' }] },
-  { name: 'Music',     path: '/flow/music',     key: 'music',     sub: [{ label: 'Songs', path: '/flow/music/songs' }] },
-  { name: 'Academic',  path: '/flow/academic',  key: 'academic',  sub: [{ label: 'Courses', path: '/flow/academic/courses' }] },
-  { name: 'Work',      path: '/flow/work',      key: 'work',      sub: [{ label: 'Logs', path: '/flow/work/logs' }] },
-  { name: 'Projects',  path: '/flow/projects',  key: 'projects',  sub: [{ label: 'All Projects', path: '/flow/projects/list' }] },
-  { name: 'People',    path: '/flow/people',    key: 'people',    sub: [{ label: 'Contacts', path: '/flow/people/contacts' }] },
-  { name: 'Money',     path: '/flow/money',     key: 'money',     sub: [{ label: 'Expenses', path: '/flow/money/expenses' }] },
+  { name: 'Health',    path: '/flow/health',    key: 'health',    Icon: IconHealth,    sub: [{ label: 'Workouts', path: '/flow/health/workouts' }, { label: 'Sleep', path: '/flow/health/sleep' }] },
+  { name: 'Sports',    path: '/flow/sports',    key: 'sports',    Icon: IconSports,    sub: [{ label: 'Sessions', path: '/flow/sports/sessions' }] },
+  { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', Icon: IconNutrition, sub: [{ label: 'Meals', path: '/flow/nutrition/meals' }] },
+  { name: 'Reading',   path: '/flow/reading',   key: 'reading',   Icon: IconReading,   sub: [{ label: 'Books', path: '/flow/reading/books' }] },
+  { name: 'Music',     path: '/flow/music',     key: 'music',     Icon: IconMusic,     sub: [{ label: 'Songs', path: '/flow/music/songs' }] },
+  { name: 'Academic',  path: '/flow/academic',  key: 'academic',  Icon: IconAcademic,  sub: [{ label: 'Courses', path: '/flow/academic/courses' }] },
+  { name: 'Work',      path: '/flow/work',      key: 'work',      Icon: IconWork,      sub: [{ label: 'Logs', path: '/flow/work/logs' }] },
+  { name: 'Projects',  path: '/flow/projects',  key: 'projects',  Icon: IconProjects,  sub: [{ label: 'All Projects', path: '/flow/projects/list' }] },
+  { name: 'People',    path: '/flow/people',    key: 'people',    Icon: IconPeople,    sub: [{ label: 'Contacts', path: '/flow/people/contacts' }] },
+  { name: 'Money',     path: '/flow/money',     key: 'money',     Icon: IconMoney,     sub: [{ label: 'Expenses', path: '/flow/money/expenses' }] },
 ]
 
 export default function Sidebar({ user }: { user: User }) {
@@ -111,7 +113,7 @@ export default function Sidebar({ user }: { user: User }) {
         <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px' }}>Flows</p>
 
         {/* Flow nav items with collapsible sub-items */}
-        {FLOWS.map(({ name, path, key, sub }) => {
+        {FLOWS.map(({ name, path, key, Icon, sub }) => {
           const isActive = pathname === path || pathname.startsWith(path + '/')
           const isExpanded = expandedFlow === key
           const dotColor = FLOW_COLORS[key]
@@ -124,7 +126,7 @@ export default function Sidebar({ user }: { user: User }) {
                   onClick={() => setMobileOpen(false)}
                   style={{ textDecoration: 'none', flex: 1 }}
                 >
-                  <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: dotColor, flexShrink: 0, opacity: 0.9 }} />
+                  <Icon size={14} color={dotColor} />
                   <span style={{ flex: 1 }}>{name}</span>
                 </Link>
                 <button
@@ -243,7 +245,7 @@ export default function Sidebar({ user }: { user: User }) {
       {/* Desktop sidebar — 220px fixed */}
       <aside
         className="desktop-sidebar"
-        style={{ width: '220px', flexShrink: 0, background: 'var(--surface)', borderRight: '1px solid var(--border-subtle)', height: '100vh', position: 'sticky', top: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}
+        style={{ width: '220px', flexShrink: 0, background: 'rgba(26,18,8,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRight: '1px solid var(--border-subtle)', height: '100vh', position: 'sticky', top: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}
       >
         <SidebarContent />
       </aside>
@@ -256,7 +258,7 @@ export default function Sidebar({ user }: { user: User }) {
       {/* Mobile drawer */}
       <aside
         className="mobile-sidebar"
-        style={{ position: 'fixed', left: mobileOpen ? 0 : '-220px', top: 0, bottom: 0, width: '220px', background: 'var(--surface)', borderRight: '1px solid var(--border-subtle)', zIndex: 45, transition: 'left 0.22s var(--ease-out)', overflowY: 'auto' }}
+        style={{ position: 'fixed', left: mobileOpen ? 0 : '-220px', top: 0, bottom: 0, width: '220px', background: 'rgba(26,18,8,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRight: '1px solid var(--border-subtle)', zIndex: 45, transition: 'left 0.22s var(--ease-out)', overflowY: 'auto' }}
       >
         <SidebarContent />
       </aside>

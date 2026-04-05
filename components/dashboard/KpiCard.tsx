@@ -58,8 +58,8 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
         .kpi-card > * { position: relative; z-index: 1; }
         .kpi-card:hover {
           transform: translateY(-2px) scale(1.01);
-          box-shadow: 0 8px 40px rgba(0,0,0,0.55);
-          border-color: var(--border-emphasis);
+          box-shadow: 0 8px 40px color-mix(in srgb, var(--kpi-accent) 25%, rgba(0,0,0,0.45));
+          border-color: color-mix(in srgb, var(--kpi-accent) 40%, var(--border-subtle));
         }
         .kpi-label {
           font-family: 'DM Mono', monospace;

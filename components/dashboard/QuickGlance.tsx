@@ -10,7 +10,7 @@ interface QuickGlanceData {
 
 function SkeletonCard() {
   return (
-    <div style={{ background: 'var(--surface)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '14px' }}>
+    <div style={{ background: 'var(--surface)', borderTop: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)', borderLeft: '3px solid var(--border-emphasis)', borderRadius: '10px', padding: '14px 16px' }}>
       <div className="skeleton" style={{ width: '60%', height: '10px', borderRadius: '5px', marginBottom: '12px' }} />
       <div className="skeleton" style={{ width: '80%', height: '16px', borderRadius: '5px', marginBottom: '8px' }} />
       <div className="skeleton" style={{ width: '45%', height: '10px', borderRadius: '5px' }} />
