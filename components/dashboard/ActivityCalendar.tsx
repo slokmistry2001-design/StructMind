@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DayModal from './DayModal'
 import type { DayEntry } from '@/lib/supabase/calendar'
 
@@ -65,14 +65,24 @@ function firstDayOfMonth(year: number, month: number): number {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function ActivityCalendar() {
-  const realToday = new Date()
-  realToday.setHours(12, 0, 0, 0)
-  const todayStr  = realToday.toISOString().slice(0, 10)
-  const curYear   = realToday.getFullYear()
-  const curMonth  = realToday.getMonth()  // 0-indexed
+  const [viewYear,  setViewYear]  = useState(0)
+  const [viewMonth, setViewMonth] = useState(0)
+  const [todayStr,  setTodayStr]  = useState('')
 
-  const [viewYear,  setViewYear]  = useState(curYear)
-  const [viewMonth, setViewMonth] = useState(curMonth)
+  useEffect(() => {
+    const now = new Date()
+    setViewYear(now.getFullYear())
+    setViewMonth(now.getMonth())
+    const d = new Date(now)
+    d.setHours(12, 0, 0, 0)
+    setTodayStr(d.toISOString().slice(0, 10))
+  }, [])
+
+  // Not yet hydrated — render nothing to avoid mismatch
+  if (viewYear === 0) return null
+
+  const curYear  = new Date().getFullYear()
+  const curMonth = new Date().getMonth()
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [demoEntries,  setDemoEntries]  = useState<DayEntry[] | null>(null)
