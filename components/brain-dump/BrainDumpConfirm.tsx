@@ -13,9 +13,10 @@ interface BrainDumpConfirmProps {
   parsed: ParsedDump;
   onBack: () => void;
   onConfirm: (items: ConfirmItem[]) => void;
+  isSaving?: boolean;
 }
 
-export default function BrainDumpConfirm({ parsed, onBack, onConfirm }: BrainDumpConfirmProps) {
+export default function BrainDumpConfirm({ parsed, onBack, onConfirm, isSaving = false }: BrainDumpConfirmProps) {
   const [items, setItems] = useState<ConfirmItem[]>(() => flattenParsed(parsed));
 
   function toggle(id: string) {
@@ -132,11 +133,11 @@ export default function BrainDumpConfirm({ parsed, onBack, onConfirm }: BrainDum
         <button
           className="btn-primary bc-confirm"
           type="button"
-          disabled={checkedCount === 0}
+          disabled={checkedCount === 0 || isSaving}
           onClick={() => onConfirm(items.filter(i => i.checked))}
         >
-          Confirm &amp; Save
-          {checkedCount > 0 && (
+          {isSaving ? 'Saving...' : 'Confirm & Save'}
+          {!isSaving && checkedCount > 0 && (
             <span className="bc-badge mono">{checkedCount}</span>
           )}
         </button>

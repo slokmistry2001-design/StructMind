@@ -5,6 +5,7 @@ import BrainDumpSkeleton from './BrainDumpSkeleton';
 import BrainDumpConfirm from './BrainDumpConfirm';
 import { IconMic } from '@/components/ui/Icons';
 import { type ParsedDump, type ConfirmItem } from '@/types/brainDump';
+import { saveBrainDump } from '@/lib/actions/saveBrainDump';
 
 interface BrainDumpModalProps {
   isOpen: boolean;
@@ -18,6 +19,9 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<'input' | 'confirm'>('input');
   const [parsed, setParsed] = useState<ParsedDump | null>(null);
+  const [rawText, setRawText] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   // Voice recording — MediaRecorder + Whisper primary, Web Speech API fallback
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -187,6 +191,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
         setError(data.error ?? 'Something went wrong. Try again.');
         return;
       }
+      setRawText(text.trim());
       setParsed(data.parsed as ParsedDump);
       setView('confirm');
     } catch {
@@ -206,6 +211,9 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
       setError(null);
       setView('input');
       setParsed(null);
+      setRawText('');
+      setIsSaving(false);
+      setSaveError(null);
     }
   }, [isOpen]);
 
@@ -256,13 +264,25 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
               <h2 className="bd-title">Review &amp; Save</h2>
               <p className="bd-subtitle">Uncheck anything you don&apos;t want saved.</p>
             </div>
+            {saveError && (
+              <p className="bd-error" role="alert" style={{ marginBottom: 12 }}>{saveError}</p>
+            )}
             <BrainDumpConfirm
               parsed={parsed}
-              onBack={() => setView('input')}
-              onConfirm={(items: ConfirmItem[]) => {
-                console.log('[3C] confirmed items:', items);
-                onClose();
+              onBack={() => { setView('input'); setSaveError(null); }}
+              onConfirm={async (items: ConfirmItem[]) => {
+                setIsSaving(true);
+                setSaveError(null);
+                try {
+                  await saveBrainDump(rawText, parsed, items);
+                  onClose();
+                } catch (err) {
+                  setSaveError(err instanceof Error ? err.message : 'Failed to save. Try again.');
+                } finally {
+                  setIsSaving(false);
+                }
               }}
+              isSaving={isSaving}
             />
           </>
         ) : (

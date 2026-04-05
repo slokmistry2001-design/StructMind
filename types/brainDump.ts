@@ -94,6 +94,7 @@ export interface ConfirmItem {
   detail: string | null  // numerical / secondary detail (DM Mono)
   checked: boolean
   isReview?: boolean  // true → render in amber Review section
+  rawData?: Record<string, unknown>  // original parsed object for DB insert
 }
 
 // ── Flow config: label, CSS colour variable, icon component ──────────────────
@@ -126,7 +127,8 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
 
   // Health — workout summary
   if (parsed.health.workout) {
-    items.push({ id: id('health'), flow: 'health', label: parsed.health.workout, detail: null, checked: true })
+    items.push({ id: id('health'), flow: 'health', label: parsed.health.workout, detail: null, checked: true,
+      rawData: { type: 'workout_log', workout_type: parsed.health.workout } })
   }
   // Health — individual exercises
   for (const ex of parsed.health.exercises ?? []) {
@@ -139,11 +141,13 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: ex.name,
       detail: parts.length ? parts.join(' × ') : null,
       checked: true,
+      rawData: { type: 'exercise', exercise_name: ex.name, weight: ex.weight, reps: ex.reps, sets: ex.sets },
     })
   }
   // Health — sleep
   if (parsed.health.sleep != null) {
-    items.push({ id: id('health'), flow: 'health', label: 'Sleep', detail: `${parsed.health.sleep} hrs`, checked: true })
+    items.push({ id: id('health'), flow: 'health', label: 'Sleep', detail: `${parsed.health.sleep} hrs`, checked: true,
+      rawData: { type: 'sleep', duration: parsed.health.sleep } })
   }
 
   // Nutrition — meals
@@ -156,6 +160,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: meal.name + (meal.meal_type ? ` (${meal.meal_type})` : ''),
       detail: parts.length ? parts.join(' · ') : null,
       checked: true,
+      rawData: { meal_name: meal.name, protein: meal.protein, calories: meal.calories, meal_type: meal.meal_type },
     })
   }
 
@@ -166,6 +171,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: exp.description,
       detail: `$${exp.amount.toFixed(2)}${exp.category ? ` · ${exp.category}` : ''}`,
       checked: true,
+      rawData: { description: exp.description, amount: exp.amount, category: exp.category },
     })
   }
 
@@ -176,6 +182,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: parsed.reading.book_title,
       detail: parsed.reading.book_progress,
       checked: true,
+      rawData: { title: parsed.reading.book_title, notes: parsed.reading.book_progress },
     })
   }
 
@@ -186,6 +193,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: song.name,
       detail: song.artist,
       checked: true,
+      rawData: { name: song.name, artist: song.artist },
     })
   }
 
@@ -196,6 +204,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: parsed.sports.session,
       detail: parsed.sports.notes,
       checked: true,
+      rawData: { type: 'sport', workout_type: parsed.sports.session, notes: parsed.sports.notes },
     })
   }
 
@@ -206,6 +215,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: person.name,
       detail: person.context,
       checked: true,
+      rawData: { name: person.name, context: person.context },
     })
   }
 
@@ -219,6 +229,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: parsed.work.notes ?? 'Work log',
       detail: parts.length ? parts.join(' · ') : null,
       checked: true,
+      rawData: { notes: parsed.work.notes, wins: parsed.work.wins, blockers: parsed.work.blockers },
     })
   }
 
@@ -229,6 +240,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: parsed.projects.milestone ?? 'Project update',
       detail: parsed.projects.notes,
       checked: true,
+      rawData: { milestone: parsed.projects.milestone, notes: parsed.projects.notes },
     })
   }
 
@@ -239,6 +251,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: parsed.academic.course ?? 'Academic log',
       detail: parsed.academic.notes,
       checked: true,
+      rawData: { course: parsed.academic.course, notes: parsed.academic.notes },
     })
   }
 
@@ -249,6 +262,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       label: parsed.journal.note ?? 'Journal entry',
       detail: parsed.journal.mood ? `Mood: ${parsed.journal.mood}` : null,
       checked: true,
+      rawData: { mood: parsed.journal.mood, text: parsed.journal.note },
     })
   }
 
