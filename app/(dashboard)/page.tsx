@@ -66,8 +66,8 @@ export default async function DashboardPage() {
   return (
     <div>
 
-      {/* ── Row 1: Greeting ─────────────────────────────────────────────────── */}
-      <div style={{ marginBottom: '16px' }}>
+      {/* Greeting */}
+      <div className="greeting-section">
         <h1 style={{
           fontFamily: 'Cormorant Garamond, Georgia, serif',
           fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
@@ -87,44 +87,19 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* ── Row 2: Goals + Todo + Calendar grid ─────────────────────────────── */}
-      <div className="top-widget-grid">
-        <div className="goals-col">
+      {/* Widget Row */}
+      <div className="widget-row">
+        <div className="widget-slot">
+          <div className="widget-placeholder">Focus Note</div>
+        </div>
+        <div className="widget-slot">
           <GoalsWidget />
         </div>
-        <div className="todo-col">
+        <div className="widget-slot">
           <TodoWidget />
         </div>
-        <div className="calendar-col">
+        <div className="widget-slot">
           <ActivityCalendar />
-        </div>
-      </div>
-
-      {/* ── Row 3: Stub widgets ─────────────────────────────────────────────── */}
-      <div className="second-widget-row">
-        <div style={{
-          background: '#1E1508', border: '1px solid #2C2010', borderRadius: '8px',
-          padding: '12px 14px', height: '80px', display: 'flex', flexDirection: 'column',
-          justifyContent: 'space-between', boxSizing: 'border-box',
-        }}>
-          <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 600, color: '#55545A', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            Focus Note
-          </span>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', fontStyle: 'italic', color: '#3D2E1E' }}>
-            Pin a note here — coming soon
-          </p>
-        </div>
-        <div style={{
-          background: '#1E1508', border: '1px solid #2C2010', borderRadius: '8px',
-          padding: '12px 14px', height: '80px', display: 'flex', flexDirection: 'column',
-          justifyContent: 'space-between', boxSizing: 'border-box',
-        }}>
-          <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 600, color: '#55545A', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            Daily Quote
-          </span>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', fontStyle: 'italic', color: '#3D2E1E' }}>
-            Motivational quote — coming soon
-          </p>
         </div>
       </div>
 
