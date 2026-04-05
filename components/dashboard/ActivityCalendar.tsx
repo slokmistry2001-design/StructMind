@@ -401,16 +401,6 @@ export default function ActivityCalendar() {
         />
       )}
 
-      <style>{`
-        .cal-today:hover {
-          transform: scale(1.12) !important;
-          box-shadow: 0 0 8px rgba(200,184,154,0.2) !important;
-        }
-        .cal-past:hover {
-          opacity: 0.75 !important;
-          transform: scale(1.07) !important;
-        }
-      `}</style>
     </div>
   )
 }

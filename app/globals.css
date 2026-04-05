@@ -409,6 +409,25 @@
   }
 }
 
+/* ── Calendar circle hover ──────────────────────────────────────────────── */
+.cal-today:hover {
+  transform: scale(1.12) !important;
+  box-shadow: 0 0 8px rgba(200,184,154,0.2) !important;
+}
+.cal-past:hover {
+  opacity: 0.75 !important;
+  transform: scale(1.07) !important;
+}
+
+/* ── Top widget grid ─────────────────────────────────────────────────────── */
+.top-widget-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
 /* Responsive — sidebar breakpoint at 900px */
 @media (min-width: 900px) {
   .md-padding { padding: var(--padding-desktop) !important; }
@@ -422,4 +441,19 @@
   .desktop-sidebar { display: none !important; }
   .mobile-topbar  { display: flex !important; }
   .mobile-main { padding-top: calc(52px + var(--padding-mobile)) !important; }
+}
+
+@media (max-width: 1200px) {
+  .top-widget-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .top-widget-grid .calendar-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-widget-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -66,53 +66,39 @@ export default async function DashboardPage() {
   return (
     <div>
 
-      {/* ── Header — 3-col: greeting | todo+note | calendar ─────────────────── */}
-      <div className="dash-header-row" style={{ display: 'flex', alignItems: 'stretch', gap: '20px', marginBottom: '24px' }}>
+      {/* ── Row 1: Greeting ─────────────────────────────────────────────────── */}
+      <div style={{ marginBottom: '16px' }}>
+        <h1 style={{
+          fontFamily: 'Cormorant Garamond, Georgia, serif',
+          fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
+          fontWeight: 600,
+          color: '#B8B5AE',
+          lineHeight: 1.05,
+          marginBottom: '6px',
+        }}>
+          Hey,{' '}
+          <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
+        </h1>
+        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+          {todayCount === 0
+            ? '0 entries today — start with a Brain Dump'
+            : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
+          }
+        </p>
+      </div>
 
-        {/* Left — greeting */}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h1 style={{
-            fontFamily: 'Cormorant Garamond, Georgia, serif',
-            fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
-            fontWeight: 600,
-            color: '#B8B5AE',
-            lineHeight: 1.05,
-            marginBottom: '6px',
-          }}>
-            Hey,{' '}
-            <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
-          </h1>
-          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-            {todayCount === 0
-              ? '0 entries today — start with a Brain Dump'
-              : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
-            }
-          </p>
+      {/* ── Row 2: Goals + Todo + Calendar grid ─────────────────────────────── */}
+      <div className="top-widget-grid">
+        <div className="goals-col">
+          <GoalsWidget />
         </div>
-
-        {/* Middle — Goals + Todo side by side */}
-        <div className="dash-middle-col" style={{ flex: '0 0 420px', display: 'flex', flexDirection: 'row', gap: '12px', alignItems: 'stretch' }}>
-          <div style={{ flex: 1, minWidth: 0, height: '100%' }}>
-            <GoalsWidget />
-          </div>
-          <div style={{ flex: '1.2', minWidth: 0, height: '100%' }}>
-            <TodoWidget />
-          </div>
+        <div className="todo-col">
+          <TodoWidget />
         </div>
-
-        {/* Right — Activity Calendar */}
-        <div className="dash-calendar-col" style={{ flexShrink: 0 }}>
+        <div className="calendar-col">
           <ActivityCalendar />
         </div>
-
       </div>
-      <style>{`
-        @media (max-width: 1023px) {
-          .dash-header-row { flex-direction: column !important; }
-          .dash-middle-col { width: 100% !important; }
-          .dash-calendar-col { width: 100% !important; }
-        }
-      `}</style>
 
       {/* ── KPI Row ─────────────────────────────────────────────────────────── */}
       <div className="kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '24px' }}>
