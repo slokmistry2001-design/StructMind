@@ -174,9 +174,8 @@ export default function ActivityCalendar() {
       WebkitBackdropFilter: 'blur(2px)',
       boxShadow: 'inset 0 1px 0 rgba(200,184,154,0.04)',
       padding: '14px',
-      minHeight: '260px',
-      height: '100%',
-      width: '100%',
+      width: '280px',
+      minWidth: '240px',
       display: 'flex',
       flexDirection: 'column',
       boxSizing: 'border-box',
@@ -244,8 +243,9 @@ export default function ActivityCalendar() {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
-        marginBottom: '6px',
+        marginBottom: '4px',
         flexShrink: 0,
+        width: '100%',
       }}>
         {DAY_LABELS.map((l, i) => (
           <div key={i} style={{
@@ -260,67 +260,54 @@ export default function ActivityCalendar() {
         ))}
       </div>
 
-      {/* Circle grid */}
+      {/* Circle grid — padding-bottom trick forces square cells */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
-        gap: '4px',
-        flex: 1,
+        gap: '3px',
+        width: '100%',
       }}>
         {cells.map((cell, i) => {
-          // Overflow cells
-          if (cell.type !== 'current') {
-            return (
-              <div key={i} style={{
-                aspectRatio: '1',
-                borderRadius: '50%',
-                background: 'transparent',
-                border: '1px solid #2C2010',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-                <span style={{
-                  fontFamily: 'DM Mono, monospace',
-                  fontSize: '0.5rem',
-                  fontWeight: 400,
-                  color: '#2C2010',
-                }}>
-                  {cell.day}
-                </span>
-              </div>
-            )
-          }
+          // Compute styles for every cell type
+          const isOverflow = cell.type !== 'current'
+          const isToday    = !isOverflow && cell.dateStr === todayStr
+          const isFuture   = !isOverflow && cell.dateStr > todayStr
+          const isPast     = !isOverflow && cell.dateStr < todayStr
 
-          // Current month cells
-          const isToday  = cell.dateStr === todayStr
-          const isFuture = cell.dateStr > todayStr
-          const isPast   = cell.dateStr < todayStr
-
-          const count = isApril2026 ? (DEMO_COUNTS[cell.day] ?? 0) : 0
+          const count = !isOverflow && isApril2026 ? (DEMO_COUNTS[cell.day] ?? 0) : 0
           const { bg, border, numColor } = countStyle(count)
 
-          // Today overrides
-          const circleBg     = isToday ? 'rgba(200,184,154,0.1)' : isFuture ? 'transparent' : bg
-          const circleBorder = isToday ? '2px solid #C8B89A'     : isFuture ? '1px solid #3D2E1E' : border
-          const textColor    = isToday ? '#C8B89A'                : isFuture ? '#3D2E1E' : numColor
+          const circleBg     = isOverflow ? 'transparent'
+                             : isToday    ? 'rgba(200,184,154,0.1)'
+                             : isFuture   ? 'transparent'
+                             : bg
+          const circleBorder = isOverflow ? '1px solid #2C2010'
+                             : isToday    ? '2px solid #C8B89A'
+                             : isFuture   ? '1px solid #3D2E1E'
+                             : border
+          const textColor    = isOverflow ? '#2C2010'
+                             : isToday    ? '#C8B89A'
+                             : isFuture   ? '#3D2E1E'
+                             : numColor
           const textWeight   = isToday ? 700 : 400
-          const futureOpacity = isFuture ? 0.4 : 1
+          const opacity      = isFuture ? 0.4 : 1
 
-          const hasTodoDot = isFuture && isApril2026 && !!(DEMO_TODO_DOTS[cell.day])
+          const isClickable  = isPast || isToday
+          const className    = isToday ? 'cal-today' : isClickable ? 'cal-past' : undefined
+
+          const hasTodoDot    = isFuture && isApril2026 && !!(DEMO_TODO_DOTS[cell.day])
           const todoDotTitles = hasTodoDot ? DEMO_TODO_DOTS[cell.day] : null
 
-          const isClickable = (isPast || isToday)
-          const className = isToday ? 'cal-today' : isClickable ? 'cal-past' : undefined
-
           return (
-            <div key={i} style={{ position: 'relative', aspectRatio: '1' }}>
+            /* Outer cell: zero-height block; padding-bottom:100% makes it square */
+            <div key={i} style={{ position: 'relative', width: '100%', paddingBottom: '100%' }}>
+              {/* Inner circle: fills the square via absolute inset */}
               <div
                 onClick={isClickable ? e => handleClick(e, cell) : undefined}
                 className={className}
                 style={{
-                  width: '100%',
-                  height: '100%',
+                  position: 'absolute',
+                  inset: '2px',
                   borderRadius: '50%',
                   background: circleBg,
                   border: circleBorder,
@@ -330,7 +317,7 @@ export default function ActivityCalendar() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   transition: 'transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.15s ease',
-                  opacity: futureOpacity,
+                  opacity,
                   boxSizing: 'border-box',
                 }}
               >
