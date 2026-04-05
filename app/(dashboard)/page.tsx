@@ -13,6 +13,7 @@ import {
   IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
 } from '@/components/ui/Icons'
 import Badge from '@/components/ui/Badge'
+import ActivityCalendar from '@/components/dashboard/ActivityCalendar'
 
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
@@ -64,25 +65,34 @@ export default async function DashboardPage() {
     <div>
 
       {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <div style={{ marginBottom: '24px' }}>
-        <h1 style={{
-          fontFamily: 'Cormorant Garamond, Georgia, serif',
-          fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
-          fontWeight: 600,
-          color: '#B8B5AE',
-          lineHeight: 1.05,
-          marginBottom: '6px',
-        }}>
-          Hey,{' '}
-          <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
-        </h1>
-        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-          {todayCount === 0
-            ? '0 entries today — start with a Brain Dump'
-            : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
-          }
-        </p>
+      <div className="dash-header-row" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '24px', marginBottom: '24px' }}>
+        <div>
+          <h1 style={{
+            fontFamily: 'Cormorant Garamond, Georgia, serif',
+            fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
+            fontWeight: 600,
+            color: '#B8B5AE',
+            lineHeight: 1.05,
+            marginBottom: '6px',
+          }}>
+            Hey,{' '}
+            <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
+          </h1>
+          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+            {todayCount === 0
+              ? '0 entries today — start with a Brain Dump'
+              : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
+            }
+          </p>
+        </div>
+        <ActivityCalendar />
       </div>
+      <style>{`
+        @media (max-width: 899px) {
+          .dash-header-row { flex-direction: column !important; }
+          .dash-header-row > :last-child { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+        }
+      `}</style>
 
       {/* ── KPI Row ─────────────────────────────────────────────────────────── */}
       <div className="kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '24px' }}>
