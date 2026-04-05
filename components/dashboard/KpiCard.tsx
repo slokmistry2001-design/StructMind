@@ -39,7 +39,7 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
           border: 1px solid var(--border-subtle);
           border-top: 2px solid var(--kpi-accent);
           border-radius: 12px;
-          padding: 14px;
+          padding: 22px 14px;
           box-shadow: var(--shadow-card);
           transition: transform 0.2s var(--spring), box-shadow 0.2s var(--ease-out), border-color 0.15s ease;
           position: relative;

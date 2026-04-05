@@ -68,13 +68,13 @@ export default async function DashboardPage() {
         <h1 style={{
           fontFamily: 'Cormorant Garamond, Georgia, serif',
           fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
-          fontWeight: 400,
-          color: 'var(--text-primary)',
+          fontWeight: 600,
+          color: '#B8B5AE',
           lineHeight: 1.05,
           marginBottom: '6px',
         }}>
           Hey,{' '}
-          <em style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--accent-coral)' }}>{firstName}.</em>
+          <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
         </h1>
         <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
           {todayCount === 0
@@ -165,7 +165,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* ── Today's Summary ─────────────────────────────────────────────────── */}
-      <div style={{ marginBottom: '24px' }}>
+      <div style={{ marginBottom: '24px', marginTop: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <div style={{ width: '18px', height: '1px', background: 'var(--border-emphasis)' }} />
@@ -202,8 +202,13 @@ export default async function DashboardPage() {
         )}
       </div>
 
+      {/* ── Quick Glance ────────────────────────────────────────────────────── */}
+      <div style={{ marginTop: '32px', marginBottom: '24px' }}>
+        <QuickGlance />
+      </div>
+
       {/* ── All Flows Grid ───────────────────────────────────────────────────── */}
-      <div style={{ marginBottom: '24px' }}>
+      <div style={{ marginBottom: '24px', marginTop: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <div style={{ width: '18px', height: '1px', background: 'var(--border-emphasis)' }} />
@@ -254,9 +259,6 @@ export default async function DashboardPage() {
           })}
         </div>
       </div>
-
-      {/* ── Quick Glance ────────────────────────────────────────────────────── */}
-      <QuickGlance />
 
       <style>{`
         @media (max-width: 900px)  { .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; } .flows-grid { grid-template-columns: repeat(3, 1fr) !important; } }
