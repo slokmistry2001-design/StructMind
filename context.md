@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Dashboard KPIs + streak engine complete
-**Next:** Phase 4 — Health + Nutrition Flow pages
-**Last commit:** 8656c25
+**Phase:** Health Flow complete
+**Next:** Phase 5 — Nutrition Flow page
+**Last commit:** (see below)
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -16,6 +16,7 @@
 | 3 (Brain Dump) | Modal · Whisper · Claude parser · confirm screen · Supabase save (13 tables) | d3eb9a3 |
 | 4 (additions) | Cycling placeholder · Toast notification · Inline entry editing on confirm screen | 8656c25 |
 | 3 (Dashboard) | KPI row (streak, weekly, active flows, money), streak engine, QuickGlance skeletons, IconFlame, milestone badges | 2e4d9aa |
+| 5 (Health Flow) | lib/supabase/health.ts · /flow/health/page.tsx — stats (sessions, volume, avg/week) + workout entry list + empty state | TBD |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -35,8 +36,14 @@
 - Branding + logo: future session
 - Monthly budget UX: where does user set it? (user_settings table exists, no UI yet)
 
-## NEXT TASK — PHASE 4
-Build Health + Nutrition Flow pages:
-- `/flow/health` — workout_logs list + exercise_sets, stats (total sessions, total volume), add-entry form
-- `/flow/nutrition` — nutrition_logs list, stats (avg protein, avg calories), add-entry form
-Page structure: stats cards (reuse KpiCard) + entry list + add-entry button. Server component fetches via new lib/supabase/health.ts and lib/supabase/nutrition.ts.
+## NEXT TASK — PHASE 5 (Nutrition Flow)
+Build Nutrition Flow page:
+- `/flow/nutrition` — nutrition_logs list, stats (avg protein, avg calories, total meals), add-entry form
+Page structure: 4 KpiCards + meal entry list + empty state. Server component fetches via lib/supabase/nutrition.ts (to build).
+Pattern: mirror Health Flow exactly — same card style, same header, same KpiCard grid.
+
+## HEALTH FLOW NOTES
+- `workout_logs.type` stores workout name string (e.g., "Push day") — display as-is
+- Sleep entries stored as `type = 'sleep'` — excluded from workout list via `neq('type', 'sleep')`
+- Volume computed as sum of weight × reps × sets across all exercise_sets for user
+- lib/supabase/health.ts exports: `getHealthStats`, `getWorkoutEntries`, `HealthStats`, `WorkoutEntry`, `ExerciseSet`
