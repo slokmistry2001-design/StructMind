@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Visual overhaul + UI bug fixes complete
-**Next:** Activity Calendar feature
-**Last commit:** (see below)
+**Phase:** Activity Calendar complete
+**Next:** Nutrition Flow OR Habits Flow
+**Last commit:** f7522be
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -22,7 +22,9 @@
 | Bug fixes | Flow icons in sidebar restored, KPI hover glow (color-mix), italic font, sidebar blur, SkeletonCard border | 8c3f75d |
 | UI polish | Date moved to TopBar + mobile bar, BrainDump border fixed, nav-item active state cleaned up | dbc8e78 |
 | UI fixes | KPI colored top borders, empty Today's Summary collapsed, greeting typography (Hey, weight 400 / name italic 500) | b5dfdee |
-| Greeting fix | first_name metadata priority, Supabase metadata patched, signup stores first_name | (this commit) |
+| Greeting fix | first_name metadata priority, Supabase metadata patched, signup stores first_name | 8495329 |
+| Visual polish multi-session | Color system, TopBar streak/count pills, typography, section links, Quick Add | 6b363f7 |
+| Activity Calendar | 28-day circle grid (Mon→Sun), DayModal, calendar.ts data layer across 10 tables, dashboard header 2-col layout | f7522be |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -43,12 +45,7 @@
 - Branding + logo: future session
 - Monthly budget UX: where does user set it? (user_settings table exists, no UI yet)
 
-## NEXT TASK — Activity Calendar
-Build the Activity Calendar (priority feature per designer feedback):
-- Heatmap-style grid showing every day of the current month/year
-- Each cell colored by activity: entries logged that day → colored dot or fill
-- Multi-flow color coding: teal = health, amber = reading, etc.
-- Clicking a day shows that day's entries
-- Data source: query all flow tables by date, aggregate per day
-- Component: `components/dashboard/ActivityCalendar.tsx` (client, fetch from new API route)
-- API: `/api/dashboard/activity-calendar` returns `{ [YYYY-MM-DD]: { flows: string[], count: number } }`
+## NEXT TASK OPTIONS
+- Nutrition Flow: `/flow/nutrition/page.tsx` + `lib/supabase/nutrition.ts`
+- Habits Flow: not in original spec, added per designer feedback — needs schema + UI
+- Music Flow: `/flow/music/page.tsx` + `lib/supabase/music.ts`
