@@ -94,10 +94,10 @@ export default async function DashboardPage() {
           icon={streak.current >= 3 ? <IconFlame size={14} color="currentColor" /> : undefined}
           sub={
             <span>
-              <span style={{ color: '#7A6650', marginRight: '3px' }}>↑</span>
+              <span style={{ color: '#8A7660', marginRight: '3px' }}>↑</span>
               days active
               {streak.longest > 0 && (
-                <span style={{ color: '#7A6650', marginLeft: '4px' }}>· best {streak.longest}</span>
+                <span style={{ color: '#8A7660', marginLeft: '4px' }}>· best {streak.longest}</span>
               )}
             </span>
           }
@@ -109,9 +109,9 @@ export default async function DashboardPage() {
           progress={weeklyProgress}
           sub={
             weekly.pctChange === null ? (
-              <span style={{ color: '#7A6650' }}>no data last week</span>
+              <span style={{ color: '#8A7660' }}>no data last week</span>
             ) : (
-              <span style={{ color: '#7A6650' }}>
+              <span style={{ color: '#8A7660' }}>
                 {weekly.pctChange >= 0 ? '↑' : '↓'} {Math.abs(weekly.pctChange)}% vs last week
               </span>
             )
@@ -124,11 +124,11 @@ export default async function DashboardPage() {
           progress={activeProgress}
           sub={
             activeFlows.staleFlows.length > 0 ? (
-              <span style={{ color: '#7A6650' }}>
+              <span style={{ color: '#8A7660' }}>
                 {activeFlows.staleFlows.length} flow{activeFlows.staleFlows.length > 1 ? 's' : ''} untouched
               </span>
             ) : (
-              <span style={{ color: '#7A6650' }}>all flows active</span>
+              <span style={{ color: '#8A7660' }}>all flows active</span>
             )
           }
         />
@@ -139,11 +139,11 @@ export default async function DashboardPage() {
           progress={moneyProgress}
           sub={
             monthlySpend.budget > 0 ? (
-              <span style={{ color: '#7A6650' }}>
+              <span style={{ color: '#8A7660' }}>
                 {moneyOver ? '↑' : '↓'} ${Math.abs(monthlySpend.spent - monthlySpend.budget).toFixed(0)} vs budget
               </span>
             ) : (
-              <span style={{ color: '#7A6650' }}>no budget set</span>
+              <span style={{ color: '#8A7660' }}>no budget set</span>
             )
           }
         />
@@ -238,7 +238,7 @@ export default async function DashboardPage() {
                 <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '3px' }}>
                   {name}
                 </p>
-                <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: 'var(--text-tertiary)', letterSpacing: '0.02em' }}>
+                <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', color: '#8A7660', letterSpacing: '0.02em' }}>
                   {sub}
                 </p>
 

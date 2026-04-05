@@ -86,8 +86,9 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
         }
         .kpi-sub {
           font-family: 'DM Sans', sans-serif;
-          font-size: 0.75rem;
-          color: var(--text-secondary);
+          font-size: 0.72rem;
+          font-weight: 400;
+          color: #8A7660;
           margin-bottom: 10px;
           display: flex;
           align-items: center;

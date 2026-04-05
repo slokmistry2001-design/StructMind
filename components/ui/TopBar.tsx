@@ -5,23 +5,17 @@ import { usePathname, useRouter } from 'next/navigation'
 import type { User } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 import {
-  IconPencil, IconSearch, IconBell, IconPlus, IconChevronDown,
-  IconHealth, IconSports, IconNutrition, IconReading,
-  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
+  IconPencil, IconSearch, IconBell, IconPlus, IconChevronDown, IconFlame,
   IconSignOut,
 } from './Icons'
 
-const QUICK_ADD_FLOWS = [
-  { label: 'Health',    path: '/flow/health',    Icon: IconHealth    },
-  { label: 'Sports',    path: '/flow/sports',    Icon: IconSports    },
-  { label: 'Nutrition', path: '/flow/nutrition', Icon: IconNutrition },
-  { label: 'Reading',   path: '/flow/reading',   Icon: IconReading   },
-  { label: 'Music',     path: '/flow/music',     Icon: IconMusic     },
-  { label: 'Academic',  path: '/flow/academic',  Icon: IconAcademic  },
-  { label: 'Work',      path: '/flow/work',      Icon: IconWork      },
-  { label: 'Projects',  path: '/flow/projects',  Icon: IconProjects  },
-  { label: 'People',    path: '/flow/people',    Icon: IconPeople    },
-  { label: 'Money',     path: '/flow/money',     Icon: IconMoney     },
+const QUICK_ADD_ITEMS = [
+  { label: 'Log Workout',       path: '/flow/health',    color: '#B84A4A' },
+  { label: 'Log Meal',          path: '/flow/nutrition', color: '#B8A83A' },
+  { label: 'Log Book Progress', path: '/flow/reading',   color: '#8AAA5A' },
+  { label: 'Add Expense',       path: '/flow/money',     color: '#7A8AAA' },
+  { label: 'Add Person',        path: '/flow/people',    color: '#8A4A6A' },
+  { label: 'Log Sport',         path: '/flow/sports',    color: '#C4753A' },
 ]
 
 const BREADCRUMB_MAP: Record<string, string> = {
@@ -34,9 +28,11 @@ const BREADCRUMB_MAP: Record<string, string> = {
 interface TopBarProps {
   user: User
   onOpenBrainDump?: () => void
+  streak?: number
+  todayCount?: number
 }
 
-export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
+export default function TopBar({ user, onOpenBrainDump, streak = 0, todayCount = 0 }: TopBarProps) {
   const pathname = usePathname()
   const router = useRouter()
   const [quickAddOpen, setQuickAddOpen] = useState(false)
@@ -83,12 +79,15 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
       borderBottom: '1px solid var(--border-subtle)',
     }} className="desktop-topbar">
 
-      {/* Left — date + breadcrumb */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', flex: '0 0 auto', minWidth: 0 }}>
+      {/* Left — date | separator | breadcrumb */}
+      <div style={{ display: 'flex', alignItems: 'center', flex: '0 0 auto', minWidth: 0 }}>
         {today && (
-          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--accent-amber)', fontSize: '0.5625rem', letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.2 }}>
-            {today}
-          </span>
+          <>
+            <span style={{ fontFamily: 'DM Mono, monospace', color: '#C8B89A', fontSize: '0.5625rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 500, lineHeight: 1 }}>
+              {today}
+            </span>
+            <div style={{ width: '1px', height: '14px', background: '#2C2216', margin: '0 12px', flexShrink: 0 }} />
+          </>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <span style={{ fontFamily: 'DM Mono, monospace', color: '#6B5540', fontSize: '0.625rem', letterSpacing: '0.05em' }}>Home</span>
@@ -99,29 +98,53 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
         </div>
       </div>
 
-      {/* Center — search */}
-      <div style={{ flex: 1, maxWidth: '320px', margin: '0 auto', position: 'relative' }}>
-        <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
-          <IconSearch size={13} color="var(--text-tertiary)" />
+      {/* Center — entry count pill + search */}
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+        <div style={{
+          height: '28px', padding: '0 10px', borderRadius: '6px', flexShrink: 0,
+          background: 'rgba(92,74,50,0.15)', border: '1px solid rgba(92,74,50,0.25)',
+          display: 'flex', alignItems: 'center',
+          fontFamily: 'DM Mono, monospace', fontSize: '0.68rem', color: '#8A7660',
+          whiteSpace: 'nowrap',
+        }}>
+          {todayCount} today
         </div>
-        <input
-          type="text"
-          placeholder="Search entries..."
-          onFocus={() => setSearchFocused(true)}
-          onBlur={() => setSearchFocused(false)}
-          style={{
-            width: '100%', height: '32px', paddingLeft: '30px', paddingRight: '12px',
-            background: searchFocused ? 'var(--surface-elevated)' : 'rgba(255,255,255,0.04)',
-            border: `1px solid ${searchFocused ? 'var(--border-emphasis)' : 'var(--border-subtle)'}`,
-            borderRadius: '7px', outline: 'none',
-            fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-primary)',
-            transition: 'background 0.15s ease, border-color 0.15s ease',
-          }}
-        />
+        <div style={{ maxWidth: '280px', flex: 1, position: 'relative' }}>
+          <div style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
+            <IconSearch size={13} color="var(--text-tertiary)" />
+          </div>
+          <input
+            type="text"
+            placeholder="Search entries..."
+            onFocus={() => setSearchFocused(true)}
+            onBlur={() => setSearchFocused(false)}
+            style={{
+              width: '100%', height: '32px', paddingLeft: '30px', paddingRight: '12px',
+              background: searchFocused ? 'var(--surface-elevated)' : 'rgba(255,255,255,0.04)',
+              border: `1px solid ${searchFocused ? 'var(--border-emphasis)' : 'var(--border-subtle)'}`,
+              borderRadius: '7px', outline: 'none',
+              fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-primary)',
+              transition: 'background 0.15s ease, border-color 0.15s ease',
+            }}
+          />
+        </div>
       </div>
 
       {/* Right — actions */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+
+        {/* Streak pill */}
+        {streak > 0 && (
+          <div style={{
+            height: '32px', padding: '0 10px', borderRadius: '7px', flexShrink: 0,
+            background: 'rgba(196,117,58,0.15)', border: '1px solid rgba(196,117,58,0.25)',
+            display: 'flex', alignItems: 'center', gap: '5px',
+            fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', fontWeight: 500, color: '#C4753A',
+          }}>
+            <IconFlame size={14} color="#C4753A" />
+            {streak}
+          </div>
+        )}
 
         {/* Notification bell */}
         <button style={{
@@ -169,9 +192,9 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
               padding: '4px', boxShadow: 'var(--shadow-elevated)', zIndex: 100,
             }}>
               <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem', color: 'var(--text-tertiary)', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '6px 10px 4px' }}>
-                Add to Flow
+                Quick Log
               </p>
-              {QUICK_ADD_FLOWS.map(({ label, path, Icon }) => (
+              {QUICK_ADD_ITEMS.map(({ label, path, color }) => (
                 <button
                   key={path}
                   onClick={() => { router.push(path); setQuickAddOpen(false) }}
@@ -185,7 +208,7 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
                   onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-primary)' }}
                   onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-secondary)' }}
                 >
-                  <Icon size={13} color="currentColor" />
+                  <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: color, flexShrink: 0 }} />
                   <span>{label}</span>
                 </button>
               ))}

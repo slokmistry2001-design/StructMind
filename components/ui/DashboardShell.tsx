@@ -9,9 +9,11 @@ import BrainDumpModal from '@/components/brain-dump/BrainDumpModal';
 interface DashboardShellProps {
   user: User;
   children: React.ReactNode;
+  streak?: number;
+  todayCount?: number;
 }
 
-export default function DashboardShell({ user, children }: DashboardShellProps) {
+export default function DashboardShell({ user, children, streak = 0, todayCount = 0 }: DashboardShellProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -28,7 +30,7 @@ export default function DashboardShell({ user, children }: DashboardShellProps) 
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, position: 'relative', zIndex: 1 }}>
-      <TopBar user={user} onOpenBrainDump={() => setModalOpen(true)} />
+      <TopBar user={user} onOpenBrainDump={() => setModalOpen(true)} streak={streak} todayCount={todayCount} />
       <main
         style={{ flex: 1, padding: 'var(--padding-mobile)', overflowY: 'auto' }}
         className="md-padding mobile-main"

@@ -80,18 +80,18 @@ export default function Sidebar({ user }: { user: User }) {
               }}>
                 <span style={{ color: '#fff', fontFamily: 'DM Mono, monospace', fontWeight: 500, fontSize: '0.625rem', letterSpacing: '0.02em' }}>SM</span>
               </div>
-              <span style={{ color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, serif', fontWeight: 500, fontSize: '1rem', letterSpacing: '0.01em' }}>
+              <span style={{ color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, serif', fontWeight: 600, fontSize: '1.15rem', letterSpacing: '0.01em' }}>
                 StructMind
               </span>
             </div>
-            <p style={{ fontFamily: 'Caveat, cursive', color: 'var(--accent-amber)', fontSize: '0.8125rem', paddingLeft: '34px', lineHeight: 1.2, opacity: 0.85 }}>
+            <p style={{ fontFamily: 'Caveat, cursive', color: '#8A7660', fontSize: '0.7rem', paddingLeft: '34px', lineHeight: 1.2 }}>
               From Scramble to Structure
             </p>
           </div>
         </Link>
 
         {/* OVERVIEW section */}
-        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: '#55483A' }}>Overview</p>
+        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: 'var(--text-tertiary)' }}>Overview</p>
 
         <Link
           href="/"
@@ -115,7 +115,7 @@ export default function Sidebar({ user }: { user: User }) {
 
         {/* Divider */}
         <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '8px 10px 6px' }} />
-        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: '#55483A' }}>Flows</p>
+        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: 'var(--text-tertiary)' }}>Flows</p>
 
         {/* Flow nav items with collapsible sub-items */}
         {FLOWS.map(({ name, path, key, Icon, sub }) => {
@@ -129,7 +129,7 @@ export default function Sidebar({ user }: { user: User }) {
                   href={path}
                   className={`nav-item${isActive ? ' active' : ''}`}
                   onClick={() => setMobileOpen(false)}
-                  style={{ textDecoration: 'none', flex: 1 }}
+                  style={{ textDecoration: 'none', flex: 1, color: isActive ? 'var(--accent-coral)' : '#C8B89A' }}
                 >
                   <Icon size={14} color={dotColor} />
                   <span style={{ flex: 1 }}>{name}</span>
