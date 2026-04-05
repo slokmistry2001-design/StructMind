@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** 3D complete — Brain Dump end-to-end done
+**Phase:** Dashboard KPIs + streak engine complete
 **Next:** Phase 4 — Health + Nutrition Flow pages
-**Last commit:** 5829ef0
+**Last commit:** 2e4d9aa
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -12,31 +12,30 @@
 |-------|------|--------|
 | 1 | Auth + routing + 10 flow stubs | f95b6ab |
 | 2 | App shell, design system, SVG icons, sidebar, topbar, dashboard grid | 1dd131a |
-| 2-redo | Sidebar (220px, Caveat tagline, collapsible flows, 900px), TopBar (breadcrumb, search, bell, Quick Add, avatar dropdown), Card/Button/Badge components, shadow/grid tokens corrected, DoodleBackground removed | 5829ef0 |
-| 3A | BrainDumpModal (textarea, skeleton, mic button) + DashboardShell | — |
-| 3B | /api/brain-dump route + brainDumpParser.ts (Claude, 11-key JSON schema) | — |
-| Whisper | MediaRecorder + /api/transcribe (Whisper-1) + Web Speech fallback | — |
-| 3C | BrainDumpConfirm screen + types/brainDump.ts + flattenParsed() | — |
-| 3D | 13 Supabase tables + RLS + saveBrainDump.ts + modal wired end-to-end | d3eb9a3 |
+| 2-redo | Sidebar (220px, Caveat tagline, collapsible flows, 900px), TopBar (breadcrumb, search, bell, Quick Add, avatar dropdown), Card/Button/Badge, shadow/grid tokens | 5829ef0 |
+| 3 (Brain Dump) | Modal · Whisper · Claude parser · confirm screen · Supabase save (13 tables) | d3eb9a3 |
+| 3 (Dashboard) | KPI row (streak, weekly, active flows, money), streak engine, QuickGlance skeletons, IconFlame, milestone badges | 2e4d9aa |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
 - Google Fonts `@import url(...)` must be BEFORE `@import "tailwindcss"` in globals.css
 - next.config must be `.mjs` (Next.js 14)
 - Supabase project ref: `dfhzfltbhxesmjakxxqi`
-- CSS vars defined in globals.css `:root` — use them, never hardcode colors
-- CSS component classes (.card, .btn-primary, .btn-ghost, .input, .label, .nav-item) in globals.css @layer components
-- Modal/confirm components use scoped `<style>` tags (not globals.css)
-- DoodleBackground exists but is hard-disabled (`if (true) return null`) — deferred to Phase 10
-- Mobile access: `ipconfig getifaddr en0` → open `http://<IP>:3000` on iPhone (same WiFi)
+- CSS vars in globals.css `:root` — never hardcode colors
+- CSS component classes (.card, .btn-primary, etc.) in globals.css @layer components
+- Modal/confirm use scoped `<style>` tags; KpiCard/QuickGlance use scoped styles too
+- DoodleBackground deferred to Phase 10
+- Streak rule: calendar days (midnight reset) — RESOLVED
+- updateStreak() called in saveBrainDump.ts after every confirmed save
+- Quick Glance data via /api/dashboard/quick-glance (server query, client fetch)
 
 ## OPEN DECISIONS
-- Streak calc: calendar days or rolling 24hrs?
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
+- Monthly budget UX: where does user set it? (user_settings table exists, no UI yet)
 
 ## NEXT TASK — PHASE 4
 Build Health + Nutrition Flow pages:
 - `/flow/health` — workout_logs list + exercise_sets, stats (total sessions, total volume), add-entry form
 - `/flow/nutrition` — nutrition_logs list, stats (avg protein, avg calories), add-entry form
-Same page structure: stats card + list + add-entry button. Fetch from Supabase browser client.
+Page structure: stats cards (reuse KpiCard) + entry list + add-entry button. Server component fetches via new lib/supabase/health.ts and lib/supabase/nutrition.ts.
