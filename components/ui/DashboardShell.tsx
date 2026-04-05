@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import type { User } from '@supabase/supabase-js';
 import TopBar from './TopBar';
+import Toast from './Toast';
 import BrainDumpModal from '@/components/brain-dump/BrainDumpModal';
 
 interface DashboardShellProps {
@@ -12,6 +13,11 @@ interface DashboardShellProps {
 
 export default function DashboardShell({ user, children }: DashboardShellProps) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const handleSaveSuccess = useCallback((msg: string) => {
+    setToastMsg(msg);
+  }, []);
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, position: 'relative', zIndex: 1 }}>
@@ -22,7 +28,14 @@ export default function DashboardShell({ user, children }: DashboardShellProps) 
       >
         {children}
       </main>
-      <BrainDumpModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      <BrainDumpModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onSaveSuccess={handleSaveSuccess}
+      />
+      {toastMsg && (
+        <Toast message={toastMsg} onDismiss={() => setToastMsg(null)} />
+      )}
     </div>
   );
 }

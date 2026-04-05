@@ -7,12 +7,22 @@ import { IconMic } from '@/components/ui/Icons';
 import { type ParsedDump, type ConfirmItem } from '@/types/brainDump';
 import { saveBrainDump } from '@/lib/actions/saveBrainDump';
 
+const PLACEHOLDERS = [
+  'Went to gym, benched 185 for 3 sets of 5...',
+  'Read 30 pages of Psychology of Money...',
+  'Spent $40 on groceries, $12 on coffee...',
+  'Had a great convo with Marcus about the deal...',
+  'Finished chapter 4, feeling good about the exam...',
+  'Ran 5k, legs are sore, slept 7 hours last night...',
+];
+
 interface BrainDumpModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onSaveSuccess?: (message: string) => void;
 }
 
-export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps) {
+export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: BrainDumpModalProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
@@ -22,6 +32,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const [rawText, setRawText] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [placeholderIdx, setPlaceholderIdx] = useState(0);
 
   // Voice recording — MediaRecorder + Whisper primary, Web Speech API fallback
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -37,6 +48,15 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
   const baseTextRef = useRef('');
 
   useEffect(() => { textRef.current = text; }, [text]);
+
+  // Cycle placeholder while modal is open
+  useEffect(() => {
+    if (!isOpen) return;
+    const t = setInterval(() => {
+      setPlaceholderIdx(i => (i + 1) % PLACEHOLDERS.length);
+    }, 3000);
+    return () => clearInterval(t);
+  }, [isOpen]);
 
   async function startRecording() {
     try {
@@ -214,6 +234,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
       setRawText('');
       setIsSaving(false);
       setSaveError(null);
+      setPlaceholderIdx(0);
     }
   }, [isOpen]);
 
@@ -275,6 +296,8 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
                 setSaveError(null);
                 try {
                   await saveBrainDump(rawText, parsed, items);
+                  const flowCount = new Set(items.map(i => i.flow)).size;
+                  onSaveSuccess?.(`${items.length} ${items.length === 1 ? 'entry' : 'entries'} logged across ${flowCount} ${flowCount === 1 ? 'Flow' : 'Flows'}`);
                   onClose();
                 } catch (err) {
                   setSaveError(err instanceof Error ? err.message : 'Failed to save. Try again.');
@@ -304,7 +327,7 @@ export default function BrainDumpModal({ isOpen, onClose }: BrainDumpModalProps)
                 <textarea
                   ref={textareaRef}
                   className={`bd-textarea${isRecording ? ' bd-textarea--recording' : ''}`}
-                  placeholder="What happened today? Gym, food, expenses, books, anything..."
+                  placeholder={PLACEHOLDERS[placeholderIdx]}
                   rows={8}
                   aria-label="Brain dump input"
                   value={text}

@@ -8,6 +8,7 @@ import {
   FLOW_CONFIG,
   flattenParsed,
 } from '@/types/brainDump';
+import { IconPencil } from '@/components/ui/Icons';
 
 interface BrainDumpConfirmProps {
   parsed: ParsedDump;
@@ -18,10 +19,30 @@ interface BrainDumpConfirmProps {
 
 export default function BrainDumpConfirm({ parsed, onBack, onConfirm, isSaving = false }: BrainDumpConfirmProps) {
   const [items, setItems] = useState<ConfirmItem[]>(() => flattenParsed(parsed));
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editLabel, setEditLabel] = useState('');
+  const [editDetail, setEditDetail] = useState('');
 
   function toggle(id: string) {
     setItems(prev => prev.map(item => item.id === id ? { ...item, checked: !item.checked } : item));
   }
+
+  function startEdit(item: ConfirmItem) {
+    setEditingId(item.id);
+    setEditLabel(item.label);
+    setEditDetail(item.detail ?? '');
+  }
+
+  function saveEdit(id: string) {
+    setItems(prev => prev.map(item =>
+      item.id === id
+        ? { ...item, label: editLabel.trim() || item.label, detail: editDetail.trim() || null }
+        : item
+    ));
+    setEditingId(null);
+  }
+
+  function cancelEdit() { setEditingId(null); }
 
   const mainItems  = useMemo(() => items.filter(i => !i.isReview), [items]);
   const reviewItems = useMemo(() => items.filter(i => i.isReview),  [items]);
@@ -75,25 +96,68 @@ export default function BrainDumpConfirm({ parsed, onBack, onConfirm, isSaving =
 
               {/* Item rows */}
               {flowItems.map(item => (
-                <button
+                <div
                   key={item.id}
-                  className={`bc-item${item.checked ? ' bc-item--on' : ' bc-item--off'}`}
-                  type="button"
-                  onClick={() => toggle(item.id)}
+                  className={`bc-item${item.checked ? ' bc-item--on' : ' bc-item--off'}${editingId === item.id ? ' bc-item--editing' : ''}`}
                 >
                   {/* Checkbox */}
-                  <span className={`bc-cb${item.checked ? ' bc-cb--on' : ''}`} aria-hidden="true">
+                  <button
+                    className={`bc-cb${item.checked ? ' bc-cb--on' : ''}`}
+                    type="button"
+                    onClick={() => toggle(item.id)}
+                    aria-label={item.checked ? 'Uncheck' : 'Check'}
+                  >
                     {item.checked && <Tick />}
-                  </span>
+                  </button>
 
-                  {/* Text */}
-                  <span className="bc-item-body">
-                    <span className="bc-item-label">{item.label}</span>
-                    {item.detail && (
-                      <span className="bc-item-detail mono">{item.detail}</span>
-                    )}
-                  </span>
-                </button>
+                  {/* Text or edit form */}
+                  {editingId === item.id ? (
+                    <div className="bc-edit-form">
+                      <input
+                        className="bc-edit-input"
+                        value={editLabel}
+                        onChange={e => setEditLabel(e.target.value)}
+                        onKeyDown={e => { if (e.key === 'Enter') saveEdit(item.id); if (e.key === 'Escape') cancelEdit(); }}
+                        autoFocus
+                      />
+                      <input
+                        className="bc-edit-input bc-edit-detail"
+                        value={editDetail}
+                        onChange={e => setEditDetail(e.target.value)}
+                        onKeyDown={e => { if (e.key === 'Enter') saveEdit(item.id); if (e.key === 'Escape') cancelEdit(); }}
+                        placeholder="Detail (optional)"
+                      />
+                    </div>
+                  ) : (
+                    <span className="bc-item-body">
+                      <span className="bc-item-label">{item.label}</span>
+                      {item.detail && (
+                        <span className="bc-item-detail mono">{item.detail}</span>
+                      )}
+                    </span>
+                  )}
+
+                  {/* Edit / save / cancel */}
+                  {editingId === item.id ? (
+                    <div className="bc-edit-btns">
+                      <button type="button" className="bc-save-btn" onClick={() => saveEdit(item.id)} aria-label="Save edit">
+                        <SaveTick />
+                      </button>
+                      <button type="button" className="bc-cancel-btn" onClick={cancelEdit} aria-label="Cancel edit">
+                        <CancelX />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="bc-edit-btn"
+                      onClick={() => startEdit(item)}
+                      aria-label="Edit entry"
+                    >
+                      <IconPencil size={11} color="currentColor" />
+                    </button>
+                  )}
+                </div>
               ))}
             </div>
           );
@@ -107,19 +171,39 @@ export default function BrainDumpConfirm({ parsed, onBack, onConfirm, isSaving =
               <span className="bc-section-label bc-section-label--review">Needs Review</span>
             </div>
             {reviewItems.map(item => (
-              <button
+              <div
                 key={item.id}
-                className={`bc-item bc-item--review${item.checked ? ' bc-item--on' : ' bc-item--off'}`}
-                type="button"
-                onClick={() => toggle(item.id)}
+                className={`bc-item bc-item--review${item.checked ? ' bc-item--on' : ' bc-item--off'}${editingId === item.id ? ' bc-item--editing' : ''}`}
               >
-                <span className={`bc-cb bc-cb--review${item.checked ? ' bc-cb--on' : ''}`} aria-hidden="true">
+                <button
+                  className={`bc-cb bc-cb--review${item.checked ? ' bc-cb--on' : ''}`}
+                  type="button"
+                  onClick={() => toggle(item.id)}
+                  aria-label={item.checked ? 'Uncheck' : 'Check'}
+                >
                   {item.checked && <Tick />}
-                </span>
-                <span className="bc-item-body">
-                  <span className="bc-item-label bc-item-label--review">{item.label}</span>
-                </span>
-              </button>
+                </button>
+                {editingId === item.id ? (
+                  <div className="bc-edit-form">
+                    <input className="bc-edit-input" value={editLabel} onChange={e => setEditLabel(e.target.value)}
+                      onKeyDown={e => { if (e.key === 'Enter') saveEdit(item.id); if (e.key === 'Escape') cancelEdit(); }} autoFocus />
+                  </div>
+                ) : (
+                  <span className="bc-item-body">
+                    <span className="bc-item-label bc-item-label--review">{item.label}</span>
+                  </span>
+                )}
+                {editingId === item.id ? (
+                  <div className="bc-edit-btns">
+                    <button type="button" className="bc-save-btn" onClick={() => saveEdit(item.id)} aria-label="Save edit"><SaveTick /></button>
+                    <button type="button" className="bc-cancel-btn" onClick={cancelEdit} aria-label="Cancel edit"><CancelX /></button>
+                  </div>
+                ) : (
+                  <button type="button" className="bc-edit-btn" onClick={() => startEdit(item)} aria-label="Edit entry">
+                    <IconPencil size={11} color="currentColor" />
+                  </button>
+                )}
+              </div>
             ))}
           </div>
         )}
@@ -325,6 +409,86 @@ export default function BrainDumpConfirm({ parsed, onBack, onConfirm, isSaving =
             min-width: 155px;
           }
         }
+
+        /* ── Edit controls ── */
+        .bc-item--editing {
+          opacity: 1 !important;
+          background: rgba(255,255,255,0.02);
+        }
+
+        .bc-edit-btn {
+          opacity: 0;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: var(--text-tertiary);
+          padding: 4px;
+          margin-left: auto;
+          display: flex;
+          align-items: center;
+          border-radius: 5px;
+          transition: opacity 0.1s ease, color 0.1s ease, background 0.1s ease;
+          flex-shrink: 0;
+        }
+        .bc-item:hover .bc-edit-btn {
+          opacity: 1;
+        }
+        .bc-edit-btn:hover {
+          color: var(--text-secondary);
+          background: rgba(255,255,255,0.06);
+        }
+
+        .bc-edit-form {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          flex: 1;
+          min-width: 0;
+        }
+
+        .bc-edit-input {
+          background: var(--surface);
+          border: 1px solid var(--border-emphasis);
+          border-radius: 6px;
+          padding: 4px 8px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.8125rem;
+          color: var(--text-primary);
+          outline: none;
+          width: 100%;
+        }
+        .bc-edit-input:focus {
+          border-color: var(--accent-teal);
+          box-shadow: 0 0 0 2px rgba(61,158,140,0.15);
+        }
+        .bc-edit-detail {
+          font-family: 'DM Mono', monospace;
+          font-size: 0.75rem;
+          color: var(--text-secondary);
+        }
+        .bc-edit-detail::placeholder { color: var(--text-tertiary); font-style: italic; }
+
+        .bc-edit-btns {
+          display: flex;
+          gap: 4px;
+          flex-shrink: 0;
+          margin-left: 6px;
+          align-items: flex-start;
+        }
+        .bc-save-btn, .bc-cancel-btn {
+          background: none;
+          border: 1px solid var(--border-subtle);
+          border-radius: 5px;
+          padding: 4px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          transition: background 0.1s ease, border-color 0.1s ease;
+        }
+        .bc-save-btn { color: var(--accent-teal); }
+        .bc-save-btn:hover { background: rgba(61,158,140,0.1); border-color: var(--accent-teal); }
+        .bc-cancel-btn { color: var(--text-tertiary); }
+        .bc-cancel-btn:hover { background: rgba(255,255,255,0.05); border-color: var(--border-emphasis); }
       `}</style>
     </div>
   );
@@ -333,13 +497,24 @@ export default function BrainDumpConfirm({ parsed, onBack, onConfirm, isSaving =
 function Tick() {
   return (
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-      <polyline
-        points="2,5 4.5,7.5 8,2.5"
-        stroke="white"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <polyline points="2,5 4.5,7.5 8,2.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SaveTick() {
+  return (
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+      <polyline points="2,5.5 4.5,8 9,3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function CancelX() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <line x1="2" y1="2" x2="8" y2="8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="8" y1="2" x2="2" y2="8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
