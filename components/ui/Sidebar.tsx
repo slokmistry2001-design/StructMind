@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -44,6 +44,11 @@ export default function Sidebar({ user }: { user: User }) {
   const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [expandedFlow, setExpandedFlow] = useState<string | null>(null)
+  const [today, setToday] = useState('')
+
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))
+  }, [])
 
   async function handleLogout() {
     const supabase = createClient()
@@ -233,6 +238,11 @@ export default function Sidebar({ user }: { user: User }) {
           </div>
           <span style={{ color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, serif', fontWeight: 500, fontSize: '1rem' }}>StructMind</span>
         </div>
+        {today && (
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--accent-amber)', fontSize: '0.5625rem', letterSpacing: '0.08em', textTransform: 'uppercase', position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}>
+            {today}
+          </span>
+        )}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', padding: '8px', minHeight: '44px', minWidth: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}

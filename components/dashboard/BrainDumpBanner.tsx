@@ -16,8 +16,10 @@ export default function BrainDumpBanner() {
       style={{
         display: 'flex', alignItems: 'center', gap: '16px',
         background: 'var(--surface)',
-        border: '1px solid var(--border-emphasis)',
-        borderLeft: '2px solid #C4614A',
+        borderTop: '1px solid var(--border-subtle)',
+        borderRight: '1px solid var(--border-subtle)',
+        borderBottom: '1px solid var(--border-subtle)',
+        borderLeft: '3px solid var(--accent-coral)',
         borderRadius: '10px',
         padding: '18px 20px',
         cursor: 'pointer',
@@ -88,7 +90,7 @@ export default function BrainDumpBanner() {
       </button>
 
       <style>{`
-        .bd-banner:hover { border-color: #C4614A !important; box-shadow: 0 0 0 1px rgba(196,97,74,0.2), var(--shadow-card-hover) !important; }
+        .bd-banner:hover { border-top-color: rgba(196,97,74,0.35) !important; border-right-color: rgba(196,97,74,0.35) !important; border-bottom-color: rgba(196,97,74,0.35) !important; box-shadow: 0 0 0 1px rgba(196,97,74,0.12), var(--shadow-card-hover) !important; }
       `}</style>
     </div>
   )

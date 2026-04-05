@@ -37,8 +37,6 @@ export default async function DashboardPage() {
   const fullName = user?.user_metadata?.full_name || ''
   const firstName = fullName.split(' ')[0] || user?.email?.split('@')[0] || 'there'
 
-  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
-
   const [todayCount, weekly, activeFlows, monthlySpend, streak, flowStreaks] = await Promise.all([
     getTodayEntryCount(uid),
     getWeeklyStats(uid),
@@ -63,9 +61,6 @@ export default async function DashboardPage() {
 
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <div style={{ marginBottom: '24px' }}>
-        <p className="mono" style={{ color: 'var(--accent-amber)', fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
-          {today}
-        </p>
         <h1 style={{
           fontFamily: 'Cormorant Garamond, Georgia, serif',
           fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',

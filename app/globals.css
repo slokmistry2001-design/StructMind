@@ -316,11 +316,10 @@
     font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease;
     text-decoration: none;
     min-height: 36px;
     border: none;
-    border-left: 2px solid transparent;
     background: transparent;
     width: 100%;
     text-align: left;
@@ -332,9 +331,8 @@
   }
 
   .nav-item.active {
-    background: rgba(196,97,74,0.08);
+    background: rgba(196,97,74,0.1);
     color: var(--text-primary);
-    border-left-color: var(--accent-coral);
   }
 
   /* ── Section label ──────────────────────── */

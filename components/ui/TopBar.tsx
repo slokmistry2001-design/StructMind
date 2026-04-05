@@ -42,6 +42,11 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
   const [quickAddOpen, setQuickAddOpen] = useState(false)
   const [avatarOpen, setAvatarOpen] = useState(false)
   const [searchFocused, setSearchFocused] = useState(false)
+  const [today, setToday] = useState('')
+
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))
+  }, [])
   const quickAddRef = useRef<HTMLDivElement>(null)
   const avatarRef = useRef<HTMLDivElement>(null)
 
@@ -78,15 +83,20 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
       borderBottom: '1px solid var(--border-subtle)',
     }} className="desktop-topbar">
 
-      {/* Left — breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', minWidth: 0, flex: '0 0 auto' }}>
-        <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
-          Home
-        </span>
-        <span style={{ color: 'var(--text-tertiary)', fontSize: '0.75rem', lineHeight: 1 }}>›</span>
-        <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.6875rem', letterSpacing: '0.06em', fontWeight: 500 }}>
-          {isFlow ? crumbLabel : 'Dashboard'}
-        </span>
+      {/* Left — date + breadcrumb */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', flex: '0 0 auto', minWidth: 0 }}>
+        {today && (
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--accent-amber)', fontSize: '0.5625rem', letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.2 }}>
+            {today}
+          </span>
+        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.625rem', letterSpacing: '0.05em' }}>Home</span>
+          <span style={{ color: 'var(--text-tertiary)', fontSize: '0.625rem', lineHeight: 1 }}>›</span>
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.625rem', letterSpacing: '0.05em', fontWeight: 500 }}>
+            {isFlow ? crumbLabel : 'Dashboard'}
+          </span>
+        </div>
       </div>
 
       {/* Center — search */}
