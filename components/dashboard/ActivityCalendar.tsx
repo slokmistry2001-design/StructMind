@@ -69,6 +69,11 @@ export default function ActivityCalendar() {
   const [viewMonth, setViewMonth] = useState(0)
   const [todayStr,  setTodayStr]  = useState('')
 
+  const [selectedDate, setSelectedDate] = useState<string | null>(null)
+  const [demoEntries,  setDemoEntries]  = useState<DayEntry[] | null>(null)
+  const [clickPos,     setClickPos]     = useState<{ x: number; y: number } | null>(null)
+  const [hoveredTodo,  setHoveredTodo]  = useState<string | null>(null)
+
   useEffect(() => {
     const now = new Date()
     setViewYear(now.getFullYear())
@@ -78,16 +83,11 @@ export default function ActivityCalendar() {
     setTodayStr(d.toISOString().slice(0, 10))
   }, [])
 
-  // Not yet hydrated — render nothing to avoid mismatch
+  // Loading guard AFTER all hooks — no early returns before this point
   if (viewYear === 0) return null
 
   const curYear  = new Date().getFullYear()
   const curMonth = new Date().getMonth()
-
-  const [selectedDate, setSelectedDate] = useState<string | null>(null)
-  const [demoEntries,  setDemoEntries]  = useState<DayEntry[] | null>(null)
-  const [clickPos,     setClickPos]     = useState<{ x: number; y: number } | null>(null)
-  const [hoveredTodo,  setHoveredTodo]  = useState<string | null>(null)
 
   // ── Navigation ──────────────────────────────────────────────────────────────
 
