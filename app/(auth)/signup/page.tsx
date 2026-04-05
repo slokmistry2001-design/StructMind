@@ -24,7 +24,10 @@ export default function SignupPage() {
       email,
       password,
       options: {
-        data: { full_name: name },
+        data: {
+          full_name: name,
+          first_name: name.trim().split(/\s+/)[0],
+        },
       },
     })
 

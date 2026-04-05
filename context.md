@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Health Flow complete
-**Next:** Phase 5 — Nutrition Flow page
-**Last commit:** 8495329
+**Phase:** Visual overhaul + UI bug fixes complete
+**Next:** Activity Calendar feature
+**Last commit:** (see below)
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -17,6 +17,12 @@
 | 4 (additions) | Cycling placeholder · Toast notification · Inline entry editing on confirm screen | 8656c25 |
 | 3 (Dashboard) | KPI row (streak, weekly, active flows, money), streak engine, QuickGlance skeletons, IconFlame, milestone badges | 2e4d9aa |
 | 5 (Health Flow) | lib/supabase/health.ts · /flow/health/page.tsx — stats (sessions, volume, avg/week) + workout entry list + empty state | 8495329 |
+| Visual overhaul Paste 1 | TopBar breadcrumb/badge/chevron, Sidebar tagline/colors/dots/user-row, KPI card sizing/hover | 6da2065 |
+| Visual overhaul Paste 2 | Cards linen texture, BrainDump banner, Today's Summary, All Flows 5-col grid, Quick Glance left borders | b295702 |
+| Bug fixes | Flow icons in sidebar restored, KPI hover glow (color-mix), italic font, sidebar blur, SkeletonCard border | 8c3f75d |
+| UI polish | Date moved to TopBar + mobile bar, BrainDump border fixed, nav-item active state cleaned up | dbc8e78 |
+| UI fixes | KPI colored top borders, empty Today's Summary collapsed, greeting typography (Hey, weight 400 / name italic 500) | b5dfdee |
+| Greeting fix | first_name metadata priority, Supabase metadata patched, signup stores first_name | (this commit) |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -30,20 +36,19 @@
 - Streak rule: calendar days (midnight reset) — RESOLVED
 - updateStreak() called in saveBrainDump.ts after every confirmed save
 - Quick Glance data via /api/dashboard/quick-glance (server query, client fetch)
+- firstName logic: first_name metadata → full_name first word → email prefix, capitalize
 
 ## OPEN DECISIONS
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
 - Monthly budget UX: where does user set it? (user_settings table exists, no UI yet)
 
-## NEXT TASK — PHASE 5 (Nutrition Flow)
-Build Nutrition Flow page:
-- `/flow/nutrition` — nutrition_logs list, stats (avg protein, avg calories, total meals), add-entry form
-Page structure: 4 KpiCards + meal entry list + empty state. Server component fetches via lib/supabase/nutrition.ts (to build).
-Pattern: mirror Health Flow exactly — same card style, same header, same KpiCard grid.
-
-## HEALTH FLOW NOTES
-- `workout_logs.type` stores workout name string (e.g., "Push day") — display as-is
-- Sleep entries stored as `type = 'sleep'` — excluded from workout list via `neq('type', 'sleep')`
-- Volume computed as sum of weight × reps × sets across all exercise_sets for user
-- lib/supabase/health.ts exports: `getHealthStats`, `getWorkoutEntries`, `HealthStats`, `WorkoutEntry`, `ExerciseSet`
+## NEXT TASK — Activity Calendar
+Build the Activity Calendar (priority feature per designer feedback):
+- Heatmap-style grid showing every day of the current month/year
+- Each cell colored by activity: entries logged that day → colored dot or fill
+- Multi-flow color coding: teal = health, amber = reading, etc.
+- Clicking a day shows that day's entries
+- Data source: query all flow tables by date, aggregate per day
+- Component: `components/dashboard/ActivityCalendar.tsx` (client, fetch from new API route)
+- API: `/api/dashboard/activity-calendar` returns `{ [YYYY-MM-DD]: { flows: string[], count: number } }`

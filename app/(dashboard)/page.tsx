@@ -35,11 +35,11 @@ export default async function DashboardPage() {
   const uid = user!.id
 
   const fullName = user?.user_metadata?.full_name || ''
-  const rawFirst = user?.user_metadata?.given_name
-    || (fullName.includes(' ') ? fullName.split(' ')[0] : null)
+  const rawFirst = user?.user_metadata?.first_name
+    || (fullName.trim().split(/\s+/)[0] || null)
     || user?.email?.split('@')[0]
     || 'there'
-  const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1)
+  const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1).toLowerCase()
 
   const [todayCount, weekly, activeFlows, monthlySpend, streak, flowStreaks] = await Promise.all([
     getTodayEntryCount(uid),
