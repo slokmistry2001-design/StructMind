@@ -36,7 +36,7 @@ function GlanceCard({ label, title, sub, leftBorder }: {
       className="qg-card"
     >
       <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: leftBorder, marginBottom: '6px' }}>{label}</p>
-      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</p>
+      <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 500, color: '#C8B89A', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</p>
       <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.65rem', color: 'var(--text-tertiary)' }}>{sub}</p>
       <style>{`.qg-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-card-hover); }`}</style>
     </div>

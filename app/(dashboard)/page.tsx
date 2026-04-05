@@ -171,8 +171,8 @@ export default async function DashboardPage() {
             <div style={{ width: '18px', height: '1px', background: '#3D3020' }} />
             <span className="section-label">Today&apos;s Summary</span>
           </div>
-          <a href="#" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#4BA8B8', textDecoration: 'none' }}>
-            View all entries ›
+          <a href="#" className="section-link">
+            View all entries<span className="section-link-arrow">→</span>
           </a>
         </div>
 
@@ -181,7 +181,7 @@ export default async function DashboardPage() {
             <div style={{ opacity: 0.4 }}>
               <IconDashboard size={13} color="#6B5540" />
             </div>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: '#6B5540' }}>
+            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: '#C8B89A' }}>
               No entries yet — start with a Brain Dump
             </p>
           </div>
@@ -191,7 +191,7 @@ export default async function DashboardPage() {
               <IconDashboard size={20} color="var(--accent-teal)" />
             </div>
             <div>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-primary)' }}>
+              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', fontWeight: 500, color: '#C8B89A' }}>
                 {todayCount} {todayCount === 1 ? 'entry' : 'entries'} logged today
               </p>
               <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
@@ -214,8 +214,8 @@ export default async function DashboardPage() {
             <div style={{ width: '18px', height: '1px', background: '#3D3020' }} />
             <span className="section-label">All Flows</span>
           </div>
-          <a href="#" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#4BA8B8', textDecoration: 'none' }}>
-            Manage Flows ›
+          <a href="#" className="section-link">
+            Manage Flows<span className="section-link-arrow">→</span>
           </a>
         </div>
 
@@ -235,7 +235,7 @@ export default async function DashboardPage() {
                 </div>
 
                 {/* Flow name + subtitle */}
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '3px' }}>
+                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: '#C8B89A', marginBottom: '3px' }}>
                   {name}
                 </p>
                 <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', color: '#8A7660', letterSpacing: '0.02em' }}>

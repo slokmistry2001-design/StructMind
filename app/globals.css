@@ -364,6 +364,23 @@
     text-transform: uppercase;
   }
 
+  /* ── Section links ("View all", "Manage") ── */
+  .section-link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    color: #8A7660;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .section-link:hover {
+    color: #C8B89A;
+    text-decoration: underline;
+  }
+  .section-link-arrow {
+    font-size: 0.85rem;
+    margin-left: 5px;
+  }
+
   /* ── Flow streak badge ───────────────────── */
   .flow-streak-badge {
     position: absolute; top: 10px; right: 10px;

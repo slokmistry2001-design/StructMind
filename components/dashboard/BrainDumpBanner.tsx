@@ -59,7 +59,7 @@ export default function BrainDumpBanner() {
       <div style={{ flex: 1, minWidth: 0, position: 'relative', zIndex: 1 }}>
         <p style={{
           fontFamily: 'DM Sans, sans-serif', fontSize: '0.9375rem',
-          fontWeight: 600, color: 'var(--text-primary)', marginBottom: '2px',
+          fontWeight: 600, color: '#C8B89A', marginBottom: '2px',
         }}>
           Brain Dump
         </p>

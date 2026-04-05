@@ -77,10 +77,10 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
           opacity: 0.8;
         }
         .kpi-value {
-          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-family: 'DM Mono', monospace;
           font-size: 1.9rem;
-          font-weight: 600;
-          color: var(--text-primary);
+          font-weight: 500;
+          color: #C8B89A;
           line-height: 1;
           margin-bottom: 4px;
         }
