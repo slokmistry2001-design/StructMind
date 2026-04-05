@@ -4,7 +4,7 @@
 ## CURRENT STATE
 **Phase:** 3D complete — Brain Dump end-to-end done
 **Next:** Phase 4 — Health + Nutrition Flow pages
-**Last commit:** d981fad
+**Last commit:** 5829ef0
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -12,6 +12,7 @@
 |-------|------|--------|
 | 1 | Auth + routing + 10 flow stubs | f95b6ab |
 | 2 | App shell, design system, SVG icons, sidebar, topbar, dashboard grid | 1dd131a |
+| 2-redo | Sidebar (220px, Caveat tagline, collapsible flows, 900px), TopBar (breadcrumb, search, bell, Quick Add, avatar dropdown), Card/Button/Badge components, shadow/grid tokens corrected, DoodleBackground removed | 5829ef0 |
 | 3A | BrainDumpModal (textarea, skeleton, mic button) + DashboardShell | — |
 | 3B | /api/brain-dump route + brainDumpParser.ts (Claude, 11-key JSON schema) | — |
 | Whisper | MediaRecorder + /api/transcribe (Whisper-1) + Web Speech fallback | — |
