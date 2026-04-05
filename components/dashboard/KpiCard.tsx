@@ -68,7 +68,7 @@ export default function KpiCard({ label, value, sub, accent, progress, icon }: K
           font-weight: 500;
           letter-spacing: 0.06em;
           text-transform: uppercase;
-          color: var(--text-tertiary);
+          color: #8A7660;
         }
         .kpi-icon {
           color: var(--kpi-accent);

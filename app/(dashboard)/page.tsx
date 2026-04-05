@@ -17,16 +17,16 @@ import Badge from '@/components/ui/Badge'
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
 const FLOWS_GRID = [
-  { key: 'health',    name: 'Health',    path: '/flow/health',    color: '#3D9E8C', bg: 'rgba(61,158,140,0.12)',   Icon: IconHealth,    sub: 'Workout · Sleep · Vitals' },
-  { key: 'sports',    name: 'Sports',    path: '/flow/sports',    color: '#4BA8B8', bg: 'rgba(75,168,184,0.12)',   Icon: IconSports,    sub: 'Bball · Cricket · Soccer' },
-  { key: 'nutrition', name: 'Nutrition', path: '/flow/nutrition', color: '#6A9E52', bg: 'rgba(106,158,82,0.12)',  Icon: IconNutrition, sub: 'Meals · Macros · Water' },
-  { key: 'reading',   name: 'Reading',   path: '/flow/reading',   color: '#B8893A', bg: 'rgba(184,137,58,0.12)',  Icon: IconReading,   sub: 'Books · Articles' },
-  { key: 'music',     name: 'Music',     path: '/flow/music',     color: '#8B6DB8', bg: 'rgba(139,109,184,0.12)', Icon: IconMusic,     sub: 'Listening · Concerts' },
-  { key: 'academic',  name: 'Academic',  path: '/flow/academic',  color: '#C4614A', bg: 'rgba(196,97,74,0.12)',   Icon: IconAcademic,  sub: 'MHA · Notes' },
-  { key: 'work',      name: 'Work',      path: '/flow/work',      color: '#4A7FA8', bg: 'rgba(74,127,168,0.12)',  Icon: IconWork,      sub: 'Logs · Wins · Blockers' },
-  { key: 'projects',  name: 'Projects',  path: '/flow/projects',  color: '#C4883A', bg: 'rgba(196,136,58,0.12)',  Icon: IconProjects,  sub: 'Active · Backlog' },
-  { key: 'people',    name: 'People',    path: '/flow/people',    color: '#A8647A', bg: 'rgba(168,100,122,0.12)', Icon: IconPeople,    sub: 'Contacts · Interactions' },
-  { key: 'money',     name: 'Money',     path: '/flow/money',     color: '#7DB84A', bg: 'rgba(125,184,74,0.12)',  Icon: IconMoney,     sub: 'Income · Expenses · Goals' },
+  { key: 'health',    name: 'Health',    path: '/flow/health',    color: '#B84A4A', bg: 'rgba(184,74,74,0.12)',   Icon: IconHealth,    sub: 'Workout · Sleep · Vitals' },
+  { key: 'sports',    name: 'Sports',    path: '/flow/sports',    color: '#C4753A', bg: 'rgba(196,117,58,0.12)',  Icon: IconSports,    sub: 'Bball · Cricket · Soccer' },
+  { key: 'nutrition', name: 'Nutrition', path: '/flow/nutrition', color: '#B8A83A', bg: 'rgba(184,168,58,0.12)', Icon: IconNutrition, sub: 'Meals · Macros · Water' },
+  { key: 'reading',   name: 'Reading',   path: '/flow/reading',   color: '#8AAA5A', bg: 'rgba(138,170,90,0.12)', Icon: IconReading,   sub: 'Books · Articles' },
+  { key: 'music',     name: 'Music',     path: '/flow/music',     color: '#3D6B45', bg: 'rgba(61,107,69,0.12)',  Icon: IconMusic,     sub: 'Listening · Concerts' },
+  { key: 'academic',  name: 'Academic',  path: '/flow/academic',  color: '#3A8A8A', bg: 'rgba(58,138,138,0.12)', Icon: IconAcademic,  sub: 'MHA · Notes' },
+  { key: 'work',      name: 'Work',      path: '/flow/work',      color: '#3A5F8A', bg: 'rgba(58,95,138,0.12)',  Icon: IconWork,      sub: 'Logs · Wins · Blockers' },
+  { key: 'projects',  name: 'Projects',  path: '/flow/projects',  color: '#7A4A8A', bg: 'rgba(122,74,138,0.12)', Icon: IconProjects,  sub: 'Active · Backlog' },
+  { key: 'people',    name: 'People',    path: '/flow/people',    color: '#8A4A6A', bg: 'rgba(138,74,106,0.12)', Icon: IconPeople,    sub: 'Contacts · Interactions' },
+  { key: 'money',     name: 'Money',     path: '/flow/money',     color: '#7A8AAA', bg: 'rgba(122,138,170,0.12)',Icon: IconMoney,     sub: 'Income · Expenses · Goals' },
 ]
 
 export default async function DashboardPage() {
@@ -89,15 +89,15 @@ export default async function DashboardPage() {
         <KpiCard
           label="Weekly Streak"
           value={`${streak.current}`}
-          accent="var(--accent-teal)"
+          accent="#5C4A32"
           progress={streakProgress}
           icon={streak.current >= 3 ? <IconFlame size={14} color="currentColor" /> : undefined}
           sub={
             <span>
-              <span style={{ color: 'var(--accent-teal)', marginRight: '3px' }}>↑</span>
+              <span style={{ color: '#7A6650', marginRight: '3px' }}>↑</span>
               days active
               {streak.longest > 0 && (
-                <span style={{ color: 'var(--text-tertiary)', marginLeft: '4px' }}>· best {streak.longest}</span>
+                <span style={{ color: '#7A6650', marginLeft: '4px' }}>· best {streak.longest}</span>
               )}
             </span>
           }
@@ -105,13 +105,13 @@ export default async function DashboardPage() {
         <KpiCard
           label="Entries This Week"
           value={`${weekly.thisWeek}`}
-          accent="var(--accent-cyan)"
+          accent="#5C4A32"
           progress={weeklyProgress}
           sub={
             weekly.pctChange === null ? (
-              <span style={{ color: 'var(--text-tertiary)' }}>no data last week</span>
+              <span style={{ color: '#7A6650' }}>no data last week</span>
             ) : (
-              <span style={{ color: weekly.pctChange >= 0 ? 'var(--accent-teal)' : 'var(--accent-coral)' }}>
+              <span style={{ color: '#7A6650' }}>
                 {weekly.pctChange >= 0 ? '↑' : '↓'} {Math.abs(weekly.pctChange)}% vs last week
               </span>
             )
@@ -120,30 +120,30 @@ export default async function DashboardPage() {
         <KpiCard
           label="Flows Active"
           value={`${activeFlows.activeCount}/10`}
-          accent="var(--accent-amber)"
+          accent="#5C4A32"
           progress={activeProgress}
           sub={
             activeFlows.staleFlows.length > 0 ? (
-              <span style={{ color: 'var(--accent-amber)' }}>
+              <span style={{ color: '#7A6650' }}>
                 {activeFlows.staleFlows.length} flow{activeFlows.staleFlows.length > 1 ? 's' : ''} untouched
               </span>
             ) : (
-              <span style={{ color: 'var(--accent-grass)' }}>all flows active</span>
+              <span style={{ color: '#7A6650' }}>all flows active</span>
             )
           }
         />
         <KpiCard
           label="Money: This Month"
           value={`$${monthlySpend.spent.toFixed(0)}`}
-          accent={moneyOver ? 'var(--accent-coral)' : 'var(--accent-grass)'}
+          accent="#5C4A32"
           progress={moneyProgress}
           sub={
             monthlySpend.budget > 0 ? (
-              <span style={{ color: moneyOver ? 'var(--accent-coral)' : 'var(--accent-grass)' }}>
+              <span style={{ color: '#7A6650' }}>
                 {moneyOver ? '↑' : '↓'} ${Math.abs(monthlySpend.spent - monthlySpend.budget).toFixed(0)} vs budget
               </span>
             ) : (
-              <span style={{ color: 'var(--text-tertiary)' }}>no budget set</span>
+              <span style={{ color: '#7A6650' }}>no budget set</span>
             )
           }
         />
@@ -168,7 +168,7 @@ export default async function DashboardPage() {
       <div style={{ marginBottom: '24px', marginTop: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: '18px', height: '1px', background: 'var(--border-emphasis)' }} />
+            <div style={{ width: '18px', height: '1px', background: '#3D3020' }} />
             <span className="section-label">Today&apos;s Summary</span>
           </div>
           <a href="#" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#4BA8B8', textDecoration: 'none' }}>
@@ -178,10 +178,10 @@ export default async function DashboardPage() {
 
         {todayCount === 0 ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'var(--surface)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
-            <div style={{ opacity: 0.3 }}>
-              <IconDashboard size={13} color="var(--text-tertiary)" />
+            <div style={{ opacity: 0.4 }}>
+              <IconDashboard size={13} color="#6B5540" />
             </div>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
+            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: '#6B5540' }}>
               No entries yet — start with a Brain Dump
             </p>
           </div>
@@ -211,7 +211,7 @@ export default async function DashboardPage() {
       <div style={{ marginBottom: '24px', marginTop: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: '18px', height: '1px', background: 'var(--border-emphasis)' }} />
+            <div style={{ width: '18px', height: '1px', background: '#3D3020' }} />
             <span className="section-label">All Flows</span>
           </div>
           <a href="#" style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.7rem', color: '#4BA8B8', textDecoration: 'none' }}>
@@ -244,15 +244,7 @@ export default async function DashboardPage() {
 
                 {/* Streak badge */}
                 {streakCount >= 1 && (
-                  <div style={{
-                    position: 'absolute', top: '10px', right: '10px',
-                    background: 'rgba(184,137,58,0.2)', color: '#B8893A',
-                    borderRadius: '4px', padding: '2px 5px',
-                    fontFamily: 'DM Mono, monospace', fontSize: '0.55rem', fontWeight: 600,
-                    letterSpacing: '0.02em',
-                  }}>
-                    {streakCount}d
-                  </div>
+                  <div className="flow-streak-badge">{streakCount}d</div>
                 )}
               </Link>
             )

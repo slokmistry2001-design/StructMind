@@ -91,9 +91,9 @@ export default function TopBar({ user, onOpenBrainDump }: TopBarProps) {
           </span>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-tertiary)', fontSize: '0.625rem', letterSpacing: '0.05em' }}>Home</span>
-          <span style={{ color: 'var(--text-tertiary)', fontSize: '0.625rem', lineHeight: 1 }}>›</span>
-          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--text-secondary)', fontSize: '0.625rem', letterSpacing: '0.05em', fontWeight: 500 }}>
+          <span style={{ fontFamily: 'DM Mono, monospace', color: '#6B5540', fontSize: '0.625rem', letterSpacing: '0.05em' }}>Home</span>
+          <span style={{ color: '#6B5540', fontSize: '0.625rem', lineHeight: 1 }}>›</span>
+          <span style={{ fontFamily: 'DM Mono, monospace', color: '#6B5540', fontSize: '0.625rem', letterSpacing: '0.05em', fontWeight: 500 }}>
             {isFlow ? crumbLabel : 'Dashboard'}
           </span>
         </div>

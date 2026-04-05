@@ -35,7 +35,7 @@ function GlanceCard({ label, title, sub, leftBorder }: {
     }}
       className="qg-card"
     >
-      <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-tertiary)', marginBottom: '6px' }}>{label}</p>
+      <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: leftBorder, marginBottom: '6px' }}>{label}</p>
       <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-primary)', marginBottom: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</p>
       <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.65rem', color: 'var(--text-tertiary)' }}>{sub}</p>
       <style>{`.qg-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-card-hover); }`}</style>
@@ -77,7 +77,7 @@ export default function QuickGlance() {
             {/* Last Workout */}
             <GlanceCard
               label="Last Workout"
-              leftBorder="#3D9E8C"
+              leftBorder="var(--flow-health)"
               title={data?.lastWorkout?.name ?? 'No workouts yet'}
               sub={data?.lastWorkout
                 ? [data.lastWorkout.detail, daysLabel(data.lastWorkout.daysAgo)].filter(Boolean).join(' · ')
@@ -88,7 +88,7 @@ export default function QuickGlance() {
             {/* Currently Reading */}
             <GlanceCard
               label="Currently Reading"
-              leftBorder="#B8893A"
+              leftBorder="var(--flow-reading)"
               title={data?.currentBook?.title ?? 'No book in progress'}
               sub={data?.currentBook?.author ?? 'Add a book via Brain Dump'}
             />
@@ -96,7 +96,7 @@ export default function QuickGlance() {
             {/* Budget */}
             <GlanceCard
               label="Budget This Month"
-              leftBorder="#6A9E52"
+              leftBorder="var(--flow-money)"
               title={`$${(data?.monthlySpend.spent ?? 0).toFixed(2)} spent`}
               sub={
                 budgetPct !== null

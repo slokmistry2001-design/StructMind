@@ -14,16 +14,16 @@ import {
 
 // Unique accent color per flow — no repeats
 const FLOW_COLORS: Record<string, string> = {
-  health:    '#3D9E8C',
-  sports:    '#4BA8B8',
-  nutrition: '#6A9E52',
-  reading:   '#B8893A',
-  music:     '#8B6DB8',
-  academic:  '#C4614A',
-  work:      '#4A7FA8',
-  projects:  '#C4883A',
-  people:    '#A8647A',
-  money:     '#7DB84A',
+  health:    '#B84A4A',
+  sports:    '#C4753A',
+  nutrition: '#B8A83A',
+  reading:   '#8AAA5A',
+  music:     '#3D6B45',
+  academic:  '#3A8A8A',
+  work:      '#3A5F8A',
+  projects:  '#7A4A8A',
+  people:    '#8A4A6A',
+  money:     '#7A8AAA',
 }
 
 const FLOWS = [
@@ -91,7 +91,7 @@ export default function Sidebar({ user }: { user: User }) {
         </Link>
 
         {/* OVERVIEW section */}
-        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px' }}>Overview</p>
+        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: '#55483A' }}>Overview</p>
 
         <Link
           href="/"
@@ -115,7 +115,7 @@ export default function Sidebar({ user }: { user: User }) {
 
         {/* Divider */}
         <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '8px 10px 6px' }} />
-        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px' }}>Flows</p>
+        <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: '#55483A' }}>Flows</p>
 
         {/* Flow nav items with collapsible sub-items */}
         {FLOWS.map(({ name, path, key, Icon, sub }) => {
@@ -210,7 +210,7 @@ export default function Sidebar({ user }: { user: User }) {
               <div style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.78rem', fontWeight: 500, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {fullName || displayName}
               </div>
-              <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: 'var(--accent-amber)', letterSpacing: '0.04em' }}>
+              <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: '#8A7660', letterSpacing: '0.04em' }}>
                 Free Plan
               </div>
             </div>

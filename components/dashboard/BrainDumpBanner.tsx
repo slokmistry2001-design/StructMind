@@ -33,7 +33,7 @@ export default function BrainDumpBanner() {
       <div style={{
         position: 'absolute', top: 0, right: 0,
         width: '200px', height: '100%',
-        background: 'linear-gradient(90deg, transparent, rgba(196,97,74,0.06))',
+        background: 'linear-gradient(90deg, transparent, rgba(156,74,50,0.06))',
         pointerEvents: 'none',
       }} />
 
@@ -47,12 +47,12 @@ export default function BrainDumpBanner() {
       {/* Icon box */}
       <div style={{
         width: '40px', height: '40px', borderRadius: '10px',
-        background: 'rgba(196,97,74,0.15)',
-        border: '1px solid rgba(196,97,74,0.3)',
+        background: 'rgba(156,74,50,0.15)',
+        border: '1px solid rgba(156,74,50,0.3)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         flexShrink: 0, position: 'relative', zIndex: 1,
       }}>
-        <IconPencil size={18} color="#C4614A" />
+        <IconPencil size={18} color="var(--accent-coral)" />
       </div>
 
       {/* Text */}
@@ -75,12 +75,12 @@ export default function BrainDumpBanner() {
       <button
         onClick={e => { e.stopPropagation(); open() }}
         style={{
-          background: '#C4614A', color: '#fff', border: 'none',
+          background: 'var(--accent-coral)', color: '#fff', border: 'none',
           borderRadius: '7px', padding: '8px 14px', cursor: 'pointer',
           fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', fontWeight: 500,
           whiteSpace: 'nowrap', flexShrink: 0,
           position: 'relative', zIndex: 1,
-          boxShadow: '0 2px 12px rgba(196,97,74,0.3)',
+          boxShadow: '0 2px 12px rgba(156,74,50,0.3)',
           transition: 'transform 0.15s var(--spring), box-shadow 0.15s ease',
         }}
         onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.transform = 'scale(1.03)' }}
@@ -90,7 +90,7 @@ export default function BrainDumpBanner() {
       </button>
 
       <style>{`
-        .bd-banner:hover { border-top-color: rgba(196,97,74,0.35) !important; border-right-color: rgba(196,97,74,0.35) !important; border-bottom-color: rgba(196,97,74,0.35) !important; box-shadow: 0 0 0 1px rgba(196,97,74,0.12), var(--shadow-card-hover) !important; }
+        .bd-banner:hover { border-top-color: rgba(156,74,50,0.35) !important; border-right-color: rgba(156,74,50,0.35) !important; border-bottom-color: rgba(156,74,50,0.35) !important; box-shadow: 0 0 0 1px rgba(156,74,50,0.12), var(--shadow-card-hover) !important; }
       `}</style>
     </div>
   )
