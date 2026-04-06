@@ -189,7 +189,7 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
     items.push({
       id: id('money'), flow: 'money',
       label: exp.description,
-      detail: `$${exp.amount.toFixed(2)}${exp.category ? ` · ${exp.category}` : ''}`,
+      detail: `${exp.amount != null ? `$${exp.amount.toFixed(2)}` : '—'}${exp.category ? ` · ${exp.category}` : ''}`,
       checked: true,
       rawData: { description: exp.description, amount: exp.amount, category: exp.category },
     })
