@@ -198,6 +198,7 @@ export async function saveBrainDump(
         byFlow.projects.map(i => ({
           user_id: uid,
           date: today,
+          project_name: (i.rawData!.project ?? i.rawData!.milestone ?? 'Untitled Project') as string,
           milestone: i.rawData!.milestone as string | null,
           notes: i.rawData!.notes as string | null,
         }))
@@ -229,6 +230,34 @@ export async function saveBrainDump(
           flow: i.rawData!.flow as string | null,
           current_best: i.rawData!.current_best as string | null,
         }))
+      )
+    );
+  }
+
+  // ── Todos ─────────────────────────────────────────────────────────────────
+  if (byFlow.todo?.length) {
+    inserts.push(
+      supabase.from('todos').insert(
+        byFlow.todo.map(i => ({
+          user_id: uid,
+          text: i.rawData!.text as string,
+          flow: i.rawData!.detected_flow as string | null,
+          category: (i.rawData!.category as string) ?? 'short_term',
+          due_date: i.rawData!.due_date as string | null,
+          sort_order: 0,
+        }))
+      )
+    );
+  }
+
+  // ── Pinned Note ───────────────────────────────────────────────────────────
+  if (byFlow.pinned_note?.length) {
+    // Only the last pinned_note wins (upsert by user_id)
+    const last = byFlow.pinned_note[byFlow.pinned_note.length - 1];
+    inserts.push(
+      supabase.from('pinned_notes').upsert(
+        { user_id: uid, text: last.rawData!.text as string, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id' }
       )
     );
   }

@@ -35,6 +35,13 @@ export interface ParsedPerson {
   context: string | null
 }
 
+export interface ParsedTodoItem {
+  text: string
+  due_date: string | null
+  category: 'short_term' | 'long_term'
+  detected_flow: string | null
+}
+
 export interface ParsedDump {
   health: {
     workout: string | null
@@ -81,6 +88,12 @@ export interface ParsedDump {
   goals: {
     items: Array<{ text: string; flow: string | null; current_best: string | null }>
   }
+  todo: {
+    items: ParsedTodoItem[]
+  }
+  pinned_note: {
+    text: string | null
+  }
   review: string[]
 }
 
@@ -89,6 +102,7 @@ export interface ParsedDump {
 export type FlowKey =
   | 'health' | 'nutrition' | 'money' | 'reading' | 'music'
   | 'sports' | 'people' | 'work' | 'projects' | 'academic' | 'journal' | 'goal'
+  | 'todo' | 'pinned_note'
 
 export interface ConfirmItem {
   id: string        // stable key for toggle state
@@ -119,7 +133,9 @@ export const FLOW_CONFIG: Record<FlowKey, {
   projects:  { label: 'Projects',  color: 'var(--accent-coral)',  Icon: IconProjects  },
   academic:  { label: 'Academic',  color: 'var(--accent-purple)', Icon: IconAcademic  },
   journal:   { label: 'Journal',   color: 'var(--accent-cyan)',   Icon: IconMusic     },
-  goal:      { label: 'Goals',     color: 'var(--accent-purple)', Icon: IconProjects  },
+  goal:        { label: 'Goals',       color: 'var(--accent-purple)', Icon: IconProjects  },
+  todo:        { label: 'To-Do',       color: 'var(--accent-amber)',  Icon: IconWork      },
+  pinned_note: { label: 'Pinned Note', color: 'var(--accent-cyan)',   Icon: IconProjects  },
 }
 
 // ── Flatten ParsedDump → ConfirmItem[] ────────────────────────────────────────
@@ -278,6 +294,31 @@ export function flattenParsed(parsed: ParsedDump): ConfirmItem[] {
       detail: goal.current_best ? `Best: ${goal.current_best}` : null,
       checked: true,
       rawData: { text: goal.text, flow: goal.flow, current_best: goal.current_best },
+    })
+  }
+
+  // Todos
+  for (const todo of parsed.todo?.items ?? []) {
+    items.push({
+      id: id('todo'), flow: 'todo',
+      label: todo.text,
+      detail: [
+        todo.due_date ? `Due ${todo.due_date}` : null,
+        todo.detected_flow ?? null,
+      ].filter(Boolean).join(' · ') || null,
+      checked: true,
+      rawData: { text: todo.text, due_date: todo.due_date, category: todo.category, detected_flow: todo.detected_flow },
+    })
+  }
+
+  // Pinned note
+  if (parsed.pinned_note?.text) {
+    items.push({
+      id: id('pinned_note'), flow: 'pinned_note',
+      label: parsed.pinned_note.text,
+      detail: null,
+      checked: true,
+      rawData: { text: parsed.pinned_note.text },
     })
   }
 

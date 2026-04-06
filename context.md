@@ -25,6 +25,7 @@
 | Greeting fix | first_name metadata priority, Supabase metadata patched, signup stores first_name | 8495329 |
 | Visual polish multi-session | Color system, TopBar streak/count pills, typography, section links, Quick Add | 6b363f7 |
 | Activity Calendar | 28-day circle grid (Mon→Sun), DayModal, calendar.ts data layer across 10 tables, dashboard header 2-col layout | f7522be |
+| Brain Dump pipeline fix | todo + pinned_note + goals tables added; parser detects all 3; save handlers wired; project_name fix | HEAD |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -44,6 +45,13 @@
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
 - Monthly budget UX: where does user set it? (user_settings table exists, no UI yet)
+
+## PENDING SUPABASE MIGRATIONS (must run in dashboard)
+3 tables need creating + 1 column fix. SQL is in the last session's chat.
+- CREATE TABLE goals (id, user_id, text, flow, current_best, completed, created_at) + RLS
+- CREATE TABLE todos (id, user_id, text, flow, category, due_date, completed, completed_at, created_at, sort_order) + RLS
+- CREATE TABLE pinned_notes (id, user_id UNIQUE, text, updated_at) + RLS
+- ALTER TABLE project_logs ADD COLUMN IF NOT EXISTS project_name text
 
 ## NEXT TASK OPTIONS
 - Nutrition Flow: `/flow/nutrition/page.tsx` + `lib/supabase/nutrition.ts`
