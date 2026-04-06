@@ -45,18 +45,15 @@ function GoalRow({ goal, isDemo }: GoalRowProps) {
   const color = dotColor(goal.flow)
   return (
     <div style={{
-      padding: '7px 10px 7px 12px',
+      padding: '7px 10px 7px 8px',
       borderBottom: '1px solid #2C2010',
+      borderLeft: `2px solid ${color}`,
       display: 'flex',
       alignItems: 'flex-start',
       gap: '8px',
       opacity: isDemo ? 0.6 : 1,
       flexShrink: 0,
     }}>
-      <div style={{
-        width: '5px', height: '5px', borderRadius: '50%',
-        background: color, flexShrink: 0, marginTop: '6px',
-      }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{
           fontFamily: 'DM Sans, sans-serif',
@@ -179,7 +176,8 @@ export default function GoalsWidget() {
         {/* Header */}
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '10px 10px 8px 12px',
+          height: '28px', padding: '0 10px 0 12px',
+          borderBottom: '1px solid #2C2010', marginBottom: '0',
           flexShrink: 0,
         }}>
           <span style={{

@@ -187,7 +187,9 @@ export default function ActivityCalendar() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginBottom: '10px',
+        height: '28px',
+        borderBottom: '1px solid #2C2010',
+        marginBottom: '6px',
         flexShrink: 0,
       }}>
         <button
@@ -279,7 +281,7 @@ export default function ActivityCalendar() {
           const { bg, border, numColor } = countStyle(count)
 
           const circleBg     = isOverflow ? 'transparent'
-                             : isToday    ? 'rgba(200,184,154,0.1)'
+                             : isToday    ? 'rgba(200,184,154,0.15)'
                              : isFuture   ? 'transparent'
                              : bg
           const circleBorder = isOverflow ? '1px solid #2C2010'
@@ -318,6 +320,7 @@ export default function ActivityCalendar() {
                   transition: 'transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.15s ease',
                   opacity,
                   boxSizing: 'border-box',
+                  boxShadow: isToday ? '0 0 6px rgba(200,184,154,0.2)' : undefined,
                 }}
               >
                 <span style={{

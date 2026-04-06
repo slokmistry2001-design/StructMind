@@ -443,9 +443,15 @@
 }
 
 .top-right .widget-slot {
-  height: 220px;
+  height: 260px;
   overflow: hidden;
   min-width: 0;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+}
+
+.top-right .widget-slot:hover {
+  transform: translateY(-1px);
 }
 
 .widget-placeholder {
@@ -457,7 +463,7 @@
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   font-weight: 600;
-  color: #6B5540;
+  color: #4A3828;
   letter-spacing: 0.12em;
   box-sizing: border-box;
 }
@@ -510,7 +516,7 @@ body { overflow-x: hidden; }
     grid-template-columns: repeat(2, 1fr);
   }
   .top-right .widget-slot {
-    height: 200px;
+    height: 240px;
   }
 }
 
@@ -525,6 +531,6 @@ body { overflow-x: hidden; }
   .top-right .widget-slot {
     flex: 0 0 80vw;
     scroll-snap-align: start;
-    height: 200px;
+    height: 240px;
   }
 }

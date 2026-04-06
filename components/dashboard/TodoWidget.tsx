@@ -81,7 +81,7 @@ function TodoRow({ todo, onComplete, fading, isDemo }: RowProps) {
           onClick={() => onComplete(todo.id)}
           style={{
             width: '13px', height: '13px', borderRadius: '50%', flexShrink: 0, marginTop: '2px',
-            border: `1px solid ${isLater ? color + '55' : color + 'AA'}`,
+            border: '1px solid #4A3828',
             background: 'transparent', cursor: 'pointer', padding: 0,
             transition: 'background 0.15s ease, border-color 0.15s ease',
           }}
@@ -91,14 +91,14 @@ function TodoRow({ todo, onComplete, fading, isDemo }: RowProps) {
           }}
           onMouseLeave={e => {
             (e.currentTarget as HTMLButtonElement).style.background = 'transparent'
-            ;(e.currentTarget as HTMLButtonElement).style.borderColor = isLater ? color + '55' : color + 'AA'
+            ;(e.currentTarget as HTMLButtonElement).style.borderColor = '#4A3828'
           }}
           aria-label="Complete"
         />
       ) : (
         <div style={{
           width: '13px', height: '13px', borderRadius: '50%', flexShrink: 0, marginTop: '2px',
-          border: `1px solid ${isLater ? color + '44' : color + '88'}`,
+          border: '1px solid #4A3828',
         }} />
       )}
 
@@ -250,7 +250,8 @@ export default function TodoWidget() {
         {/* Header */}
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '10px 10px 8px 12px',
+          height: '28px', padding: '0 10px 0 12px',
+          borderBottom: '1px solid #2C2010', marginBottom: '0',
           flexShrink: 0,
         }}>
           <span style={{
