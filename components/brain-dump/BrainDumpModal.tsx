@@ -418,6 +418,36 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
   const isBusy = recordingState === 'transcribing' || recordingState === 'cleaning';
   const showSkeleton = isProcessing || isBusy;
 
+  // Confirm view renders its own full-screen overlay
+  if (view === 'confirm' && parsed) {
+    return (
+      <>
+        {view === 'confirm' && parsed && (
+          <BrainDumpConfirm
+            parsed={parsed}
+            onBack={() => { setView('input'); setSaveError(null); }}
+            onConfirm={async (items: ConfirmItem[]) => {
+              setIsSaving(true);
+              setSaveError(null);
+              try {
+                await saveBrainDump(rawText, parsed, items);
+                const flowCount = new Set(items.map(i => i.flow)).size;
+                onSaveSuccess?.(`${items.length} ${items.length === 1 ? 'entry' : 'entries'} logged across ${flowCount} ${flowCount === 1 ? 'Flow' : 'Flows'}`);
+                onClose();
+              } catch (err) {
+                setSaveError(err instanceof Error ? err.message : 'Failed to save. Try again.');
+              } finally {
+                setIsSaving(false);
+              }
+            }}
+            isSaving={isSaving}
+            saveError={saveError ?? undefined}
+          />
+        )}
+      </>
+    );
+  }
+
   return (
     <div
       className="bd-backdrop"
@@ -428,143 +458,110 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
     >
       <div className="bd-panel">
 
-        {/* ── Confirm view ────────────────────────────────── */}
-        {view === 'confirm' && parsed ? (
-          <>
-            <div className="bd-header">
-              <h2 className="bd-title">Review &amp; Save</h2>
-              <p className="bd-subtitle">Uncheck anything you don&apos;t want saved.</p>
-            </div>
-            {saveError && (
-              <p className="bd-error" role="alert" style={{ marginBottom: 12 }}>{saveError}</p>
-            )}
-            <BrainDumpConfirm
-              parsed={parsed}
-              onBack={() => { setView('input'); setSaveError(null); }}
-              onConfirm={async (items: ConfirmItem[]) => {
-                setIsSaving(true);
-                setSaveError(null);
-                try {
-                  await saveBrainDump(rawText, parsed, items);
-                  const flowCount = new Set(items.map(i => i.flow)).size;
-                  onSaveSuccess?.(`${items.length} ${items.length === 1 ? 'entry' : 'entries'} logged across ${flowCount} ${flowCount === 1 ? 'Flow' : 'Flows'}`);
-                  onClose();
-                } catch (err) {
-                  setSaveError(err instanceof Error ? err.message : 'Failed to save. Try again.');
-                } finally {
-                  setIsSaving(false);
-                }
-              }}
-              isSaving={isSaving}
-            />
-          </>
-        ) : (
-          <>
-            {/* ── Input view ──────────────────────────────── */}
-            <div className="bd-header">
-              <h2 className="bd-title">Brain Dump</h2>
-              <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
-            </div>
+        {/* ── Input view ──────────────────────────────── */}
+        <div className="bd-header">
+          <h2 className="bd-title">Brain Dump</h2>
+          <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
+        </div>
 
-            {/* Status banner */}
-            {statusBanner && (
-              <div className="bd-status-banner" style={{ '--banner-color': statusBanner.color } as React.CSSProperties}>
-                <span>{statusBanner.msg}</span>
-                {recordingState === 'ready' && (
-                  <button
-                    className="bd-banner-dismiss"
-                    onClick={() => setStatusBanner(null)}
-                    type="button"
-                    aria-label="Dismiss"
-                  >×</button>
-                )}
-              </div>
-            )}
-
-            {/* Recording pill */}
-            {recordingState === 'recording' && (
-              <div className="bd-rec-pill">
-                <span className="bd-rec-indicator" aria-hidden="true" />
-                REC
-              </div>
-            )}
-
-            {/* Textarea or skeleton */}
-            {showSkeleton ? (
-              <div className="bd-skeleton-wrap">
-                <p className="bd-processing-label">
-                  {isProcessing ? 'Parsing your dump...' : isBusy ? (
-                    recordingState === 'transcribing' ? 'Transcribing audio...' : 'AI is cleaning your note...'
-                  ) : ''}
-                </p>
-                <BrainDumpSkeleton />
-              </div>
-            ) : (
-              <div className="bd-textarea-wrap">
-                <textarea
-                  ref={textareaRef}
-                  className={`bd-textarea${isRecording ? ' bd-textarea--recording' : ''}`}
-                  placeholder={PLACEHOLDERS[placeholderIdx]}
-                  rows={8}
-                  aria-label="Brain dump input"
-                  value={text}
-                  onChange={(e) => setText(e.target.value)}
-                />
-
-                {/* Waveform canvas */}
-                <canvas
-                  ref={canvasRef}
-                  className="bd-waveform"
-                  width={480}
-                  height={32}
-                  aria-hidden="true"
-                  style={{ opacity: isRecording ? 1 : 0 }}
-                />
-
-                {/* Mic button */}
-                <button
-                  className={`bd-mic-btn${isRecording ? ' bd-mic-btn--active' : ''}`}
-                  type="button"
-                  onClick={handleMicToggle}
-                  disabled={isBusy}
-                  aria-label={isRecording ? 'Stop recording' : 'Record voice input'}
-                  title={isRecording ? 'Tap to stop' : 'Record voice (Whisper AI)'}
-                >
-                  {isRecording && <span className="bd-rec-dot" aria-hidden="true" />}
-                  <IconMic
-                    size={15}
-                    color={isRecording ? 'var(--accent-coral)' : 'var(--text-tertiary)'}
-                  />
-                </button>
-              </div>
-            )}
-
-            {/* Inline error */}
-            {error && (
-              <p className="bd-error" role="alert">{error}</p>
-            )}
-
-            {/* Actions */}
-            <div className="bd-actions">
+        {/* Status banner */}
+        {statusBanner && (
+          <div className="bd-status-banner" style={{ '--banner-color': statusBanner.color } as React.CSSProperties}>
+            <span>{statusBanner.msg}</span>
+            {recordingState === 'ready' && (
               <button
-                className="btn-ghost bd-cancel"
-                onClick={onClose}
+                className="bd-banner-dismiss"
+                onClick={() => setStatusBanner(null)}
                 type="button"
-                disabled={isProcessing || isBusy}
-              >
-                Cancel
-              </button>
-              <button
-                className="btn-primary bd-submit"
-                type="button"
-                onClick={handleSubmit}
-                disabled={!text.trim() || isProcessing || isBusy || isRecording}
-              >
-                {isRecording ? 'Recording...' : 'Process with AI'}
-              </button>
-            </div>
-          </>
+                aria-label="Dismiss"
+              >×</button>
+            )}
+          </div>
         )}
+
+        {/* Recording pill */}
+        {recordingState === 'recording' && (
+          <div className="bd-rec-pill">
+            <span className="bd-rec-indicator" aria-hidden="true" />
+            REC
+          </div>
+        )}
+
+        {/* Textarea or skeleton */}
+        {showSkeleton ? (
+          <div className="bd-skeleton-wrap">
+            <p className="bd-processing-label">
+              {isProcessing ? 'Parsing your dump...' : isBusy ? (
+                recordingState === 'transcribing' ? 'Transcribing audio...' : 'AI is cleaning your note...'
+              ) : ''}
+            </p>
+            <BrainDumpSkeleton />
+          </div>
+        ) : (
+          <div className="bd-textarea-wrap">
+            <textarea
+              ref={textareaRef}
+              className={`bd-textarea${isRecording ? ' bd-textarea--recording' : ''}`}
+              placeholder={PLACEHOLDERS[placeholderIdx]}
+              rows={8}
+              aria-label="Brain dump input"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
+
+            {/* Waveform canvas */}
+            <canvas
+              ref={canvasRef}
+              className="bd-waveform"
+              width={480}
+              height={32}
+              aria-hidden="true"
+              style={{ opacity: isRecording ? 1 : 0 }}
+            />
+
+            {/* Mic button */}
+            <button
+              className={`bd-mic-btn${isRecording ? ' bd-mic-btn--active' : ''}`}
+              type="button"
+              onClick={handleMicToggle}
+              disabled={isBusy}
+              aria-label={isRecording ? 'Stop recording' : 'Record voice input'}
+              title={isRecording ? 'Tap to stop' : 'Record voice (Whisper AI)'}
+            >
+              {isRecording && <span className="bd-rec-dot" aria-hidden="true" />}
+              <IconMic
+                size={15}
+                color={isRecording ? 'var(--accent-coral)' : 'var(--text-tertiary)'}
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Inline error */}
+        {error && (
+          <p className="bd-error" role="alert">{error}</p>
+        )}
+
+        {/* Actions */}
+        <div className="bd-actions">
+          <button
+            className="btn-ghost bd-cancel"
+            onClick={onClose}
+            type="button"
+            disabled={isProcessing || isBusy}
+          >
+            Cancel
+          </button>
+          <button
+            className="btn-primary bd-submit"
+            type="button"
+            onClick={handleSubmit}
+            disabled={!text.trim() || isProcessing || isBusy || isRecording}
+          >
+            {isRecording ? 'Recording...' : 'Process with AI'}
+          </button>
+        </div>
+
       </div>
 
       <style>{`
