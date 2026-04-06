@@ -26,7 +26,6 @@ const DEMO_COUNTS: Record<number, number> = {
   27: 1, 28: 4, 30: 3,
 }
 
-// Future todo dots keyed by day-of-month (April 2026)
 const DEMO_TODO_DOTS: Record<number, string[]> = {
   7:  ['Book Italy tickets'],
   10: ['Pay car insurance', 'Call mom'],
@@ -83,7 +82,6 @@ export default function ActivityCalendar() {
     setTodayStr(d.toISOString().slice(0, 10))
   }, [])
 
-  // Loading guard AFTER all hooks — no early returns before this point
   if (viewYear === 0) return null
 
   const curYear  = new Date().getFullYear()
@@ -105,12 +103,10 @@ export default function ActivityCalendar() {
   }
 
   // ── Build cell list ─────────────────────────────────────────────────────────
-  // Each cell: { dateStr, type: 'prev' | 'current' | 'next', day }
 
   const totalDays  = daysInMonth(viewYear, viewMonth)
-  const leadOffset = firstDayOfMonth(viewYear, viewMonth)  // Mon-aligned
+  const leadOffset = firstDayOfMonth(viewYear, viewMonth)
 
-  // Previous month overflow
   const prevYear  = viewMonth === 0 ? viewYear - 1 : viewYear
   const prevMon   = viewMonth === 0 ? 11 : viewMonth - 1
   const prevTotal = daysInMonth(prevYear, prevMon)
@@ -134,7 +130,6 @@ export default function ActivityCalendar() {
     const dd = String(d).padStart(2, '0')
     cells.push({ dateStr: `${viewYear}-${m}-${dd}`, day: d, type: 'current' })
   }
-  // Fill trailing cells to complete the last row
   const remainder = cells.length % 7
   if (remainder !== 0) {
     const nextYear = viewMonth === 11 ? viewYear + 1 : viewYear
@@ -154,7 +149,6 @@ export default function ActivityCalendar() {
     if (cell.dateStr > todayStr) return
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
     setClickPos({ x: rect.right + 6, y: rect.top + rect.height / 2 })
-    // Demo: use count to decide whether to show entries
     const isApril2026 = viewYear === 2026 && viewMonth === 3
     const count = isApril2026 ? (DEMO_COUNTS[cell.day] ?? 0) : 0
     setSelectedDate(cell.dateStr)
@@ -165,6 +159,8 @@ export default function ActivityCalendar() {
 
   const isApril2026 = viewYear === 2026 && viewMonth === 3
 
+  const numRows = cells.length / 7  // 4, 5, or 6
+
   return (
     <div style={{
       background: '#1E1508',
@@ -173,7 +169,7 @@ export default function ActivityCalendar() {
       backdropFilter: 'blur(2px)',
       WebkitBackdropFilter: 'blur(2px)',
       boxShadow: 'inset 0 1px 0 rgba(200,184,154,0.04)',
-      padding: '14px',
+      padding: '8px',
       height: '100%',
       width: '100%',
       display: 'flex',
@@ -182,21 +178,19 @@ export default function ActivityCalendar() {
       overflow: 'hidden',
     }}>
 
-      {/* Navigation header */}
+      {/* Month nav — fixed height, outside grid */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        height: '28px',
-        borderBottom: '1px solid #2C2010',
-        marginBottom: '6px',
         flexShrink: 0,
+        marginBottom: '4px',
       }}>
         <button
           onClick={prevMonth}
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: 'DM Mono, monospace', fontSize: '16px',
+            fontFamily: 'DM Mono, monospace', fontSize: '12px',
             color: '#6B5540', lineHeight: 1, padding: '0 4px',
             transition: 'color 0.15s ease',
           }}
@@ -209,7 +203,7 @@ export default function ActivityCalendar() {
 
         <span style={{
           fontFamily: 'DM Mono, monospace',
-          fontSize: '0.625rem',
+          fontSize: '9px',
           fontWeight: 600,
           color: '#6B5540',
           letterSpacing: '0.1em',
@@ -223,7 +217,7 @@ export default function ActivityCalendar() {
           style={{
             background: 'none', border: 'none',
             cursor: isCurrentMonth ? 'default' : 'pointer',
-            fontFamily: 'DM Mono, monospace', fontSize: '16px',
+            fontFamily: 'DM Mono, monospace', fontSize: '12px',
             color: isCurrentMonth ? '#2C2010' : '#6B5540',
             lineHeight: 1, padding: '0 4px',
             transition: 'color 0.15s ease',
@@ -241,37 +235,42 @@ export default function ActivityCalendar() {
         </button>
       </div>
 
-      {/* Weekday labels — identical grid to circle grid */}
+      {/* Weekday labels */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
-        gap: '3px',
-        marginBottom: '4px',
+        gap: '2px',
+        marginBottom: '2px',
         flexShrink: 0,
         width: '100%',
       }}>
         {DAY_LABELS.map((l, i) => (
           <div key={i} style={{
             fontFamily: 'DM Mono, monospace',
-            fontSize: 'clamp(7px, 1.2vw, 9px)',
+            fontSize: 'clamp(6px, 0.9vw, 8px)',
             fontWeight: 500,
             color: '#8A7660',
             textAlign: 'center',
+            lineHeight: 1,
+            padding: 0,
+            margin: 0,
           }}>
             {l}
           </div>
         ))}
       </div>
 
-      {/* Circle grid */}
+      {/* Circle grid — fills remaining space */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
-        gap: '3px',
+        gridTemplateRows: `repeat(${numRows}, 1fr)`,
+        gap: '2px',
+        flex: 1,
+        minHeight: 0,
         width: '100%',
       }}>
         {cells.map((cell, i) => {
-          // Compute styles for every cell type
           const isOverflow = cell.type !== 'current'
           const isToday    = !isOverflow && cell.dateStr === todayStr
           const isFuture   = !isOverflow && cell.dateStr > todayStr
@@ -302,13 +301,13 @@ export default function ActivityCalendar() {
           const todoDotTitles = hasTodoDot ? DEMO_TODO_DOTS[cell.day] : null
 
           return (
-            <div key={i} style={{ position: 'relative', width: '100%', aspectRatio: '1' }}>
+            <div key={i} style={{ position: 'relative', width: '100%', height: '100%' }}>
               <div
                 onClick={isClickable ? e => handleClick(e, cell) : undefined}
                 className={className}
                 style={{
-                  position: 'absolute',
-                  inset: '1px',
+                  width: '100%',
+                  height: '100%',
                   borderRadius: '50%',
                   background: circleBg,
                   border: circleBorder,
@@ -325,7 +324,7 @@ export default function ActivityCalendar() {
               >
                 <span style={{
                   fontFamily: 'DM Mono, monospace',
-                  fontSize: 'clamp(7px, 1.2vw, 9px)',
+                  fontSize: 'clamp(6px, 0.8vw, 8px)',
                   fontWeight: textWeight,
                   color: textColor,
                   lineHeight: 1,
