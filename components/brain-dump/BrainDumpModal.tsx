@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import BrainDumpSkeleton from './BrainDumpSkeleton';
 import BrainDumpConfirm from './BrainDumpConfirm';
 import { IconMic } from '@/components/ui/Icons';
 import { type ParsedDump, type ConfirmItem } from '@/types/brainDump';
 import { saveBrainDump } from '@/lib/actions/saveBrainDump';
+import { createClient } from '@/lib/supabase/client';
 
 const PLACEHOLDERS = [
   'Went to gym, benched 185 for 3 sets of 5...',
@@ -16,6 +17,8 @@ const PLACEHOLDERS = [
   'Ran 5k, legs are sore, slept 7 hours last night...',
 ];
 
+type RecordingState = 'idle' | 'recording' | 'transcribing' | 'cleaning' | 'ready';
+
 interface BrainDumpModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -24,6 +27,8 @@ interface BrainDumpModalProps {
 
 export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: BrainDumpModalProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
   const [text, setText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,21 +38,35 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [placeholderIdx, setPlaceholderIdx] = useState(0);
+  const [recordingState, setRecordingState] = useState<RecordingState>('idle');
+  const [statusBanner, setStatusBanner] = useState<{ msg: string; color: string } | null>(null);
 
-  // Voice recording — MediaRecorder + Whisper primary, Web Speech API fallback
+  // Refs that survive re-renders
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const isRecordingRef = useRef(false);
-  const textRef = useRef(''); // mirrors text for async callbacks
-  const [isRecording, setIsRecording] = useState(false);
-  const [isTranscribing, setIsTranscribing] = useState(false);
-  // Web Speech fallback
+  const textRef = useRef('');
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
+  const interimRef = useRef('');
   const baseTextRef = useRef('');
+  const originalCleanedRef = useRef('');
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const animFrameRef = useRef<number>(0);
+  const userIdRef = useRef<string | null>(null);
+
+  const isRecording = recordingState === 'recording';
 
   useEffect(() => { textRef.current = text; }, [text]);
+
+  // Fetch userId once on mount
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      userIdRef.current = data?.user?.id ?? null;
+    });
+  }, []);
 
   // Cycle placeholder while modal is open
   useEffect(() => {
@@ -58,7 +77,181 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
     return () => clearInterval(t);
   }, [isOpen]);
 
+  // Waveform visualizer — only active while recording
+  useEffect(() => {
+    if (recordingState !== 'recording') {
+      cancelAnimationFrame(animFrameRef.current);
+      audioCtxRef.current?.close().catch(() => {});
+      audioCtxRef.current = null;
+      return;
+    }
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const audioCtx = new AudioContext();
+    audioCtxRef.current = audioCtx;
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 64;
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      const source = audioCtx.createMediaStreamSource(stream);
+      source.connect(analyser);
+
+      const draw = () => {
+        if (!isRecordingRef.current) return;
+        animFrameRef.current = requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(dataArray);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const barWidth = canvas.width / 16;
+        for (let i = 0; i < 16; i++) {
+          const barHeight = (dataArray[i] / 255) * canvas.height;
+          const x = i * barWidth + barWidth * 0.1;
+          ctx.fillStyle = '#9C4A32';
+          ctx.beginPath();
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          if ((ctx as any).roundRect) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            (ctx as any).roundRect(x, canvas.height - barHeight, barWidth * 0.8, barHeight, 2);
+          } else {
+            ctx.rect(x, canvas.height - barHeight, barWidth * 0.8, barHeight);
+          }
+          ctx.fill();
+        }
+      };
+      draw();
+    }).catch(() => {});
+
+    return () => {
+      cancelAnimationFrame(animFrameRef.current);
+      audioCtx.close().catch(() => {});
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recordingState]);
+
+  const stopRecording = useCallback(() => {
+    isRecordingRef.current = false;
+    if (mediaRecorderRef.current?.state !== 'inactive') {
+      mediaRecorderRef.current?.stop();
+    }
+    streamRef.current?.getTracks().forEach(t => t.stop());
+    streamRef.current = null;
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    interimRef.current = '';
+  }, []);
+
+  async function sendToWhisper(blob: Blob, mimeType: string) {
+    setRecordingState('transcribing');
+    setStatusBanner({ msg: 'Transcribing audio...', color: 'var(--text-secondary)' });
+    try {
+      const ext = mimeType.includes('mp4') ? 'm4a' : 'webm';
+      const form = new FormData();
+      form.append('audio', new File([blob], `recording.${ext}`, { type: mimeType }));
+      if (userIdRef.current) form.append('userId', userIdRef.current);
+
+      const res = await fetch('/api/transcribe', { method: 'POST', body: form });
+      if (!res.ok) throw new Error('Transcription failed');
+      const { transcript } = await res.json() as { transcript: string };
+      const whisperText = transcript?.trim() ?? '';
+
+      if (!whisperText) {
+        setRecordingState('idle');
+        setStatusBanner(null);
+        return;
+      }
+
+      // Replace interim/live text with whisper result before cleaning
+      setText(whisperText);
+      textRef.current = whisperText;
+
+      await cleanText(whisperText);
+    } catch {
+      // Whisper failed — keep Web Speech accumulated text, show amber banner
+      setRecordingState('ready');
+      setStatusBanner({
+        msg: 'Could not enhance — please review manually',
+        color: 'var(--accent-amber)',
+      });
+    }
+  }
+
+  async function cleanText(raw: string) {
+    if (!userIdRef.current) {
+      setRecordingState('ready');
+      setStatusBanner({ msg: 'Voice note ready — review and edit', color: 'var(--accent-grass)' });
+      return;
+    }
+    setRecordingState('cleaning');
+    setStatusBanner({ msg: 'AI is cleaning your note...', color: 'var(--text-secondary)' });
+    try {
+      const res = await fetch('/api/brain-dump/clean', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rawText: raw, userId: userIdRef.current }),
+      });
+      if (!res.ok) throw new Error('Cleaning failed');
+      const { cleanedText } = await res.json() as { cleanedText: string };
+      originalCleanedRef.current = cleanedText;
+      setText(cleanedText);
+      setRecordingState('ready');
+      setStatusBanner({ msg: 'Voice note cleaned — review and edit', color: 'var(--accent-grass)' });
+    } catch {
+      setRecordingState('ready');
+      setStatusBanner({
+        msg: 'Could not enhance — please review manually',
+        color: 'var(--accent-amber)',
+      });
+    }
+  }
+
   async function startRecording() {
+    // Start Web Speech API for live interim display
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SR) {
+      const recognition = new SR();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+      baseTextRef.current = textRef.current;
+      interimRef.current = '';
+
+      recognition.onresult = (e: SpeechRecognitionEvent) => {
+        let interim = '';
+        let finals = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) {
+            finals += e.results[i][0].transcript + ' ';
+          } else {
+            interim += e.results[i][0].transcript;
+          }
+        }
+        const base = baseTextRef.current;
+        if (finals) baseTextRef.current = (base ? base.trimEnd() + ' ' : '') + finals;
+        interimRef.current = interim;
+        setText((baseTextRef.current + interim).trim());
+      };
+
+      recognition.onerror = (e: { error: string }) => {
+        if (e.error !== 'aborted' && e.error !== 'no-speech') {
+          // Non-fatal — MediaRecorder is still running
+        }
+      };
+      recognition.onend = () => {
+        if (isRecordingRef.current) {
+          try { recognition.start(); } catch { /* already started */ }
+        }
+      };
+      recognitionRef.current = recognition;
+      recognition.start();
+    }
+
+    // Start MediaRecorder for Whisper (primary)
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
@@ -82,115 +275,57 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
         mediaRecorderRef.current = null;
       };
 
-      // Silence detection — stop after 30s of low audio
-      const audioCtx = new AudioContext();
-      const source = audioCtx.createMediaStreamSource(stream);
-      const analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      source.connect(analyser);
-      const dataArray = new Uint8Array(analyser.frequencyBinCount);
-      let silenceStart: number | null = null;
-
-      const checkSilence = () => {
-        if (!isRecordingRef.current) { audioCtx.close(); return; }
-        analyser.getByteFrequencyData(dataArray);
-        const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
-        if (avg < 5) {
-          if (silenceStart === null) silenceStart = Date.now();
-          else if (Date.now() - silenceStart > 30_000) { stopRecording(); audioCtx.close(); return; }
-        } else {
-          silenceStart = null;
-        }
-        requestAnimationFrame(checkSilence);
-      };
-      requestAnimationFrame(checkSilence);
-
       recorder.start(250);
       mediaRecorderRef.current = recorder;
       isRecordingRef.current = true;
-      setIsRecording(true);
+      setRecordingState('recording');
+      setStatusBanner(null);
     } catch {
-      // Mic denied or MediaRecorder unavailable — fall back to Web Speech
-      startWebSpeech();
+      // Mic denied or MediaRecorder unavailable
+      if (!SR) {
+        setError('Microphone access needed for voice input');
+        setRecordingState('idle');
+      } else {
+        // Web Speech already started — use it as sole method
+        isRecordingRef.current = true;
+        setRecordingState('recording');
+        setStatusBanner(null);
+      }
     }
   }
 
-  function stopRecording() {
+  function handleStopRecording() {
     isRecordingRef.current = false;
-    setIsRecording(false);
-    if (mediaRecorderRef.current?.state !== 'inactive') {
-      mediaRecorderRef.current?.stop();
-    }
-    streamRef.current?.getTracks().forEach(t => t.stop());
+    setRecordingState('transcribing');
+
+    // Stop Web Speech
     recognitionRef.current?.stop();
     recognitionRef.current = null;
-  }
 
-  async function sendToWhisper(blob: Blob, mimeType: string) {
-    setIsTranscribing(true);
-    try {
-      const ext = mimeType.includes('mp4') ? 'm4a' : 'webm';
-      const form = new FormData();
-      form.append('audio', new File([blob], `recording.${ext}`, { type: mimeType }));
-      const res = await fetch('/api/transcribe', { method: 'POST', body: form });
-      if (!res.ok) throw new Error('Transcription failed');
-      const { transcript } = await res.json() as { transcript: string };
-      if (transcript?.trim()) {
-        setText(prev => prev ? prev.trimEnd() + ' ' + transcript.trim() : transcript.trim());
-      }
-    } catch {
-      // Whisper failed — fall back to Web Speech
-      startWebSpeech();
-    } finally {
-      setIsTranscribing(false);
-    }
-  }
-
-  function startWebSpeech() {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SR) return;
-    const recognition = new SR();
-    recognition.continuous = false;
-    recognition.interimResults = true;
-    recognition.lang = 'en-US';
-    baseTextRef.current = textRef.current;
-
-    recognition.onresult = (e: SpeechRecognitionEvent) => {
-      let transcript = '';
-      for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript;
-      const base = baseTextRef.current;
-      setText(base ? base.trimEnd() + ' ' + transcript : transcript);
-      let finals = '';
-      for (let i = 0; i < e.results.length; i++) {
-        if (e.results[i].isFinal) finals += e.results[i][0].transcript;
-      }
-      if (finals) baseTextRef.current = base ? base.trimEnd() + ' ' + finals : finals;
-    };
-    recognition.onerror = (e: { error: string }) => {
-      if (e.error !== 'aborted' && e.error !== 'no-speech') {
-        isRecordingRef.current = false;
-        setIsRecording(false);
-      }
-    };
-    recognition.onend = () => {
-      if (isRecordingRef.current) {
-        try { recognition.start(); } catch { /* already started */ }
+    // If MediaRecorder was running, its onstop fires sendToWhisper
+    // If not, use accumulated Web Speech text
+    if (mediaRecorderRef.current?.state !== 'inactive') {
+      mediaRecorderRef.current?.stop();
+    } else {
+      // No MediaRecorder — use Web Speech text directly
+      const accumulated = textRef.current;
+      if (accumulated.trim()) {
+        cleanText(accumulated);
       } else {
-        recognitionRef.current = null;
+        setRecordingState('idle');
+        setStatusBanner(null);
       }
-    };
-    recognitionRef.current = recognition;
-    isRecordingRef.current = true;
-    setIsRecording(true);
-    recognition.start();
+    }
+
+    streamRef.current?.getTracks().forEach(t => t.stop());
+    streamRef.current = null;
+    interimRef.current = '';
   }
 
   function handleMicToggle() {
-    if (isRecording || isTranscribing) {
-      stopRecording();
-      setIsTranscribing(false);
-    } else {
+    if (recordingState === 'recording') {
+      handleStopRecording();
+    } else if (recordingState === 'idle' || recordingState === 'ready') {
       startRecording();
     }
   }
@@ -198,6 +333,20 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
   async function handleSubmit() {
     if (!text.trim() || isProcessing) return;
     if (isRecordingRef.current) stopRecording();
+
+    // Fire corrections learning silently in background
+    if (originalCleanedRef.current && userIdRef.current) {
+      fetch('/api/brain-dump/corrections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          original: originalCleanedRef.current,
+          edited: text.trim(),
+          userId: userIdRef.current,
+        }),
+      }).catch(() => {});
+    }
+
     setIsProcessing(true);
     setError(null);
     try {
@@ -225,7 +374,6 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
   useEffect(() => {
     if (!isOpen) {
       if (isRecordingRef.current) stopRecording();
-      setIsTranscribing(false);
       setText('');
       setIsProcessing(false);
       setError(null);
@@ -235,15 +383,18 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
       setIsSaving(false);
       setSaveError(null);
       setPlaceholderIdx(0);
+      setRecordingState('idle');
+      setStatusBanner(null);
+      originalCleanedRef.current = '';
+      interimRef.current = '';
+      baseTextRef.current = '';
     }
-  }, [isOpen]);
+  }, [isOpen, stopRecording]);
 
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [isOpen, onClose]);
@@ -258,15 +409,14 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
 
   // Prevent body scroll while open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const isBusy = recordingState === 'transcribing' || recordingState === 'cleaning';
+  const showSkeleton = isProcessing || isBusy;
 
   return (
     <div
@@ -316,10 +466,37 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
               <p className="bd-subtitle">What happened today? Drop everything — AI sorts it out.</p>
             </div>
 
+            {/* Status banner */}
+            {statusBanner && (
+              <div className="bd-status-banner" style={{ '--banner-color': statusBanner.color } as React.CSSProperties}>
+                <span>{statusBanner.msg}</span>
+                {recordingState === 'ready' && (
+                  <button
+                    className="bd-banner-dismiss"
+                    onClick={() => setStatusBanner(null)}
+                    type="button"
+                    aria-label="Dismiss"
+                  >×</button>
+                )}
+              </div>
+            )}
+
+            {/* Recording pill */}
+            {recordingState === 'recording' && (
+              <div className="bd-rec-pill">
+                <span className="bd-rec-indicator" aria-hidden="true" />
+                REC
+              </div>
+            )}
+
             {/* Textarea or skeleton */}
-            {isProcessing ? (
+            {showSkeleton ? (
               <div className="bd-skeleton-wrap">
-                <p className="bd-processing-label">Parsing your dump...</p>
+                <p className="bd-processing-label">
+                  {isProcessing ? 'Parsing your dump...' : isBusy ? (
+                    recordingState === 'transcribing' ? 'Transcribing audio...' : 'AI is cleaning your note...'
+                  ) : ''}
+                </p>
                 <BrainDumpSkeleton />
               </div>
             ) : (
@@ -333,19 +510,32 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                 />
+
+                {/* Waveform canvas */}
+                <canvas
+                  ref={canvasRef}
+                  className="bd-waveform"
+                  width={480}
+                  height={32}
+                  aria-hidden="true"
+                  style={{ opacity: isRecording ? 1 : 0 }}
+                />
+
+                {/* Mic button */}
                 <button
-                  className={`bd-mic-btn${(isRecording || isTranscribing) ? ' bd-mic-btn--active' : ''}`}
+                  className={`bd-mic-btn${isRecording ? ' bd-mic-btn--active' : ''}`}
                   type="button"
                   onClick={handleMicToggle}
-                  aria-label={isRecording ? 'Stop recording' : isTranscribing ? 'Transcribing...' : 'Record voice input'}
-                  title={isRecording ? 'Tap to stop' : isTranscribing ? 'Transcribing with Whisper...' : 'Record voice (Whisper AI)'}
+                  disabled={isBusy}
+                  aria-label={isRecording ? 'Stop recording' : 'Record voice input'}
+                  title={isRecording ? 'Tap to stop' : 'Record voice (Whisper AI)'}
                 >
-                  {(isRecording || isTranscribing) && <span className="bd-rec-dot" aria-hidden="true" />}
-                  <IconMic size={15} color={(isRecording || isTranscribing) ? 'var(--accent-coral)' : 'var(--text-tertiary)'} />
+                  {isRecording && <span className="bd-rec-dot" aria-hidden="true" />}
+                  <IconMic
+                    size={15}
+                    color={isRecording ? 'var(--accent-coral)' : 'var(--text-tertiary)'}
+                  />
                 </button>
-                {isTranscribing && (
-                  <p className="bd-transcribing-label">Transcribing...</p>
-                )}
               </div>
             )}
 
@@ -360,7 +550,7 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
                 className="btn-ghost bd-cancel"
                 onClick={onClose}
                 type="button"
-                disabled={isProcessing}
+                disabled={isProcessing || isBusy}
               >
                 Cancel
               </button>
@@ -368,9 +558,9 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
                 className="btn-primary bd-submit"
                 type="button"
                 onClick={handleSubmit}
-                disabled={!text.trim() || isProcessing}
+                disabled={!text.trim() || isProcessing || isBusy || isRecording}
               >
-                Dump It
+                {isRecording ? 'Recording...' : 'Process with AI'}
               </button>
             </div>
           </>
@@ -396,7 +586,6 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           }
         }
 
-        /* Mobile: full-width sheet from bottom */
         .bd-panel {
           width: 100%;
           max-height: 92dvh;
@@ -405,7 +594,6 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           border-radius: 16px 16px 0 0;
           padding: 24px 20px 32px;
 
-          /* Linen texture + surface background — mirrors .card */
           background:
             repeating-linear-gradient(
               0deg,
@@ -423,7 +611,6 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           animation: bd-slide-up 0.22s var(--spring) both;
         }
 
-        /* Desktop: centered modal */
         @media (min-width: 640px) {
           .bd-panel {
             width: 100%;
@@ -457,6 +644,60 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           margin-top: 4px;
         }
 
+        /* Status banner */
+        .bd-status-banner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 7px 12px;
+          border-radius: 8px;
+          margin-bottom: 10px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.8125rem;
+          color: var(--banner-color, var(--text-secondary));
+          background: color-mix(in srgb, var(--banner-color, var(--text-secondary)) 10%, transparent);
+          border: 1px solid color-mix(in srgb, var(--banner-color, var(--text-secondary)) 25%, transparent);
+        }
+
+        .bd-banner-dismiss {
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: var(--banner-color, var(--text-secondary));
+          font-size: 1rem;
+          line-height: 1;
+          padding: 0 0 0 8px;
+          opacity: 0.7;
+          transition: opacity 0.15s;
+        }
+        .bd-banner-dismiss:hover { opacity: 1; }
+
+        /* Recording pill */
+        .bd-rec-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 3px 9px;
+          border-radius: 20px;
+          margin-bottom: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 0.5625rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #9C4A32;
+          background: rgba(156,74,50,0.15);
+          border: 1px solid rgba(156,74,50,0.3);
+        }
+
+        .bd-rec-indicator {
+          display: inline-block;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #9C4A32;
+          animation: bd-pulse 1.2s ease-in-out infinite;
+        }
+
         .bd-textarea-wrap {
           position: relative;
         }
@@ -466,7 +707,7 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           min-height: 180px;
           resize: vertical;
           font-family: 'DM Sans', sans-serif;
-          font-size: 16px; /* 16px minimum — prevents iOS auto-zoom */
+          font-size: 16px;
           line-height: 1.6;
           color: var(--text-primary);
           border: 1px solid var(--border-subtle);
@@ -475,7 +716,6 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           outline: none;
           transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
-          /* Linen texture on textarea */
           background:
             repeating-linear-gradient(
               0deg,
@@ -500,7 +740,17 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
         .bd-textarea--recording {
           border-color: var(--accent-coral) !important;
           box-shadow: 0 0 0 2px rgba(196,97,74,0.18) !important;
-          padding-bottom: 44px; /* room for mic button */
+          padding-bottom: 56px;
+        }
+
+        /* Waveform */
+        .bd-waveform {
+          display: block;
+          width: 100%;
+          height: 32px;
+          margin-top: 6px;
+          transition: opacity 0.3s ease;
+          border-radius: 4px;
         }
 
         /* Mic button — absolute bottom-right of textarea */
@@ -518,23 +768,26 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           justify-content: center;
           cursor: pointer;
           transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s var(--spring);
-          gap: 0;
         }
 
-        .bd-mic-btn:hover {
+        .bd-mic-btn:hover:not(:disabled) {
           border-color: var(--border-emphasis);
           background: var(--surface-elevated);
           transform: scale(1.08);
         }
 
-        .bd-mic-btn:active {
+        .bd-mic-btn:active:not(:disabled) {
           transform: scale(0.94);
+        }
+
+        .bd-mic-btn:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
         }
 
         .bd-mic-btn--active {
           border-color: var(--accent-coral);
           background: rgba(196,97,74,0.12);
-          gap: 0;
         }
 
         /* Pulsing coral recording dot */
@@ -552,21 +805,6 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
         @keyframes bd-pulse {
           0%, 100% { opacity: 1;   transform: scale(1);    }
           50%       { opacity: 0.5; transform: scale(1.35); }
-        }
-
-        .bd-transcribing-label {
-          font-family: 'DM Mono', monospace;
-          font-size: 0.6875rem;
-          letter-spacing: 0.07em;
-          text-transform: uppercase;
-          color: var(--accent-coral);
-          margin-top: 8px;
-          animation: bd-blink 1s ease-in-out infinite;
-        }
-
-        @keyframes bd-blink {
-          0%, 100% { opacity: 1; }
-          50%       { opacity: 0.35; }
         }
 
         .bd-skeleton-wrap {
@@ -592,6 +830,12 @@ export default function BrainDumpModal({ isOpen, onClose, onSaveSuccess }: Brain
           text-transform: uppercase;
           color: var(--text-tertiary);
           margin-bottom: 16px;
+          animation: bd-blink 1s ease-in-out infinite;
+        }
+
+        @keyframes bd-blink {
+          0%, 100% { opacity: 1; }
+          50%       { opacity: 0.35; }
         }
 
         .bd-error {
