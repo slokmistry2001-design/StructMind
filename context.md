@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Activity Calendar complete
+**Phase:** Brain Dump smart voice pipeline complete
 **Next:** Nutrition Flow OR Habits Flow
-**Last commit:** f7522be
+**Last commit:** 9d7f4db
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -26,6 +26,7 @@
 | Visual polish multi-session | Color system, TopBar streak/count pills, typography, section links, Quick Add | 6b363f7 |
 | Activity Calendar | 28-day circle grid (Mon→Sun), DayModal, calendar.ts data layer across 10 tables, dashboard header 2-col layout | f7522be |
 | Brain Dump pipeline fix | todo + pinned_note + goals tables added; parser detects all 3; save handlers wired; project_name fix | 8d95ae1 |
+| Brain Dump voice upgrade | voice_corrections + user_preferences tables; Whisper vocab hints; /clean route (Claude + personal context); /corrections route (learns edits); BrainDumpModal: live waveform, state machine, status banners | 9d7f4db |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
