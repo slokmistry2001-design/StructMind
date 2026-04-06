@@ -66,41 +66,50 @@ export default async function DashboardPage() {
   return (
     <div>
 
-      {/* Greeting */}
-      <div className="greeting-section">
-        <h1 style={{
-          fontFamily: 'Cormorant Garamond, Georgia, serif',
-          fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
-          fontWeight: 600,
-          color: '#B8B5AE',
-          lineHeight: 1.05,
-          marginBottom: '6px',
-        }}>
-          Hey,{' '}
-          <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
-        </h1>
-        <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-          {todayCount === 0
-            ? '0 entries today — start with a Brain Dump'
-            : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
-          }
-        </p>
-      </div>
+      {/* ── Top section — greeting left, widgets right ────────────────────── */}
+      <div className="top-section">
 
-      {/* Widget Row */}
-      <div className="widget-row">
-        <div className="widget-slot">
-          <div className="widget-placeholder">Focus Note</div>
+        {/* Left — greeting + quote */}
+        <div className="top-left">
+          <h1 style={{
+            fontFamily: 'Cormorant Garamond, Georgia, serif',
+            fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
+            fontWeight: 600,
+            color: '#B8B5AE',
+            lineHeight: 1.05,
+            marginBottom: '6px',
+          }}>
+            Hey,{' '}
+            <em style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--accent-coral)' }}>{firstName}.</em>
+          </h1>
+          <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+            {todayCount === 0
+              ? '0 entries today — start with a Brain Dump'
+              : `${todayCount} ${todayCount === 1 ? 'entry' : 'entries'} logged — keep going`
+            }
+          </p>
+          <div className="quote-block">
+            &ldquo;The secret of getting ahead is getting started.&rdquo;
+            <span className="quote-author">— Mark Twain</span>
+          </div>
         </div>
-        <div className="widget-slot">
-          <GoalsWidget />
+
+        {/* Right — 4 widgets */}
+        <div className="top-right">
+          <div className="widget-slot">
+            <div className="widget-placeholder">Focus Note</div>
+          </div>
+          <div className="widget-slot">
+            <GoalsWidget />
+          </div>
+          <div className="widget-slot">
+            <TodoWidget />
+          </div>
+          <div className="widget-slot">
+            <ActivityCalendar />
+          </div>
         </div>
-        <div className="widget-slot">
-          <TodoWidget />
-        </div>
-        <div className="widget-slot">
-          <ActivityCalendar />
-        </div>
+
       </div>
 
       {/* ── KPI Row ─────────────────────────────────────────────────────────── */}

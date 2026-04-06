@@ -239,10 +239,11 @@ export default function ActivityCalendar() {
         </button>
       </div>
 
-      {/* Weekday labels */}
+      {/* Weekday labels — identical grid to circle grid */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
+        gap: '3px',
         marginBottom: '4px',
         flexShrink: 0,
         width: '100%',
@@ -250,7 +251,7 @@ export default function ActivityCalendar() {
         {DAY_LABELS.map((l, i) => (
           <div key={i} style={{
             fontFamily: 'DM Mono, monospace',
-            fontSize: '0.5rem',
+            fontSize: 'clamp(7px, 1.2vw, 9px)',
             fontWeight: 500,
             color: '#8A7660',
             textAlign: 'center',
@@ -260,7 +261,7 @@ export default function ActivityCalendar() {
         ))}
       </div>
 
-      {/* Circle grid — padding-bottom trick forces square cells */}
+      {/* Circle grid */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
@@ -299,15 +300,13 @@ export default function ActivityCalendar() {
           const todoDotTitles = hasTodoDot ? DEMO_TODO_DOTS[cell.day] : null
 
           return (
-            /* Outer cell: zero-height block; padding-bottom:100% makes it square */
-            <div key={i} style={{ position: 'relative', width: '100%', paddingBottom: '100%' }}>
-              {/* Inner circle: fills the square via absolute inset */}
+            <div key={i} style={{ position: 'relative', width: '100%', aspectRatio: '1' }}>
               <div
                 onClick={isClickable ? e => handleClick(e, cell) : undefined}
                 className={className}
                 style={{
                   position: 'absolute',
-                  inset: '2px',
+                  inset: '1px',
                   borderRadius: '50%',
                   background: circleBg,
                   border: circleBorder,
@@ -323,7 +322,7 @@ export default function ActivityCalendar() {
               >
                 <span style={{
                   fontFamily: 'DM Mono, monospace',
-                  fontSize: '0.5625rem',
+                  fontSize: 'clamp(7px, 1.2vw, 9px)',
                   fontWeight: textWeight,
                   color: textColor,
                   lineHeight: 1,
