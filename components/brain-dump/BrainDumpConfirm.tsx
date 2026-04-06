@@ -592,10 +592,41 @@ export default function BrainDumpConfirm({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Generate questions once context loads
+  // Generate questions once context loads, then fire AI estimates
   useEffect(() => {
     if (!ctxLoaded) return;
-    setQuestions(generateQuestions(items, ctx));
+    const qs = generateQuestions(items, ctx);
+    setQuestions(qs);
+
+    // Fire book page estimates for reading entries with no total_pages
+    const bookQs = qs.filter(q => q.field === 'total_pages');
+    for (const bq of bookQs) {
+      const item = items.find(i => i.id === bq.entryId);
+      if (!item) continue;
+      const title = item.rawData?.title as string | undefined;
+      if (!title) continue;
+      fetch('/api/brain-dump/estimate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'book_pages', title }),
+      })
+        .then(r => r.json())
+        .then(({ value }: { value?: number }) => {
+          if (!value) return;
+          setQuestions(prev => prev.map(q =>
+            q.id === bq.id
+              ? {
+                  ...q,
+                  options: [
+                    { label: `${value} pages`, value, isEstimate: true },
+                    ...q.options.filter(o => Math.abs((o.value as number) - value) > 20),
+                  ].slice(0, 6),
+                }
+              : q
+          ));
+        })
+        .catch(() => {});
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ctxLoaded]);
 
@@ -624,12 +655,54 @@ export default function BrainDumpConfirm({
         : qItem
     ));
 
-    // Update item rawData
-    setItems(prev => prev.map(item =>
-      item.id === q.entryId
-        ? { ...item, rawData: { ...(item.rawData ?? {}), [q.field]: opt.value } }
-        : item
-    ));
+    // Update item rawData and check for calories-burned trigger
+    setItems(prev => {
+      const next = prev.map(item =>
+        item.id === q.entryId
+          ? { ...item, rawData: { ...(item.rawData ?? {}), [q.field]: opt.value } }
+          : item
+      );
+
+      // After updating, check if this is a health/exercise entry and duration or weight just answered
+      const updatedItem = next.find(i => i.id === q.entryId);
+      if (
+        updatedItem &&
+        updatedItem.flow === 'health' &&
+        (updatedItem.rawData?.type === 'exercise' || updatedItem.rawData?.type === 'workout_log') &&
+        (q.field === 'duration' || q.field === 'sets' || q.field === 'reps' || q.field === 'weight')
+      ) {
+        const rd = updatedItem.rawData ?? {};
+        const durationVal = q.field === 'duration' ? (opt.value as number) : (rd.duration as number | undefined);
+        const exName = rd.exercise_name as string | undefined ?? rd.workout_type as string | undefined;
+        if (durationVal && exName) {
+          fetch('/api/brain-dump/estimate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: 'calories_burned',
+              exercise: exName,
+              duration_min: durationVal,
+              sets: rd.sets ?? undefined,
+              reps: rd.reps ?? undefined,
+              weight_lbs: rd.weight ?? undefined,
+              bodyweight_kg: ctx.prefs.weight_kg ?? undefined,
+            }),
+          })
+            .then(r => r.json())
+            .then(({ value }: { value?: number }) => {
+              if (!value) return;
+              setItems(p => p.map(i =>
+                i.id === q.entryId
+                  ? { ...i, rawData: { ...(i.rawData ?? {}), calories_burned: value } }
+                  : i
+              ));
+            })
+            .catch(() => {});
+        }
+      }
+
+      return next;
+    });
 
     // Flash the pill on left panel
     const key = `${q.entryId}-${q.field}`;
@@ -640,7 +713,7 @@ export default function BrainDumpConfirm({
       setFlashFields(prev => { const next = new Set(prev); next.delete(key); return next; });
     }, 800);
     flashTimers.current.set(key, t);
-  }, []);
+  }, [ctx.prefs.weight_kg]);
 
   // Re-enable an answered question for editing
   function reEditQuestion(qId: string) {
@@ -677,6 +750,12 @@ export default function BrainDumpConfirm({
     }
     if (flow === 'health' && rd.type === 'workout_log') {
       pills.push({ field: 'duration', label: 'dur', value: rd.duration != null ? `${rd.duration} min` : null });
+      if (rd.calories_burned != null) {
+        pills.push({ field: 'calories_burned', label: 'burned', value: `~${rd.calories_burned} cal` });
+      }
+    }
+    if (flow === 'health' && rd.type === 'exercise' && rd.calories_burned != null) {
+      pills.push({ field: 'calories_burned', label: 'burned', value: `~${rd.calories_burned} cal` });
     }
     if (flow === 'nutrition') {
       pills.push(
