@@ -236,16 +236,19 @@ export default function ActivityCalendar() {
       </div>
 
       {/* Weekday labels */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(7, 1fr)',
-        gap: '1px',
-        marginBottom: '2px',
-        flexShrink: 0,
-        width: '100%',
-      }}>
+      <div
+        className="cal-label-row"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(7, 1fr)',
+          gap: '1px',
+          marginBottom: '2px',
+          flexShrink: 0,
+          width: '100%',
+        }}
+      >
         {DAY_LABELS.map((l, i) => (
-          <div key={i} style={{
+          <div key={i} className="cal-label-item" style={{
             fontFamily: 'DM Mono, monospace',
             fontSize: 'clamp(6px, 0.9vw, 8px)',
             fontWeight: 500,
@@ -261,15 +264,18 @@ export default function ActivityCalendar() {
       </div>
 
       {/* Circle grid — fills remaining space */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(7, 1fr)',
-        gridTemplateRows: `repeat(${numRows}, 1fr)`,
-        gap: '1px',
-        flex: 1,
-        minHeight: 0,
-        width: '100%',
-      }}>
+      <div
+        className="cal-grid"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(7, 1fr)',
+          gridTemplateRows: `repeat(${numRows}, 1fr)`,
+          gap: '1px',
+          flex: 1,
+          minHeight: 0,
+          width: '100%',
+        }}
+      >
         {cells.map((cell, i) => {
           const isOverflow = cell.type !== 'current'
           const isToday    = !isOverflow && cell.dateStr === todayStr
@@ -301,10 +307,10 @@ export default function ActivityCalendar() {
           const todoDotTitles = hasTodoDot ? DEMO_TODO_DOTS[cell.day] : null
 
           return (
-            <div key={i} style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <div key={i} className="cal-cell" style={{ position: 'relative', width: '100%', height: '100%' }}>
               <div
                 onClick={isClickable ? e => handleClick(e, cell) : undefined}
-                className={className}
+                className={className ? `cal-circle ${className}` : 'cal-circle'}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -381,6 +387,16 @@ export default function ActivityCalendar() {
           )
         })}
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .cal-label-row { display: flex !important; gap: 4px !important; }
+          .cal-label-item { width: calc((100% - 48px) / 7) !important; flex-shrink: 0; }
+          .cal-grid { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; flex: none !important; min-height: unset !important; }
+          .cal-cell { width: calc((100% - 48px) / 7) !important; height: auto !important; aspect-ratio: 1 / 1; }
+          .cal-circle { width: 100% !important; height: 100% !important; }
+        }
+      `}</style>
 
       {selectedDate && (
         <DayModal

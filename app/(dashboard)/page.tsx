@@ -16,6 +16,7 @@ import Badge from '@/components/ui/Badge'
 import ActivityCalendar from '@/components/dashboard/ActivityCalendar'
 import TodoWidget from '@/components/dashboard/TodoWidget'
 import GoalsWidget from '@/components/dashboard/GoalsWidget'
+import SwipeableDeck from '@/components/ui/SwipeableDeck'
 
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
@@ -177,6 +178,29 @@ export default async function DashboardPage() {
         />
       </div>
 
+      {/* ── Mobile Swipeable Deck ───────────────────────────────────────────── */}
+      <div className="mobile-deck" style={{ marginBottom: '24px' }}>
+        <SwipeableDeck
+          defaultIndex={0}
+          cards={[
+            { label: 'To-Do',        content: <TodoWidget /> },
+            { label: 'Goals',        content: <GoalsWidget /> },
+            {
+              label: 'Pinned Note',
+              content: (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '268px' }}>
+                  <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.75rem', color: 'var(--text-tertiary)', letterSpacing: '0.06em', opacity: 0.4 }}>
+                    coming soon
+                  </p>
+                </div>
+              ),
+            },
+            { label: 'Quick Glance', content: <QuickGlance /> },
+            { label: 'Calendar',     content: <ActivityCalendar /> },
+          ]}
+        />
+      </div>
+
       {/* ── Streak milestones ───────────────────────────────────────────────── */}
       {milestonesHit.length > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '20px', flexWrap: 'wrap' }}>
@@ -231,7 +255,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* ── Quick Glance ────────────────────────────────────────────────────── */}
-      <div style={{ marginTop: '32px', marginBottom: '24px' }}>
+      <div className="desktop-quick-glance" style={{ marginTop: '32px', marginBottom: '24px' }}>
         <QuickGlance />
       </div>
 
@@ -285,6 +309,8 @@ export default async function DashboardPage() {
         @media (max-width: 600px)  { .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; } .flows-grid { grid-template-columns: repeat(2, 1fr) !important; } }
         @media (max-width: 374px)  { .kpi-grid { grid-template-columns: 1fr !important; } .flows-grid { grid-template-columns: repeat(2, 1fr) !important; } }
         @media (max-width: 640px)  { .qg-grid  { grid-template-columns: 1fr !important; } }
+        @media (max-width: 768px)  { .mobile-deck { display: block; } .desktop-quick-glance { display: none; } }
+        @media (min-width: 769px)  { .mobile-deck { display: none; } }
       `}</style>
     </div>
   )

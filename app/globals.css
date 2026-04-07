@@ -521,17 +521,6 @@ body { overflow-x: hidden; }
 }
 
 @media (max-width: 768px) {
-  .top-right {
-    display: grid;
-    grid-template-columns: 1fr;
-    overflow-x: unset;
-  }
-  .top-right .widget-slot {
-    height: 200px;
-  }
-  /* Todo first on mobile */
-  .top-right .widget-slot:nth-child(1) { order: 2; }
-  .top-right .widget-slot:nth-child(2) { order: 3; }
-  .top-right .widget-slot:nth-child(3) { order: 1; }
-  .top-right .widget-slot:nth-child(4) { order: 4; }
+  .top-right { display: none; }
+  .mobile-main { overflow-x: hidden; }
 }
