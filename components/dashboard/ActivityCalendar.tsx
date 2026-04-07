@@ -269,10 +269,8 @@ export default function ActivityCalendar() {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
-          gridTemplateRows: `repeat(${numRows}, 1fr)`,
           gap: '4px',
-          flex: 1,
-          minHeight: 0,
+          alignContent: 'start',
           width: '100%',
         }}
       >
@@ -307,13 +305,13 @@ export default function ActivityCalendar() {
           const todoDotTitles = hasTodoDot ? DEMO_TODO_DOTS[cell.day] : null
 
           return (
-            <div key={i} className="cal-cell" style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <div key={i} className="cal-cell" style={{ position: 'relative', width: '100%', aspectRatio: '1/1' }}>
               <div
                 onClick={isClickable ? e => handleClick(e, cell) : undefined}
                 className={className ? `cal-circle ${className}` : 'cal-circle'}
                 style={{
                   width: '100%',
-                  height: '100%',
+                  aspectRatio: '1/1',
                   borderRadius: '50%',
                   background: circleBg,
                   border: circleBorder,
