@@ -443,7 +443,7 @@
 }
 
 .top-right .widget-slot {
-  height: 260px;
+  height: 210px;
   overflow: hidden;
   min-width: 0;
   position: relative;
@@ -516,21 +516,22 @@ body { overflow-x: hidden; }
     grid-template-columns: repeat(2, 1fr);
   }
   .top-right .widget-slot {
-    height: 240px;
+    height: 210px;
   }
 }
 
 @media (max-width: 768px) {
   .top-right {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow-x: unset;
   }
   .top-right .widget-slot {
-    flex: 0 0 80vw;
-    scroll-snap-align: start;
-    height: 240px;
+    height: 200px;
   }
+  /* Todo first on mobile */
+  .top-right .widget-slot:nth-child(1) { order: 2; }
+  .top-right .widget-slot:nth-child(2) { order: 3; }
+  .top-right .widget-slot:nth-child(3) { order: 1; }
+  .top-right .widget-slot:nth-child(4) { order: 4; }
 }
