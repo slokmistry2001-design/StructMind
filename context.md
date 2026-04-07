@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Brain Dump confirm screen Q&A rebuild complete
-**Next:** Nutrition Flow OR Habits Flow
-**Last commit:** 37e3856
+**Phase:** Q&A confirm panel improvements complete
+**Next:** EOD Sign-off feature OR Nutrition Flow
+**Last commit:** d15247f
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -27,7 +27,8 @@
 | Activity Calendar | 28-day circle grid (Mon→Sun), DayModal, calendar.ts data layer across 10 tables, dashboard header 2-col layout | f7522be |
 | Brain Dump pipeline fix | todo + pinned_note + goals tables added; parser detects all 3; save handlers wired; project_name fix | 8d95ae1 |
 | Brain Dump voice upgrade | voice_corrections + user_preferences tables; Whisper vocab hints; /clean route (Claude + personal context); /corrections route (learns edits); BrainDumpModal: live waveform, state machine, status banners | 9d7f4db |
-| Confirm screen Q&A rebuild | BrainDumpConfirm: 85vw×85vh overlay, 40/60 grid, dark theme; Q cards per flow; live pill updates; progress bar; body stats one-time card; /estimate route (book pages + calories); Supabase recent context fetch; mobile tab layout | 37e3856 |
+| Confirm screen Q&A rebuild | BrainDumpConfirm: 85vw×85vh overlay, 40/60 grid, dark theme; Q cards per flow; live pill updates; progress bar; body stats one-time card; /estimate route (book pages + calories); Supabase recent context fetch; mobile tab layout | c1f8000 |
+| Confirm screen Q&A improvements | Combined exercise card (weight×sets×reps), suggestion card ("same as last time?"), context-aware weight ranges per exercise type, nutrition combined card, send button on custom inputs, Do Later / EOD dismiss, dense left panel with inline summary | d15247f |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -42,14 +43,22 @@
 - updateStreak() called in saveBrainDump.ts after every confirmed save
 - Quick Glance data via /api/dashboard/quick-glance (server query, client fetch)
 - firstName logic: first_name metadata → full_name first word → email prefix, capitalize
+- BrainDumpConfirm is a self-contained position:fixed overlay (z-index 300) — breaks free of BrainDumpModal's 520px panel; BrainDumpModal early-returns confirm view
+- Question kinds: 'single' | 'exercise' | 'nutrition' | 'suggestion' — each rendered by its own isolated component (avoids hooks-in-loop)
+- user_preferences table now has: weight_unit, distance_unit, calorie_goal, protein_goal, height_cm, weight_kg, age, gender
+- voice_corrections table: stores wrong→corrected word pairs with count, used to improve Whisper output
+- /api/brain-dump/estimate: haiku endpoint for book page count + calories burned estimates
+- expense amount can be null from parser — always guard with `?? 0` or `!= null` before toFixed()
 
 ## OPEN DECISIONS
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
-- Monthly budget UX: where does user set it? (user_settings table exists, no UI yet)
-
+- Monthly budget UX: user_preferences.calorie_goal exists but no UI to set it yet
+- EOD Sign-off: schema needed (eod_reviews table?), feature not yet designed
+- Habits Flow: not in original spec — needs schema + UI design before building
 
 ## NEXT TASK OPTIONS
+- EOD Sign-off feature: end-of-day review of incomplete Brain Dump fields
 - Nutrition Flow: `/flow/nutrition/page.tsx` + `lib/supabase/nutrition.ts`
-- Habits Flow: not in original spec, added per designer feedback — needs schema + UI
-- Music Flow: `/flow/music/page.tsx` + `lib/supabase/music.ts`
+- Reading Flow: `/flow/reading/page.tsx` + `lib/supabase/reading.ts`
+- How to Use page: onboarding / feature guide

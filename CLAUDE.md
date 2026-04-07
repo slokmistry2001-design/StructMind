@@ -69,13 +69,20 @@ brain_dumps:    id, user_id, raw_text, parsed_json, confirmed_at
 - [x] Phase 1: Auth + routing
 - [x] Phase 2: App shell + design system
 - [x] Phase 3: Brain Dump (modal · Whisper · Claude parser · confirm screen · Supabase save)
-- [ ] Phase 4: Health + Nutrition Flows
-- [ ] Phase 5: Reading + Music Flows
-- [ ] Phase 6: Money + Journal
-- [ ] Phase 7: People + Academic + Work + Projects
-- [ ] Phase 8: Home dashboard
-- [ ] Phase 9: Flow toggle settings
-- [ ] Phase 10: Vercel deploy + PWA + DoodleBackground
+- [x] Brain Dump voice pipeline + cleaning (Whisper vocab hints · /clean · /corrections · live waveform)
+- [x] Confirm screen Q&A panel (combined cards · suggestion engine · AI estimates · body stats · do later)
+- [x] Activity Calendar month view (28-day circle grid · DayModal · 10-table data layer)
+- [x] Goals + Todo + Pinned Note widgets (tables · parser · save handlers)
+- [x] Dashboard layout restructure (greeting · KPI row · calendar · Quick Glance)
+- [x] Health Flow (/flow/health — stats + entry list)
+- [ ] EOD Sign-off feature
+- [ ] Nutrition Flow
+- [ ] Reading Flow
+- [ ] How to Use page
+- [ ] Phase 4 remaining: Music · Money · Journal Flows
+- [ ] Phase 5: People · Academic · Work · Projects Flows
+- [ ] Phase 6: Flow toggle settings
+- [ ] Phase 7: Vercel deploy + PWA + DoodleBackground
 
 ## 8. SESSION PROTOCOL
 Start: CLAUDE.md → context.md → relevant skill → state task in one line.
