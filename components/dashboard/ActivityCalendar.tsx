@@ -388,16 +388,6 @@ export default function ActivityCalendar() {
         })}
       </div>
 
-      <style>{`
-        @media (max-width: 768px) {
-          .cal-label-row { display: flex !important; gap: 4px !important; }
-          .cal-label-item { width: calc((100% - 48px) / 7) !important; flex-shrink: 0; }
-          .cal-grid { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; flex: none !important; min-height: unset !important; }
-          .cal-cell { width: calc((100% - 48px) / 7) !important; height: auto !important; aspect-ratio: 1 / 1; }
-          .cal-circle { width: 100% !important; height: 100% !important; }
-        }
-      `}</style>
-
       {selectedDate && (
         <DayModal
           date={selectedDate}

@@ -268,7 +268,7 @@ export default function Sidebar({ user }: { user: User }) {
       {/* Mobile drawer */}
       <aside
         className="mobile-sidebar"
-        style={{ position: 'fixed', left: mobileOpen ? 0 : '-220px', top: 0, bottom: 0, width: '220px', background: 'rgba(26,18,8,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRight: '1px solid var(--border-subtle)', zIndex: 45, transition: 'left 0.22s var(--ease-out)', overflowY: 'auto' }}
+        style={{ position: 'fixed', left: 0, top: 0, bottom: 0, width: '220px', background: 'rgba(26,18,8,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRight: '1px solid var(--border-subtle)', zIndex: 45, overflowY: 'auto', display: mobileOpen ? 'block' : 'none' }}
       >
         <SidebarContent />
       </aside>
