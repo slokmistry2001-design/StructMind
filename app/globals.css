@@ -443,7 +443,7 @@
 }
 
 .top-right .widget-slot {
-  height: 210px;
+  height: 195px;
   overflow: hidden;
   min-width: 0;
   position: relative;
@@ -516,16 +516,17 @@ body { overflow-x: hidden; }
     grid-template-columns: repeat(2, 1fr);
   }
   .top-right .widget-slot {
-    height: 210px;
+    height: 195px;
   }
 }
 
 @media (max-width: 768px) {
   .top-right { display: none; }
   .mobile-sidebar { display: none; }
-  .cal-label-row { display: flex !important; gap: 4px !important; }
-  .cal-label-item { width: calc((100% - 48px) / 7) !important; flex-shrink: 0; }
-  .cal-grid { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; flex: none !important; min-height: unset !important; }
-  .cal-cell { width: calc((100% - 48px) / 7) !important; height: auto !important; aspect-ratio: 1 / 1; }
+  .cal-label-row { display: flex !important; gap: 3px !important; }
+  .cal-label-item { width: calc((100% - 32px) / 7) !important; flex-shrink: 0; text-align: center; }
+  .cal-grid { display: flex !important; flex-wrap: wrap !important; gap: 3px !important; flex: none !important; min-height: unset !important; }
+  .cal-cell { width: calc((100% - 32px) / 7) !important; max-width: 32px; height: auto !important; aspect-ratio: 1 / 1; }
   .cal-circle { width: 100% !important; height: 100% !important; }
+  .cal-today { border: 2px solid var(--text-primary) !important; }
 }

@@ -9,7 +9,7 @@ import type { DayEntry } from '@/lib/supabase/calendar'
 interface CellStyle { bg: string; border: string; numColor: string }
 
 function countStyle(count: number): CellStyle {
-  if (count === 0) return { bg: 'transparent', border: '1px solid #3D2E1E', numColor: '#55545A' }
+  if (count === 0) return { bg: 'transparent', border: '1px solid var(--border-subtle)', numColor: 'var(--text-tertiary)' }
   if (count <= 2)  return { bg: '#6B3525', border: 'none', numColor: 'rgba(200,184,154,0.8)' }
   if (count <= 4)  return { bg: '#7A5818', border: 'none', numColor: 'rgba(200,184,154,0.8)' }
   if (count <= 6)  return { bg: '#3D6B25', border: 'none', numColor: 'rgba(200,184,154,0.8)' }
@@ -203,7 +203,7 @@ export default function ActivityCalendar() {
 
         <span style={{
           fontFamily: 'DM Mono, monospace',
-          fontSize: '9px',
+          fontSize: '12px',
           fontWeight: 600,
           color: '#6B5540',
           letterSpacing: '0.1em',
@@ -250,9 +250,9 @@ export default function ActivityCalendar() {
         {DAY_LABELS.map((l, i) => (
           <div key={i} className="cal-label-item" style={{
             fontFamily: 'DM Mono, monospace',
-            fontSize: 'clamp(6px, 0.9vw, 8px)',
+            fontSize: '10px',
             fontWeight: 500,
-            color: '#8A7660',
+            color: 'var(--text-tertiary)',
             textAlign: 'center',
             lineHeight: 1,
             padding: 0,
@@ -270,7 +270,7 @@ export default function ActivityCalendar() {
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
           gridTemplateRows: `repeat(${numRows}, 1fr)`,
-          gap: '1px',
+          gap: '4px',
           flex: 1,
           minHeight: 0,
           width: '100%',
@@ -286,12 +286,12 @@ export default function ActivityCalendar() {
           const { bg, border, numColor } = countStyle(count)
 
           const circleBg     = isOverflow ? 'transparent'
-                             : isToday    ? 'rgba(200,184,154,0.15)'
+                             : isToday    ? (count > 0 ? bg : 'transparent')
                              : isFuture   ? 'transparent'
                              : bg
           const circleBorder = isOverflow ? '1px solid #2C2010'
                              : isToday    ? '2px solid #C8B89A'
-                             : isFuture   ? '1px solid #3D2E1E'
+                             : isFuture   ? '1px solid var(--border-subtle)'
                              : border
           const textColor    = isOverflow ? '#2C2010'
                              : isToday    ? '#C8B89A'
@@ -330,7 +330,7 @@ export default function ActivityCalendar() {
               >
                 <span style={{
                   fontFamily: 'DM Mono, monospace',
-                  fontSize: 'clamp(6px, 0.8vw, 8px)',
+                  fontSize: '8px',
                   fontWeight: textWeight,
                   color: textColor,
                   lineHeight: 1,
