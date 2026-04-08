@@ -337,11 +337,10 @@ export default function ActivityCalendar() {
                   transition: 'transform 0.15s ease, box-shadow 0.15s ease',
                   boxSizing: 'border-box',
                   position: 'relative',
-                  overflow: 'hidden',
+                  overflow: 'visible',
                   cursor: isClickable ? 'pointer' : 'default',
                 }}
               >
-                {/* Change 14: date number 10px */}
                 <span style={{
                   fontFamily: 'DM Mono, monospace',
                   fontSize: '10px',
@@ -355,19 +354,25 @@ export default function ActivityCalendar() {
                   {cell.day}
                 </span>
 
-                {/* Change 11: dog-ear 12×12 */}
+                {/* EOD: gold circle checkmark badge */}
                 {isEOD && (
                   <div style={{
                     position: 'absolute',
-                    top: 0,
-                    right: 0,
-                    width: 0,
-                    height: 0,
-                    borderStyle: 'solid',
-                    borderWidth: '0 12px 12px 0',
-                    borderColor: 'transparent var(--accent-amber) transparent transparent',
+                    top: '2px',
+                    right: '2px',
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: '50%',
+                    background: 'var(--accent-amber)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                     zIndex: 2,
-                  }} />
+                  }}>
+                    <svg width="7" height="7" viewBox="0 0 7 7" fill="none">
+                      <path d="M1 3.5L2.8 5.5L6 1.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
                 )}
               </div>
             )
@@ -383,13 +388,18 @@ export default function ActivityCalendar() {
         />
       )}
 
-      {/* Change 12: hover — coral glow + scale(1.08), applied to all cal-sq */}
       <style>{`
         .cal-sq { cursor: default; }
         .cal-today:hover,
         .cal-past:hover {
-          transform: scale(1.08);
-          box-shadow: 0 0 8px rgba(196,97,74,0.4);
+          transform: scale(1.12);
+          box-shadow:
+            0 0 0 1px var(--accent-amber),
+            0 0 12px rgba(184,137,58,0.5),
+            0 0 24px rgba(184,137,58,0.2);
+          transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+          z-index: 10;
+          position: relative;
           cursor: pointer;
         }
       `}</style>

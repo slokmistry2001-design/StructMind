@@ -511,11 +511,12 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   min-width: 0;
+  align-items: start;
 }
 
 .top-right .widget-slot {
-  height: 195px;
-  overflow: hidden;
+  min-height: 195px;
+  overflow: visible;
   min-width: 0;
   position: relative;
   transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
@@ -587,7 +588,7 @@ body { overflow-x: hidden; }
     grid-template-columns: repeat(2, 1fr);
   }
   .top-right .widget-slot {
-    height: 195px;
+    min-height: 195px;
   }
 }
 

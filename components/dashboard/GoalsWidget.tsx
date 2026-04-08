@@ -163,7 +163,7 @@ export default function GoalsWidget() {
           boxShadow: expanded
             ? '0 24px 60px rgba(0,0,0,0.7)'
             : 'inset 0 1px 0 rgba(200,184,154,0.04)',
-          height: '100%',
+          minHeight: '195px',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',

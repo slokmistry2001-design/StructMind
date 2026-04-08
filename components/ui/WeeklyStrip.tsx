@@ -118,23 +118,30 @@ export default function WeeklyStrip() {
                       justifyContent: 'center',
                       gap: '4px',
                       position: 'relative',
-                      overflow: 'hidden',
+                      overflow: 'visible',
                       opacity: !isPast && !isToday ? 0.45 : 1,
                     }}
                     aria-label={`${DAY_ABBR[i]} ${dateNum}`}
                   >
-                    {/* Change 4: dog-ear 14×14 */}
+                    {/* EOD: gold circle checkmark badge, proud of pill corner */}
                     {day.isEODSigned && (
                       <div style={{
                         position: 'absolute',
-                        top: 0,
-                        right: 0,
-                        width: 0,
-                        height: 0,
-                        borderStyle: 'solid',
-                        borderWidth: '0 14px 14px 0',
-                        borderColor: 'transparent var(--accent-amber) transparent transparent',
-                      }} />
+                        top: '-4px',
+                        right: '-4px',
+                        width: '14px',
+                        height: '14px',
+                        borderRadius: '50%',
+                        background: 'var(--accent-amber)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        zIndex: 2,
+                      }}>
+                        <svg width="8" height="8" viewBox="0 0 7 7" fill="none">
+                          <path d="M1 3.5L2.8 5.5L6 1.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
                     )}
 
                     <span style={{
