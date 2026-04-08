@@ -6,32 +6,32 @@ import { useEffect, useRef, useState } from 'react'
 
 interface KpiData {
   streak: { current: number; longest: number }
-  brainDumps: { allTime: number; thisWeek: number }
+  brainDumps: { allTime: number; thisWeek: number; avgPerWeek: number; lastDaysAgo: number }
   weekly: { thisWeek: number; lastWeek: number; delta: number }
-  tasks: { completed: number; total: number; pct: number }
-  consistency: { score: number; daysActive: number }
-  money: { thisMonth: number; lastMonth: number }
+  tasks: { completed: number; completedThisWeek: number; total: number; pct: number; overdue: number }
+  consistency: { score: number; daysActive: number; daysThisMonth: number }
+  money: { thisMonth: number; lastMonth: number; transactions: number; topCategory: string | null }
   dailyActivity: number[]
+  dailyActivityDots: boolean[]
+  todayEntryCount: number
 }
 
 // ── Mini charts ───────────────────────────────────────────────────────────────
 
-/** 7-bar sparkline — filled rect if count > 0 */
+const H = 28 // shared chart height
+
 function BarSparkline({ data, color }: { data: number[]; color: string }) {
   const max = Math.max(...data, 1)
-  const W = 84, H = 36, gap = 2
+  const W = 84, gap = 2
   const barW = (W - gap * 6) / 7
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block' }}>
       {data.map((v, i) => {
-        const barH = v > 0 ? Math.max(4, Math.round((v / max) * H)) : 4
+        const barH = v > 0 ? Math.max(3, Math.round((v / max) * H)) : 3
         const x = i * (barW + gap)
         const y = H - barH
         return (
-          <rect
-            key={i}
-            x={x} y={y} width={barW} height={barH}
-            rx="1.5"
+          <rect key={i} x={x} y={y} width={barW} height={barH} rx="1.5"
             fill={v > 0 ? color : 'rgba(200,184,154,0.08)'}
             fillOpacity={v > 0 ? 0.8 : 1}
           />
@@ -41,44 +41,53 @@ function BarSparkline({ data, color }: { data: number[]; color: string }) {
   )
 }
 
-/** 7-point line sparkline */
+const DAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
 function LineSparkline({ data, color }: { data: number[]; color: string }) {
-  const W = 84, H = 36
+  const W = 84
   const max = Math.max(...data, 1)
   const pts = data.map((v, i) => {
     const x = (i / (data.length - 1)) * W
     const y = H - Math.max(3, Math.round((v / max) * (H - 4)))
     return `${x},${y}`
   })
-  const areaBottom = `${W},${H} 0,${H}`
-  const polyPoints = pts.join(' ')
-  const areaPoints = `${polyPoints} ${areaBottom}`
+  const areaPoints = `${pts.join(' ')} ${W},${H} 0,${H}`
+  const barW = (W - 2 * 6) / 7
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block' }}>
-      <polygon points={areaPoints} fill={color} fillOpacity={0.15} />
-      <polyline points={polyPoints} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      {data.map((v, i) => {
-        const x = (i / (data.length - 1)) * W
-        const y = H - Math.max(3, Math.round((v / max) * (H - 4)))
-        return <circle key={i} cx={x} cy={y} r={v > 0 ? 2 : 1.5} fill={color} fillOpacity={v > 0 ? 1 : 0.3} />
-      })}
-    </svg>
+    <div>
+      {/* Day labels */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2px', paddingRight: '0px' }}>
+        {DAY_LABELS.map((l, i) => (
+          <span key={i} style={{
+            fontFamily: 'DM Mono, monospace', fontSize: '6px',
+            color: 'var(--text-tertiary)', lineHeight: 1,
+            width: `${barW + 2}px`, textAlign: 'center',
+          }}>{l}</span>
+        ))}
+      </div>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block' }}>
+        <polygon points={areaPoints} fill={color} fillOpacity={0.15} />
+        <polyline points={pts.join(' ')} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        {data.map((v, i) => {
+          const x = (i / (data.length - 1)) * W
+          const y = H - Math.max(3, Math.round((v / max) * (H - 4)))
+          return <circle key={i} cx={x} cy={y} r={v > 0 ? 1.8 : 1.4} fill={color} fillOpacity={v > 0 ? 1 : 0.3} />
+        })}
+      </svg>
+    </div>
   )
 }
 
-/** Radial ring — progress 0–1 */
 function RadialRing({ progress, color }: { progress: number; color: string }) {
-  const R = 14, cx = 18, cy = 18, strokeW = 3
+  const R = 11, cx = 14, cy = 14, strokeW = 2.5
   const circumference = 2 * Math.PI * R
   const offset = circumference * (1 - Math.min(progress, 1))
   return (
-    <svg width={36} height={36} viewBox="0 0 36 36" style={{ display: 'block' }}>
+    <svg width={28} height={28} viewBox="0 0 28 28" style={{ display: 'block' }}>
       <circle cx={cx} cy={cy} r={R} fill="none" stroke="rgba(200,184,154,0.08)" strokeWidth={strokeW} />
-      <circle
-        cx={cx} cy={cy} r={R} fill="none"
+      <circle cx={cx} cy={cy} r={R} fill="none"
         stroke={color} strokeWidth={strokeW}
-        strokeDasharray={circumference}
-        strokeDashoffset={offset}
+        strokeDasharray={circumference} strokeDashoffset={offset}
         strokeLinecap="round"
         transform={`rotate(-90 ${cx} ${cy})`}
         style={{ transition: 'stroke-dashoffset 0.6s ease' }}
@@ -87,23 +96,16 @@ function RadialRing({ progress, color }: { progress: number; color: string }) {
   )
 }
 
-/** Semicircle gauge — score 0–100 */
 function SemiGauge({ score, color }: { score: number; color: string }) {
-  const R = 22, cx = 28, cy = 28, strokeW = 4
-  // Semicircle arc: from 180° to 0° (left to right along top)
+  const R = 18, cx = 22, cy = 22, strokeW = 3.5
   const arcLen = Math.PI * R
   const filled = (Math.min(score, 100) / 100) * arcLen
   const gap = arcLen - filled
   return (
-    <svg width={56} height={32} viewBox="0 0 56 32" style={{ display: 'block' }}>
-      {/* Track */}
-      <path
-        d={`M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`}
-        fill="none" stroke="rgba(200,184,154,0.08)" strokeWidth={strokeW} strokeLinecap="round"
-      />
-      {/* Fill */}
-      <path
-        d={`M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`}
+    <svg width={44} height={24} viewBox="0 0 44 24" style={{ display: 'block' }}>
+      <path d={`M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`}
+        fill="none" stroke="rgba(200,184,154,0.08)" strokeWidth={strokeW} strokeLinecap="round" />
+      <path d={`M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`}
         fill="none" stroke={color} strokeWidth={strokeW} strokeLinecap="round"
         strokeDasharray={`${filled} ${gap + 1}`}
         style={{ transition: 'stroke-dasharray 0.6s ease' }}
@@ -112,41 +114,55 @@ function SemiGauge({ score, color }: { score: number; color: string }) {
   )
 }
 
-/** Two-bar comparison (this month vs last month) */
 function CompareBar({ thisMonth, lastMonth, color }: { thisMonth: number; lastMonth: number; color: string }) {
   const max = Math.max(thisMonth, lastMonth, 1)
-  const W = 84, H = 36
-  const barW = 28
-  const thisH = Math.max(4, Math.round((thisMonth / max) * (H - 6)))
-  const lastH = Math.max(4, Math.round((lastMonth / max) * (H - 6)))
+  const W = 72, BH = 20
+  const barW = 22
+  const thisH = Math.max(3, Math.round((thisMonth / max) * BH))
+  const lastH = Math.max(3, Math.round((lastMonth / max) * BH))
+  const totalH = BH + 10 // room for labels
+  const fmt = (n: number) => n >= 1000 ? `$${(n / 1000).toFixed(1)}k` : `$${n.toFixed(0)}`
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block' }}>
-      <rect x={12} y={H - lastH} width={barW} height={lastH} rx="2" fill={color} fillOpacity={0.25} />
-      <rect x={44} y={H - thisH} width={barW} height={thisH} rx="2" fill={color} fillOpacity={0.8} />
-      <text x={26} y={H - lastH - 4} textAnchor="middle" fontSize="7" fill="rgba(200,184,154,0.4)" fontFamily="DM Mono, monospace">LAST</text>
-      <text x={58} y={H - thisH - 4} textAnchor="middle" fontSize="7" fill="rgba(200,184,154,0.7)" fontFamily="DM Mono, monospace">NOW</text>
+    <svg width={W} height={totalH} viewBox={`0 0 ${W} ${totalH}`} style={{ display: 'block' }}>
+      <rect x={6}  y={totalH - lastH} width={barW} height={lastH} rx="2" fill={color} fillOpacity={0.25} />
+      <rect x={36} y={totalH - thisH} width={barW} height={thisH} rx="2" fill={color} fillOpacity={0.8} />
+      <text x={17}  y={totalH - lastH - 3} textAnchor="middle" fontSize="6.5" fill="rgba(200,184,154,0.4)" fontFamily="DM Mono, monospace">{fmt(lastMonth)}</text>
+      <text x={47} y={totalH - thisH - 3} textAnchor="middle" fontSize="6.5" fill="rgba(200,184,154,0.75)" fontFamily="DM Mono, monospace">{fmt(thisMonth)}</text>
     </svg>
   )
 }
 
-/** Horizontal progress bar */
 function HorizBar({ pct, color }: { pct: number; color: string }) {
   return (
-    <div style={{ width: '100%' }}>
-      <div style={{
-        height: '5px', borderRadius: '3px',
-        background: 'rgba(200,184,154,0.08)',
-        overflow: 'hidden',
-      }}>
+    <div style={{ width: '100%', position: 'relative' }}>
+      <div style={{ height: '4px', borderRadius: '2px', background: 'rgba(200,184,154,0.08)', position: 'relative' }}>
         <div style={{
-          height: '100%',
-          width: `${Math.min(pct, 100)}%`,
-          borderRadius: '3px',
-          background: color,
-          opacity: 0.8,
+          height: '100%', width: `${Math.min(pct, 100)}%`,
+          borderRadius: '2px', background: color, opacity: 0.8,
           transition: 'width 0.5s ease',
         }} />
+        {/* Tick at 50% */}
+        <div style={{ position: 'absolute', left: '50%', top: '-2px', width: '1px', height: '8px', background: 'rgba(200,184,154,0.15)' }} />
+        {/* Tick at 100% */}
+        <div style={{ position: 'absolute', right: '0', top: '-2px', width: '1px', height: '8px', background: 'rgba(200,184,154,0.15)' }} />
       </div>
+    </div>
+  )
+}
+
+/** 7-dot Mon–Sun activity row */
+function DotRow({ dots, color }: { dots: boolean[]; color: string }) {
+  return (
+    <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+      {dots.map((active, i) => (
+        <div key={i} style={{
+          width: '8px', height: '8px', borderRadius: '50%',
+          background: active ? color : 'transparent',
+          border: `1.5px solid ${active ? color : 'var(--border-emphasis)'}`,
+          opacity: active ? 0.85 : 0.4,
+          flexShrink: 0,
+        }} />
+      ))}
     </div>
   )
 }
@@ -161,17 +177,18 @@ function SkeletonCard() {
       background: 'var(--surface)',
       border: '1px solid var(--border-subtle)',
       borderRadius: '10px',
-      padding: '14px 16px',
+      padding: '10px 12px',
       boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
-      gap: '8px',
-      minHeight: '130px',
+      gap: '6px',
+      height: '120px',
+      overflow: 'hidden',
     }}>
-      <div style={{ height: '10px', width: '55%', borderRadius: '4px', background: 'var(--border-subtle)', opacity: 0.6 }} />
-      <div style={{ height: '32px', width: '40%', borderRadius: '5px', background: 'var(--border-subtle)', opacity: 0.4, marginTop: '2px' }} />
-      <div style={{ height: '8px', width: '70%', borderRadius: '4px', background: 'var(--border-subtle)', opacity: 0.3 }} />
-      <div style={{ marginTop: 'auto', height: '36px', width: '100%', borderRadius: '4px', background: 'var(--border-subtle)', opacity: 0.2 }} />
+      <div style={{ height: '8px', width: '45%', borderRadius: '3px', background: 'var(--border-subtle)', opacity: 0.6 }} />
+      <div style={{ height: '26px', width: '35%', borderRadius: '4px', background: 'var(--border-subtle)', opacity: 0.4 }} />
+      <div style={{ height: '7px', width: '65%', borderRadius: '3px', background: 'var(--border-subtle)', opacity: 0.3 }} />
+      <div style={{ marginTop: 'auto', height: '20px', width: '100%', borderRadius: '3px', background: 'var(--border-subtle)', opacity: 0.2 }} />
     </div>
   )
 }
@@ -179,12 +196,14 @@ function SkeletonCard() {
 // ── KPI card ──────────────────────────────────────────────────────────────────
 
 function KpiStripCard({
-  label, value, sub, accent, chart,
+  label, value, valueSuffix, accent, secondary, extra, chart,
 }: {
   label: string
   value: string
-  sub: string
+  valueSuffix?: React.ReactNode   // e.g. letter grade beside number
   accent: string
+  secondary: React.ReactNode
+  extra?: React.ReactNode         // optional third info line
   chart: React.ReactNode
 }) {
   return (
@@ -199,10 +218,12 @@ function KpiStripCard({
           'var(--surface)',
         border: '1px solid var(--border-subtle)',
         borderRadius: '10px',
-        padding: '14px 16px 12px',
+        padding: '10px 12px',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
+        height: '120px',
+        overflow: 'hidden',
         boxShadow: 'var(--shadow-card)',
         transition: 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease',
         cursor: 'default',
@@ -211,40 +232,41 @@ function KpiStripCard({
       {/* Label */}
       <span style={{
         fontFamily: 'DM Mono, monospace',
-        fontSize: '0.5625rem',
+        fontSize: '0.5rem',
         letterSpacing: '0.1em',
         textTransform: 'uppercase',
         color: 'var(--text-tertiary)',
-        marginBottom: '6px',
+        marginBottom: '3px',
         flexShrink: 0,
       }}>
         {label}
       </span>
 
-      {/* Big number */}
-      <span style={{
-        fontFamily: 'Cormorant Garamond, Georgia, serif',
-        fontSize: '2.25rem',
-        fontWeight: 500,
-        lineHeight: 1,
-        color: accent,
-        marginBottom: '4px',
-        flexShrink: 0,
-      }}>
-        {value}
-      </span>
+      {/* Main number row */}
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '3px', flexShrink: 0 }}>
+        <span style={{
+          fontFamily: 'Cormorant Garamond, Georgia, serif',
+          fontSize: '2rem',
+          fontWeight: 500,
+          lineHeight: 1,
+          color: accent,
+        }}>
+          {value}
+        </span>
+        {valueSuffix}
+      </div>
 
-      {/* Sub text */}
-      <span style={{
-        fontFamily: 'DM Sans, sans-serif',
-        fontSize: '0.6875rem',
-        color: 'var(--text-secondary)',
-        marginBottom: '10px',
-        flexShrink: 0,
-        lineHeight: 1.3,
-      }}>
-        {sub}
-      </span>
+      {/* Secondary info row */}
+      <div style={{ marginBottom: extra ? '2px' : '4px', flexShrink: 0 }}>
+        {secondary}
+      </div>
+
+      {/* Optional extra line */}
+      {extra && (
+        <div style={{ marginBottom: '4px', flexShrink: 0 }}>
+          {extra}
+        </div>
+      )}
 
       {/* Mini chart — pushed to bottom */}
       <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end' }}>
@@ -252,6 +274,22 @@ function KpiStripCard({
       </div>
     </div>
   )
+}
+
+// ── Shared text styles ────────────────────────────────────────────────────────
+
+const chipStyle: React.CSSProperties = {
+  fontFamily: 'DM Mono, monospace',
+  fontSize: '0.5625rem',
+  color: 'var(--text-secondary)',
+  letterSpacing: '0.02em',
+}
+
+const extraStyle: React.CSSProperties = {
+  fontFamily: 'DM Mono, monospace',
+  fontSize: '0.5rem',
+  color: 'var(--text-tertiary)',
+  letterSpacing: '0.04em',
 }
 
 // ── Arrow button ──────────────────────────────────────────────────────────────
@@ -271,8 +309,7 @@ function ArrowBtn({ dir, onClick }: { dir: 'left' | 'right'; onClick: () => void
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         cursor: 'pointer', color: 'var(--text-secondary)',
         transition: 'all 0.15s ease',
-        flexShrink: 0,
-        padding: 0,
+        flexShrink: 0, padding: 0,
       }}
       aria-label={dir === 'left' ? 'Scroll left' : 'Scroll right'}
     >
@@ -286,6 +323,16 @@ function ArrowBtn({ dir, onClick }: { dir: 'left' | 'right'; onClick: () => void
   )
 }
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function grade(score: number): string {
+  if (score >= 90) return 'A'
+  if (score >= 75) return 'B'
+  if (score >= 60) return 'C'
+  if (score >= 45) return 'D'
+  return 'F'
+}
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function KpiStrip() {
@@ -296,19 +343,20 @@ export default function KpiStrip() {
     fetch('/api/dashboard/kpi')
       .then(r => r.json())
       .then(setData)
-      .catch(() => {}) // fail silently — skeletons stay
+      .catch(() => {})
   }, [])
 
   function scroll(dir: 'left' | 'right') {
     const el = scrollRef.current
     if (!el) return
-    const cardW = el.querySelector('[style*="flex: 0 0"]') as HTMLElement | null
-    const step = cardW ? cardW.offsetWidth + 12 : 220
+    const card = el.firstElementChild as HTMLElement | null
+    const step = card ? card.offsetWidth + 12 : 220
     el.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' })
   }
 
   const loading = data === null
   const act = data?.dailyActivity ?? [0, 0, 0, 0, 0, 0, 0]
+  const dots = data?.dailyActivityDots ?? [false, false, false, false, false, false, false]
 
   return (
     <div style={{ position: 'relative', marginBottom: '24px' }}>
@@ -320,12 +368,8 @@ export default function KpiStrip() {
         display: 'flex', justifyContent: 'space-between',
         pointerEvents: 'none', zIndex: 2,
       }}>
-        <div style={{ pointerEvents: 'auto' }}>
-          <ArrowBtn dir="left" onClick={() => scroll('left')} />
-        </div>
-        <div style={{ pointerEvents: 'auto' }}>
-          <ArrowBtn dir="right" onClick={() => scroll('right')} />
-        </div>
+        <div style={{ pointerEvents: 'auto' }}><ArrowBtn dir="left" onClick={() => scroll('left')} /></div>
+        <div style={{ pointerEvents: 'auto' }}><ArrowBtn dir="right" onClick={() => scroll('right')} /></div>
       </div>
 
       {/* Scroll container */}
@@ -346,52 +390,87 @@ export default function KpiStrip() {
           [0,1,2,3,4,5].map(i => <SkeletonCard key={i} />)
         ) : (
           <>
-            {/* Card 1 — Streak */}
+            {/* ── Card 1 — Streak ──────────────────────────────────────────── */}
             <KpiStripCard
               label="Streak"
               value={`${data.streak.current}`}
-              sub={`↑ ${data.streak.current} day${data.streak.current !== 1 ? 's' : ''} active · best ${data.streak.longest}`}
               accent="var(--accent-amber)"
+              secondary={
+                <span style={chipStyle}>
+                  Best: {data.streak.longest}d · {data.consistency.daysThisMonth} days this month
+                </span>
+              }
+              extra={<DotRow dots={dots} color="var(--accent-amber)" />}
               chart={<BarSparkline data={act} color="var(--accent-amber)" />}
             />
 
-            {/* Card 2 — This Week */}
+            {/* ── Card 2 — This Week ───────────────────────────────────────── */}
             <KpiStripCard
               label="This Week"
               value={`${data.weekly.thisWeek}`}
-              sub={
-                data.weekly.lastWeek === 0
-                  ? 'no data last week'
-                  : data.weekly.delta >= 0
-                    ? `↑ ${data.weekly.delta} more than last week`
-                    : `↓ ${Math.abs(data.weekly.delta)} fewer than last week`
-              }
               accent="var(--accent-teal)"
+              secondary={
+                <span style={chipStyle}>
+                  <span style={{
+                    color: data.weekly.delta >= 0 ? 'var(--accent-grass)' : 'var(--accent-coral)',
+                  }}>
+                    {data.weekly.delta >= 0 ? '↑' : '↓'} {Math.abs(data.weekly.delta)} vs last week
+                  </span>
+                  {' · '}
+                  <span>{data.todayEntryCount} today</span>
+                </span>
+              }
               chart={<LineSparkline data={act} color="var(--accent-teal)" />}
             />
 
-            {/* Card 3 — Brain Dumps */}
+            {/* ── Card 3 — Brain Dumps ─────────────────────────────────────── */}
             <KpiStripCard
               label="Brain Dumps"
               value={`${data.brainDumps.allTime}`}
-              sub={`${data.brainDumps.thisWeek} this week`}
               accent="var(--accent-coral)"
+              secondary={
+                <span style={chipStyle}>
+                  {data.brainDumps.thisWeek} this week · avg {data.brainDumps.avgPerWeek}/wk
+                </span>
+              }
+              extra={
+                data.brainDumps.lastDaysAgo >= 0 ? (
+                  <span style={extraStyle}>
+                    Last: {data.brainDumps.lastDaysAgo === 0 ? 'today' : `${data.brainDumps.lastDaysAgo}d ago`}
+                  </span>
+                ) : undefined
+              }
               chart={
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <RadialRing progress={data.brainDumps.thisWeek / 7} color="var(--accent-coral)" />
-                  <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', color: 'var(--text-tertiary)', letterSpacing: '0.06em' }}>
+                  <span style={{ ...extraStyle, letterSpacing: '0.06em' }}>
                     {data.brainDumps.thisWeek}/7 goal
                   </span>
                 </div>
               }
             />
 
-            {/* Card 4 — Tasks */}
+            {/* ── Card 4 — Tasks ───────────────────────────────────────────── */}
             <KpiStripCard
               label="Tasks"
-              value={`${data.tasks.completed}`}
-              sub={`${data.tasks.completed} of ${data.tasks.total} total · ${data.tasks.pct}% done`}
+              value={`${data.tasks.completedThisWeek}`}
               accent="var(--accent-grass)"
+              secondary={
+                <span style={chipStyle}>
+                  {data.tasks.completed} of {data.tasks.total} total · {data.tasks.pct}% done
+                </span>
+              }
+              extra={
+                data.tasks.overdue > 0 ? (
+                  <span style={{ ...extraStyle, color: 'var(--accent-coral)' }}>
+                    {data.tasks.overdue} overdue
+                  </span>
+                ) : (
+                  <span style={{ ...extraStyle, color: 'var(--accent-grass)' }}>
+                    All caught up
+                  </span>
+                )
+              }
               chart={
                 <div style={{ width: '100%' }}>
                   <HorizBar pct={data.tasks.pct} color="var(--accent-grass)" />
@@ -399,35 +478,64 @@ export default function KpiStrip() {
               }
             />
 
-            {/* Card 5 — Consistency */}
+            {/* ── Card 5 — Consistency ─────────────────────────────────────── */}
             <KpiStripCard
               label="Consistency"
               value={`${data.consistency.score}`}
-              sub={`Based on last 30 days · ${data.consistency.daysActive} active`}
+              valueSuffix={
+                <span style={{
+                  fontFamily: 'DM Mono, monospace',
+                  fontSize: '1.125rem',
+                  color: 'var(--accent-cyan)',
+                  lineHeight: 1,
+                  opacity: 0.75,
+                }}>
+                  {grade(data.consistency.score)}
+                </span>
+              }
               accent="var(--accent-cyan)"
+              secondary={
+                <span style={chipStyle}>
+                  {data.consistency.daysActive} days logged · last 30 days
+                </span>
+              }
+              extra={
+                <span style={extraStyle}>
+                  {data.streak.current} day logging streak
+                </span>
+              }
               chart={
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <SemiGauge score={data.consistency.score} color="var(--accent-cyan)" />
-                  <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', color: 'var(--text-tertiary)', letterSpacing: '0.06em' }}>
-                    / 100
-                  </span>
+                  <span style={{ ...extraStyle, letterSpacing: '0.06em' }}>/ 100</span>
                 </div>
               }
             />
 
-            {/* Card 6 — Money */}
+            {/* ── Card 6 — Money ───────────────────────────────────────────── */}
             <KpiStripCard
               label="Money This Month"
               value={`$${data.money.thisMonth.toFixed(0)}`}
-              sub={
-                data.money.lastMonth === 0
-                  ? 'no data last month'
-                  : data.money.thisMonth <= data.money.lastMonth
-                    ? `↓ $${(data.money.lastMonth - data.money.thisMonth).toFixed(0)} vs last month`
-                    : `↑ $${(data.money.thisMonth - data.money.lastMonth).toFixed(0)} vs last month`
-              }
               accent="var(--accent-amber)"
-              chart={<CompareBar thisMonth={data.money.thisMonth} lastMonth={data.money.lastMonth} color="var(--accent-amber)" />}
+              secondary={
+                <span style={chipStyle}>
+                  {data.money.transactions} transactions · vs ${data.money.lastMonth.toFixed(0)} last mo
+                </span>
+              }
+              extra={
+                data.money.topCategory ? (
+                  <span style={extraStyle}>
+                    Top: {data.money.topCategory}
+                  </span>
+                ) : undefined
+              }
+              chart={
+                <CompareBar
+                  thisMonth={data.money.thisMonth}
+                  lastMonth={data.money.lastMonth}
+                  color="var(--accent-amber)"
+                />
+              }
             />
           </>
         )}
