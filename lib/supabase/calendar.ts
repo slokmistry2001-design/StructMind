@@ -5,6 +5,13 @@ export interface CalendarDay {
   count: number
 }
 
+export interface WeeklyDay {
+  date: string        // YYYY-MM-DD
+  logCount: number
+  isComplete: boolean // logCount >= 3 proxy for "enough data logged"
+  isEODSigned: boolean
+}
+
 export interface DayEntry {
   flow: string
   flowColor: string
@@ -21,6 +28,69 @@ function toDateStr(ts: string): string {
 
 function fmtTime(ts: string): string {
   return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+}
+
+// ── Weekly calendar data (for WeeklyStrip) ────────────────────────────────────
+
+export async function getWeeklyCalendarData(
+  userId: string,
+  weekStart: string, // YYYY-MM-DD (Monday)
+): Promise<WeeklyDay[]> {
+  const supabase = await createClient()
+
+  // Compute weekEnd (Sunday)
+  const startDate = new Date(weekStart + 'T12:00:00')
+  const endDate   = new Date(startDate)
+  endDate.setDate(startDate.getDate() + 6)
+  const weekEnd = endDate.toISOString().slice(0, 10)
+
+  const counts:    Record<string, number>  = {}
+  const eodSigned: Record<string, boolean> = {}
+
+  const bump = (dateStr: string) => {
+    const d = dateStr.slice(0, 10)
+    counts[d] = (counts[d] ?? 0) + 1
+  }
+
+  const tsStart = `${weekStart}T00:00:00`
+  const tsEnd   = `${weekEnd}T23:59:59`
+
+  const [wk, nt, ex, je, al, wl, pl, sg, bk, bd] = await Promise.all([
+    supabase.from('workout_logs').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('nutrition_logs').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('expenses').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('journal_entries').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('academic_logs').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('work_logs').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('project_logs').select('date').eq('user_id', userId).gte('date', weekStart).lte('date', weekEnd),
+    supabase.from('songs').select('created_at').eq('user_id', userId).gte('created_at', tsStart).lte('created_at', tsEnd),
+    supabase.from('books').select('created_at').eq('user_id', userId).gte('created_at', tsStart).lte('created_at', tsEnd),
+    supabase.from('brain_dumps').select('confirmed_at').eq('user_id', userId).not('confirmed_at', 'is', null).gte('confirmed_at', tsStart).lte('confirmed_at', tsEnd),
+  ])
+
+  ;[wk, nt, ex, je, al, wl, pl].forEach(({ data }) => data?.forEach(r => bump(r.date)))
+  sg.data?.forEach(r => bump((r as { created_at: string }).created_at))
+  bk.data?.forEach(r => bump((r as { created_at: string }).created_at))
+  bd.data?.forEach(r => {
+    const d = (r as { confirmed_at: string }).confirmed_at.slice(0, 10)
+    bump((r as { confirmed_at: string }).confirmed_at)
+    eodSigned[d] = true
+  })
+
+  const result: WeeklyDay[] = []
+  const cur = new Date(weekStart + 'T12:00:00')
+  for (let i = 0; i < 7; i++) {
+    const d = cur.toISOString().slice(0, 10)
+    const logCount = counts[d] ?? 0
+    result.push({
+      date: d,
+      logCount,
+      isComplete: logCount >= 3,
+      isEODSigned: eodSigned[d] ?? false,
+    })
+    cur.setDate(cur.getDate() + 1)
+  }
+  return result
 }
 
 // ── Calendar count data ───────────────────────────────────────────────────────

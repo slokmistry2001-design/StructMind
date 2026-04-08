@@ -487,15 +487,8 @@
   }
 }
 
-/* ── Calendar circle hover ──────────────────────────────────────────────── */
-.cal-today:hover {
-  transform: scale(1.12) !important;
-  box-shadow: 0 0 8px rgba(200,184,154,0.2) !important;
-}
-.cal-past:hover {
-  opacity: 0.75 !important;
-  transform: scale(1.07) !important;
-}
+/* ── Weekly strip — mobile only ─────────────────────────────────────────── */
+.weekly-strip-wrapper { display: none; }
 
 /* ── Top section — greeting left, widgets right ──────────────────────────── */
 .top-section {
@@ -601,10 +594,5 @@ body { overflow-x: hidden; }
 @media (max-width: 768px) {
   .top-right { display: none; }
   .mobile-sidebar { display: none; }
-  .cal-label-row { display: flex !important; gap: 3px !important; }
-  .cal-label-item { width: calc((100% - 32px) / 7) !important; flex-shrink: 0; text-align: center; }
-  .cal-grid { display: flex !important; flex-wrap: wrap !important; gap: 3px !important; flex: none !important; min-height: unset !important; }
-  .cal-cell { width: calc((100% - 32px) / 7) !important; max-width: 32px; height: auto !important; aspect-ratio: 1 / 1; }
-  .cal-circle { width: 100% !important; height: 100% !important; }
-  .cal-today { border: 2px solid var(--text-primary) !important; }
+  .weekly-strip-wrapper { display: block; }
 }

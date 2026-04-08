@@ -196,7 +196,6 @@ export default async function DashboardPage() {
               ),
             },
             { label: 'Quick Glance', content: <QuickGlance /> },
-            { label: 'Calendar',     content: <ActivityCalendar /> },
           ]}
         />
       </div>

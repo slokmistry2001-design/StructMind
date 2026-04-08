@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import type { User } from '@supabase/supabase-js';
 import TopBar from './TopBar';
 import Toast from './Toast';
+import WeeklyStrip from './WeeklyStrip';
 import BrainDumpModal from '@/components/brain-dump/BrainDumpModal';
 
 interface DashboardShellProps {
@@ -35,6 +36,9 @@ export default function DashboardShell({ user, children, streak = 0, todayCount 
         style={{ flex: 1, padding: 'var(--padding-mobile)', overflowY: 'auto' }}
         className="md-padding mobile-main"
       >
+        <div className="weekly-strip-wrapper">
+          <WeeklyStrip />
+        </div>
         {children}
       </main>
       <BrainDumpModal
