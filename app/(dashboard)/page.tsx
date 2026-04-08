@@ -1,14 +1,13 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import {
-  getTodayEntryCount, getWeeklyStats, getActiveFlows,
-  getMonthlySpend, getGlobalStreak, getFlowStreaks,
+  getTodayEntryCount, getGlobalStreak, getFlowStreaks,
 } from '@/lib/supabase/dashboard'
-import KpiCard from '@/components/dashboard/KpiCard'
+import KpiStrip from '@/components/dashboard/KpiStrip'
 import QuickGlance from '@/components/dashboard/QuickGlance'
 import BrainDumpBanner from '@/components/dashboard/BrainDumpBanner'
 import {
-  IconFlame, IconDashboard,
+  IconDashboard,
   IconHealth, IconSports, IconNutrition, IconReading,
   IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
 } from '@/components/ui/Icons'
@@ -45,23 +44,12 @@ export default async function DashboardPage() {
     || 'there'
   const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1).toLowerCase()
 
-  const [todayCount, weekly, activeFlows, monthlySpend, streak, flowStreaks] = await Promise.all([
+  const [todayCount, streak, flowStreaks] = await Promise.all([
     getTodayEntryCount(uid),
-    getWeeklyStats(uid),
-    getActiveFlows(uid),
-    getMonthlySpend(uid),
     getGlobalStreak(uid),
     getFlowStreaks(uid),
   ])
 
-  // KPI derived values
-  const streakProgress = Math.round((streak.current / 7) * 100)
-  const weeklyProgress = Math.min(Math.round((weekly.thisWeek / 7) * 100), 100)
-  const activeProgress = Math.round((activeFlows.activeCount / 10) * 100)
-  const moneyProgress = monthlySpend.budget > 0
-    ? Math.round((monthlySpend.spent / monthlySpend.budget) * 100)
-    : 0
-  const moneyOver = monthlySpend.budget > 0 && monthlySpend.spent > monthlySpend.budget
   const milestonesHit = STREAK_MILESTONES.filter(m => streak.current >= m)
 
   return (
@@ -152,70 +140,8 @@ export default async function DashboardPage() {
 
       </div>
 
-      {/* ── KPI Row ─────────────────────────────────────────────────────────── */}
-      <div className="kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '24px' }}>
-        <KpiCard
-          label="Weekly Streak"
-          value={`${streak.current}`}
-          accent="#5C4A32"
-          progress={streakProgress}
-          icon={streak.current >= 3 ? <IconFlame size={14} color="currentColor" /> : undefined}
-          sub={
-            <span>
-              <span style={{ color: '#8A7660', marginRight: '3px' }}>↑</span>
-              days active
-              {streak.longest > 0 && (
-                <span style={{ color: '#8A7660', marginLeft: '4px' }}>· best {streak.longest}</span>
-              )}
-            </span>
-          }
-        />
-        <KpiCard
-          label="Entries This Week"
-          value={`${weekly.thisWeek}`}
-          accent="#5C4A32"
-          progress={weeklyProgress}
-          sub={
-            weekly.pctChange === null ? (
-              <span style={{ color: '#8A7660' }}>no data last week</span>
-            ) : (
-              <span style={{ color: '#8A7660' }}>
-                {weekly.pctChange >= 0 ? '↑' : '↓'} {Math.abs(weekly.pctChange)}% vs last week
-              </span>
-            )
-          }
-        />
-        <KpiCard
-          label="Flows Active"
-          value={`${activeFlows.activeCount}/10`}
-          accent="#5C4A32"
-          progress={activeProgress}
-          sub={
-            activeFlows.staleFlows.length > 0 ? (
-              <span style={{ color: '#8A7660' }}>
-                {activeFlows.staleFlows.length} flow{activeFlows.staleFlows.length > 1 ? 's' : ''} untouched
-              </span>
-            ) : (
-              <span style={{ color: '#8A7660' }}>all flows active</span>
-            )
-          }
-        />
-        <KpiCard
-          label="Money: This Month"
-          value={`$${monthlySpend.spent.toFixed(0)}`}
-          accent="#5C4A32"
-          progress={moneyProgress}
-          sub={
-            monthlySpend.budget > 0 ? (
-              <span style={{ color: '#8A7660' }}>
-                {moneyOver ? '↑' : '↓'} ${Math.abs(monthlySpend.spent - monthlySpend.budget).toFixed(0)} vs budget
-              </span>
-            ) : (
-              <span style={{ color: '#8A7660' }}>no budget set</span>
-            )
-          }
-        />
-      </div>
+      {/* ── KPI Strip ────────────────────────────────────────────────────────── */}
+      <KpiStrip />
 
       {/* ── Mobile Swipeable Deck ───────────────────────────────────────────── */}
       <div className="mobile-deck" style={{ marginBottom: '24px' }}>
