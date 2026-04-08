@@ -237,7 +237,7 @@ export default function TodoWidget() {
           boxShadow: expanded
             ? '0 24px 60px rgba(0,0,0,0.7)'
             : 'inset 0 1px 0 rgba(200,184,154,0.04)',
-          minHeight: '195px',
+          height: '100%',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -315,15 +315,15 @@ export default function TodoWidget() {
           </div>
         </div>
 
-        {/* Scroll container — fixed height, input lives inside here */}
+        {/* Scroll container — fills remaining height, fades at bottom */}
         <div style={{
-          height: expanded ? 'auto' : '160px',
+          flex: 1,
           maxHeight: expanded ? '60vh' : undefined,
-          overflowY: 'auto',
+          overflowY: expanded ? 'auto' : 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          maskImage: expanded ? undefined : 'linear-gradient(to bottom, black 80%, transparent 100%)',
-          WebkitMaskImage: expanded ? undefined : 'linear-gradient(to bottom, black 80%, transparent 100%)',
+          maskImage: expanded ? undefined : 'linear-gradient(to bottom, black 75%, transparent 100%)',
+          WebkitMaskImage: expanded ? undefined : 'linear-gradient(to bottom, black 75%, transparent 100%)',
         }}>
           {/* Inline add — first in scroll, doesn't push outer container */}
           {adding && (

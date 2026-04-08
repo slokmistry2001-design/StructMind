@@ -127,8 +127,8 @@ export default function WeeklyStrip() {
                     {day.isEODSigned && (
                       <div style={{
                         position: 'absolute',
-                        top: '-4px',
-                        right: '-4px',
+                        top: '-5px',
+                        right: '-5px',
                         width: '14px',
                         height: '14px',
                         borderRadius: '50%',

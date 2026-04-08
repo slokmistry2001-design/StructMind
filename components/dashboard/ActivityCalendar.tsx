@@ -8,11 +8,20 @@ import type { CalendarDay } from '@/lib/supabase/calendar'
 
 interface CellStyle { bg: string; border: string; textColor: string }
 
-// Change 7: 0-log case uses subtle warm fill instead of transparent
+// Auto-contrast text based on fill intensity
+function getDateTextColor(logCount: number, isComplete: boolean): string {
+  if (logCount === 0) return 'var(--text-tertiary)'
+  if (logCount >= 5 && isComplete) return '#ffffff'
+  if (logCount >= 3 && isComplete) return '#ffffff'
+  if (logCount >= 3) return '#ffffff'
+  return 'var(--text-primary)'
+}
+
 function cellStyle(count: number, isComplete: boolean): CellStyle {
   if (count === 0) return {
     bg: 'rgba(200,184,154,0.08)',
-    border: '1px solid var(--border-subtle)',
+    // Improvement A: border-emphasis for empty cells — more readable grid
+    border: '1px solid var(--border-emphasis)',
     textColor: 'var(--text-tertiary)',
   }
   if (count <= 2) return {
@@ -183,10 +192,10 @@ export default function ActivityCalendar() {
       WebkitBackdropFilter: 'blur(2px)',
       boxShadow: 'inset 0 1px 0 rgba(200,184,154,0.04)',
       padding: '6px',
-      display: 'inline-flex',
+      display: 'flex',
       flexDirection: 'column',
       boxSizing: 'border-box',
-      overflow: 'hidden',
+      overflow: 'visible',
     }}>
 
       {/* Change 13: nav arrows — 28×28 tap targets with hover bg */}
@@ -304,7 +313,7 @@ export default function ActivityCalendar() {
             const { bg, border, textColor } = isOverflow
               ? { bg: 'transparent', border: '1px solid #1E1810', textColor: '#2C2010' }
               : isFuture
-              ? { bg: 'rgba(200,184,154,0.08)', border: '1px solid var(--border-subtle)', textColor: '#3D2E1E' }
+              ? { bg: 'rgba(200,184,154,0.08)', border: '1px solid var(--border-emphasis)', textColor: '#3D2E1E' }
               : cellStyle(count, isComplete)
 
             const isEOD = !isOverflow && eodDates.has(cell.dateStr)
@@ -343,9 +352,13 @@ export default function ActivityCalendar() {
               >
                 <span style={{
                   fontFamily: 'DM Mono, monospace',
-                  fontSize: '10px',
-                  fontWeight: isToday ? 700 : 400,
-                  color: isToday ? 'var(--text-primary)' : textColor,
+                  fontSize: '11px',
+                  fontWeight: isToday ? 700 : 500,
+                  color: isToday
+                    ? 'var(--text-primary)'
+                    : isOverflow
+                    ? '#2C2010'
+                    : getDateTextColor(count, isComplete),
                   lineHeight: 1,
                   pointerEvents: 'none',
                   position: 'relative',
@@ -354,14 +367,14 @@ export default function ActivityCalendar() {
                   {cell.day}
                 </span>
 
-                {/* EOD: gold circle checkmark badge */}
+                {/* EOD: gold circle checkmark badge — proud of corner */}
                 {isEOD && (
                   <div style={{
                     position: 'absolute',
-                    top: '2px',
-                    right: '2px',
-                    width: '12px',
-                    height: '12px',
+                    top: '-5px',
+                    right: '-5px',
+                    width: '13px',
+                    height: '13px',
                     borderRadius: '50%',
                     background: 'var(--accent-amber)',
                     display: 'flex',

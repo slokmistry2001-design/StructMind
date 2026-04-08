@@ -98,7 +98,46 @@ export default async function DashboardPage() {
         {/* Right — 4 widgets */}
         <div className="top-right">
           <div className="widget-slot">
-            <div className="widget-placeholder">Focus Note</div>
+            <div style={{
+              height: '100%',
+              minHeight: '195px',
+              background: '#1E1508',
+              border: '1px solid #2C2010',
+              borderRadius: '8px',
+              padding: '14px',
+              display: 'flex',
+              flexDirection: 'column',
+              boxSizing: 'border-box',
+            }}>
+              <span style={{
+                fontFamily: 'DM Mono, monospace',
+                fontSize: '0.625rem',
+                fontWeight: 600,
+                color: '#4A3828',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                marginBottom: '8px',
+                flexShrink: 0,
+              }}>Focus Note</span>
+              <div style={{
+                flex: 1,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+                <p style={{
+                  fontFamily: 'DM Sans, sans-serif',
+                  fontSize: '12px',
+                  fontStyle: 'italic',
+                  color: 'var(--text-tertiary)',
+                  textAlign: 'center',
+                  lineHeight: 1.5,
+                  maxWidth: '140px',
+                }}>
+                  Nothing pinned yet — add a focus note via Brain Dump
+                </p>
+              </div>
+            </div>
           </div>
           <div className="widget-slot">
             <GoalsWidget />
