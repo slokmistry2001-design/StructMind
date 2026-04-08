@@ -8,9 +8,10 @@ import type { CalendarDay } from '@/lib/supabase/calendar'
 
 interface CellStyle { bg: string; border: string; textColor: string }
 
+// Change 7: 0-log case uses subtle warm fill instead of transparent
 function cellStyle(count: number, isComplete: boolean): CellStyle {
   if (count === 0) return {
-    bg: 'transparent',
+    bg: 'rgba(200,184,154,0.08)',
     border: '1px solid var(--border-subtle)',
     textColor: 'var(--text-tertiary)',
   }
@@ -55,20 +56,9 @@ function daysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate()
 }
 
-// Returns Mon=0 … Sun=6
 function firstDayOffset(year: number, month: number) {
   const jsDay = new Date(year, month, 1).getDay()
   return jsDay === 0 ? 6 : jsDay - 1
-}
-
-// ISO week Monday for a given date
-function mondayOf(date: Date): string {
-  const d = new Date(date)
-  const day = d.getDay()
-  const diff = day === 0 ? -6 : 1 - day
-  d.setDate(d.getDate() + diff)
-  d.setHours(12, 0, 0, 0)
-  return d.toISOString().slice(0, 10)
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -79,14 +69,10 @@ export default function ActivityCalendar() {
   const [todayStr,  setTodayStr]  = useState('')
   const [calData,   setCalData]   = useState<CalendarDay[]>([])
   const [loading,   setLoading]   = useState(true)
-
-  // Weekly EOD data (for dog-ear): keyed by date
-  const [eodDates, setEodDates] = useState<Set<string>>(new Set())
-
+  const [eodDates,  setEodDates]  = useState<Set<string>>(new Set())
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [clickPos,     setClickPos]     = useState<{ x: number; y: number } | null>(null)
 
-  // Init date
   useEffect(() => {
     const now = new Date()
     setViewYear(now.getFullYear())
@@ -96,43 +82,44 @@ export default function ActivityCalendar() {
     setTodayStr(d.toISOString().slice(0, 10))
   }, [])
 
-  // Fetch calendar data whenever month changes
   useEffect(() => {
     if (viewYear === 0) return
     setLoading(true)
-
     const start = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-01`
     const end   = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(daysInMonth(viewYear, viewMonth)).padStart(2, '0')}`
-
     fetch(`/api/dashboard/calendar?start=${start}&end=${end}`)
       .then(r => r.json())
       .then((data: CalendarDay[]) => { setCalData(Array.isArray(data) ? data : []); setLoading(false) })
       .catch(() => setLoading(false))
   }, [viewYear, viewMonth])
 
-  // Fetch current week EOD signed days
   useEffect(() => {
     fetch('/api/dashboard/calendar/week')
       .then(r => r.json())
       .then((data: Array<{ date: string; isEODSigned: boolean }>) => {
         if (!Array.isArray(data)) return
-        const signed = new Set(data.filter(d => d.isEODSigned).map(d => d.date))
-        setEodDates(signed)
+        setEodDates(new Set(data.filter(d => d.isEODSigned).map(d => d.date)))
       })
       .catch(() => {})
   }, [])
 
   if (viewYear === 0) return null
 
-  const curYear   = new Date().getFullYear()
-  const curMonth  = new Date().getMonth()
+  const curYear  = new Date().getFullYear()
+  const curMonth = new Date().getMonth()
   const isCurrentMonth = viewYear === curYear && viewMonth === curMonth
 
-  // Build count map
   const countMap: Record<string, number> = {}
   calData.forEach(d => { countMap[d.date] = d.count })
 
-  // Navigation
+  // Change 13: nav arrow hover handlers
+  function navHoverOn(e: React.MouseEvent<HTMLButtonElement>) {
+    (e.currentTarget as HTMLButtonElement).style.background = 'var(--surface-elevated)'
+  }
+  function navHoverOff(e: React.MouseEvent<HTMLButtonElement>) {
+    (e.currentTarget as HTMLButtonElement).style.background = 'transparent'
+  }
+
   function prevMonth() {
     if (viewMonth === 0) { setViewYear(y => y - 1); setViewMonth(11) }
     else setViewMonth(m => m - 1)
@@ -168,15 +155,12 @@ export default function ActivityCalendar() {
   if (rem !== 0) {
     const nextYear = viewMonth === 11 ? viewYear + 1 : viewYear
     const nextMon  = viewMonth === 11 ? 0 : viewMonth + 1
-    const toFill   = 7 - rem
-    for (let d = 1; d <= toFill; d++) {
+    for (let d = 1; d <= 7 - rem; d++) {
       const m  = String(nextMon + 1).padStart(2, '0')
       const dd = String(d).padStart(2, '0')
       cells.push({ dateStr: `${nextYear}-${m}-${dd}`, day: d, type: 'next' })
     }
   }
-
-  const numRows = cells.length / 7
 
   function handleClick(e: React.MouseEvent, cell: Cell) {
     if (cell.type !== 'current') return
@@ -186,8 +170,9 @@ export default function ActivityCalendar() {
     setSelectedDate(cell.dateStr)
   }
 
-  // For current week, get the week's monday to determine which days show EOD
-  const weekMonday = mondayOf(new Date())
+  // Change 9: fixed 32×32 grid
+  const CELL = 32
+  const GAP  = 3
 
   return (
     <div style={{
@@ -198,72 +183,128 @@ export default function ActivityCalendar() {
       WebkitBackdropFilter: 'blur(2px)',
       boxShadow: 'inset 0 1px 0 rgba(200,184,154,0.04)',
       padding: '6px',
-      height: '100%',
-      width: '100%',
-      display: 'flex',
+      display: 'inline-flex',
       flexDirection: 'column',
       boxSizing: 'border-box',
       overflow: 'hidden',
     }}>
 
-      {/* Month nav */}
+      {/* Change 13: nav arrows — 28×28 tap targets with hover bg */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        flexShrink: 0, marginBottom: '4px',
+        flexShrink: 0, marginBottom: '5px',
+        // grid width = 7*32 + 6*3 = 242px
+        width: `${7 * CELL + 6 * GAP}px`,
       }}>
         <button
           onClick={prevMonth}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#6B5540', padding: '0 4px', transition: 'color 0.15s ease' }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#C8B89A' }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = '#6B5540' }}
+          onMouseEnter={navHoverOn}
+          onMouseLeave={navHoverOff}
+          style={{
+            width: '28px', height: '28px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'transparent', border: 'none', cursor: 'pointer',
+            borderRadius: '4px', transition: 'background 0.15s ease',
+            // Change 14: 10px font, var(--text-secondary)
+            fontFamily: 'DM Mono, monospace', fontSize: '14px',
+            color: 'var(--text-secondary)',
+          }}
           aria-label="Previous month"
         >‹</button>
 
-        <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 600, color: '#6B5540', letterSpacing: '0.1em', userSelect: 'none' }}>
+        {/* Change 14: month header 10px, var(--text-secondary) */}
+        <span style={{
+          fontFamily: 'DM Mono, monospace',
+          fontSize: '10px',
+          fontWeight: 600,
+          color: 'var(--text-secondary)',
+          letterSpacing: '0.1em',
+          userSelect: 'none',
+        }}>
           {MONTH_NAMES[viewMonth]} {viewYear}
         </span>
 
         <button
           onClick={nextMonth}
           disabled={isCurrentMonth}
-          style={{ background: 'none', border: 'none', cursor: isCurrentMonth ? 'default' : 'pointer', fontFamily: 'DM Mono, monospace', fontSize: '11px', color: isCurrentMonth ? '#2C2010' : '#6B5540', padding: '0 4px', transition: 'color 0.15s ease' }}
-          onMouseEnter={e => { if (!isCurrentMonth) (e.currentTarget as HTMLButtonElement).style.color = '#C8B89A' }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = isCurrentMonth ? '#2C2010' : '#6B5540' }}
+          onMouseEnter={e => { if (!isCurrentMonth) navHoverOn(e) }}
+          onMouseLeave={navHoverOff}
+          style={{
+            width: '28px', height: '28px',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'transparent', border: 'none',
+            cursor: isCurrentMonth ? 'default' : 'pointer',
+            borderRadius: '4px', transition: 'background 0.15s ease',
+            fontFamily: 'DM Mono, monospace', fontSize: '14px',
+            color: isCurrentMonth ? '#2C2010' : 'var(--text-secondary)',
+          }}
           aria-label="Next month"
         >›</button>
       </div>
 
-      {/* Day labels */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px', marginBottom: '3px', flexShrink: 0 }}>
+      {/* Change 14: day labels 8px */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: `repeat(7, ${CELL}px)`,
+        gap: `${GAP}px`,
+        marginBottom: '4px',
+        flexShrink: 0,
+      }}>
         {DAY_LABELS.map((l, i) => (
-          <div key={i} style={{ fontFamily: 'DM Mono, monospace', fontSize: '9px', fontWeight: 500, color: 'var(--text-tertiary)', textAlign: 'center', lineHeight: 1 }}>
+          <div key={i} style={{
+            width: `${CELL}px`,
+            fontFamily: 'DM Mono, monospace',
+            fontSize: '8px',
+            fontWeight: 500,
+            color: 'var(--text-tertiary)',
+            textAlign: 'center',
+            lineHeight: 1,
+          }}>
             {l}
           </div>
         ))}
       </div>
 
-      {/* Circle grid */}
+      {/* Change 8+9: rounded squares, fixed 32×32 grid */}
       {loading ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', alignContent: 'start' }}>
-          {Array.from({ length: numRows * 7 || 35 }).map((_, i) => (
-            <div key={i} style={{ aspectRatio: '1/1', borderRadius: '50%', background: 'var(--surface-elevated)', opacity: 0.4 }} />
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(7, ${CELL}px)`,
+          gap: `${GAP}px`,
+        }}>
+          {Array.from({ length: 35 }).map((_, i) => (
+            <div key={i} style={{
+              width: `${CELL}px`,
+              height: `${CELL}px`,
+              // Change 8: rounded squares in skeleton too
+              borderRadius: '6px',
+              background: 'rgba(200,184,154,0.08)',
+              border: '1px solid var(--border-subtle)',
+            }} />
           ))}
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', alignContent: 'start' }}>
+        <div style={{
+          display: 'grid',
+          // Change 9: fixed 32px columns
+          gridTemplateColumns: `repeat(7, ${CELL}px)`,
+          gap: `${GAP}px`,
+        }}>
           {cells.map((cell, i) => {
-            const isOverflow = cell.type !== 'current'
-            const isToday    = !isOverflow && cell.dateStr === todayStr
-            const isFuture   = !isOverflow && cell.dateStr > todayStr
-            const isPast     = !isOverflow && !isToday && !isFuture
+            const isOverflow  = cell.type !== 'current'
+            const isToday     = !isOverflow && cell.dateStr === todayStr
+            const isFuture    = !isOverflow && cell.dateStr > todayStr
+            const isPast      = !isOverflow && !isToday && !isFuture
             const isClickable = isPast || isToday
 
-            const count = isOverflow ? 0 : (countMap[cell.dateStr] ?? 0)
+            const count      = isOverflow ? 0 : (countMap[cell.dateStr] ?? 0)
             const isComplete = count >= 3
+
+            // Change 7: future cells use warm fill too
             const { bg, border, textColor } = isOverflow
               ? { bg: 'transparent', border: '1px solid #1E1810', textColor: '#2C2010' }
               : isFuture
-              ? { bg: 'transparent', border: '1px solid var(--border-subtle)', textColor: '#3D2E1E' }
+              ? { bg: 'rgba(200,184,154,0.08)', border: '1px solid var(--border-subtle)', textColor: '#3D2E1E' }
               : cellStyle(count, isComplete)
 
             const isEOD = !isOverflow && eodDates.has(cell.dateStr)
@@ -272,59 +313,62 @@ export default function ActivityCalendar() {
               <div
                 key={i}
                 onClick={isClickable ? e => handleClick(e, cell) : undefined}
+                // Change 16: pointer on all clickable squares
+                className={
+                  isToday    ? 'cal-sq cal-today' :
+                  isClickable ? 'cal-sq cal-past' :
+                  'cal-sq'
+                }
                 style={{
+                  // Change 9: fixed 32×32
+                  width:  `${CELL}px`,
+                  height: `${CELL}px`,
+                  // Change 8: rounded square
+                  borderRadius: '6px',
+                  // Change 10: always use bg (today border + fill coexist)
+                  background: bg,
+                  // Change 10: today border → var(--text-primary)
+                  border: isToday ? '2px solid var(--text-primary)' : border,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  cursor: isClickable ? 'pointer' : 'default',
+                  opacity: isFuture ? 0.5 : isOverflow ? 0.25 : 1,
+                  // Change 12: transition for hover
+                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  boxSizing: 'border-box',
                   position: 'relative',
+                  overflow: 'hidden',
+                  cursor: isClickable ? 'pointer' : 'default',
                 }}
               >
-                {/* Circle */}
-                <div
-                  className={isToday ? 'cal-circle cal-today' : isClickable ? 'cal-circle cal-past' : 'cal-circle'}
-                  style={{
-                    width: '100%',
-                    aspectRatio: '1/1',
-                    borderRadius: '50%',
-                    background: isToday && count === 0 ? 'transparent' : bg,
-                    border: isToday ? '2px solid #C8B89A' : border,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    opacity: isFuture ? 0.4 : 1,
-                    transition: 'transform 0.15s cubic-bezier(.34,1.56,.64,1)',
-                    boxSizing: 'border-box',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <span style={{
-                    fontFamily: 'DM Mono, monospace',
-                    fontSize: '8px',
-                    fontWeight: isToday ? 700 : 400,
-                    color: isToday ? '#C8B89A' : textColor,
-                    lineHeight: 1,
-                    pointerEvents: 'none',
-                  }}>
-                    {cell.day}
-                  </span>
+                {/* Change 14: date number 10px */}
+                <span style={{
+                  fontFamily: 'DM Mono, monospace',
+                  fontSize: '10px',
+                  fontWeight: isToday ? 700 : 400,
+                  color: isToday ? 'var(--text-primary)' : textColor,
+                  lineHeight: 1,
+                  pointerEvents: 'none',
+                  position: 'relative',
+                  zIndex: 1,
+                }}>
+                  {cell.day}
+                </span>
 
-                  {/* EOD dog-ear — 8×8 triangle in top-right of circle */}
-                  {isEOD && (
-                    <div style={{
-                      position: 'absolute',
-                      top: 0,
-                      right: 0,
-                      width: 0,
-                      height: 0,
-                      borderStyle: 'solid',
-                      borderWidth: '0 8px 8px 0',
-                      borderColor: `transparent var(--accent-amber) transparent transparent`,
-                    }} />
-                  )}
-                </div>
+                {/* Change 11: dog-ear 12×12 */}
+                {isEOD && (
+                  <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                    width: 0,
+                    height: 0,
+                    borderStyle: 'solid',
+                    borderWidth: '0 12px 12px 0',
+                    borderColor: 'transparent var(--accent-amber) transparent transparent',
+                    zIndex: 2,
+                  }} />
+                )}
               </div>
             )
           })}
@@ -339,9 +383,15 @@ export default function ActivityCalendar() {
         />
       )}
 
+      {/* Change 12: hover — coral glow + scale(1.08), applied to all cal-sq */}
       <style>{`
-        .cal-today:hover { transform: scale(1.12); box-shadow: 0 0 8px rgba(200,184,154,0.2); }
-        .cal-past:hover  { transform: scale(1.07); opacity: 0.8 !important; }
+        .cal-sq { cursor: default; }
+        .cal-today:hover,
+        .cal-past:hover {
+          transform: scale(1.08);
+          box-shadow: 0 0 8px rgba(196,97,74,0.4);
+          cursor: pointer;
+        }
       `}</style>
     </div>
   )
