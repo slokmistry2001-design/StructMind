@@ -16,6 +16,7 @@ import ActivityCalendar from '@/components/dashboard/ActivityCalendar'
 import TodoWidget from '@/components/dashboard/TodoWidget'
 import GoalsWidget from '@/components/dashboard/GoalsWidget'
 import SwipeableDeck from '@/components/ui/SwipeableDeck'
+import EodPanelController from '@/components/eod/EodPanelController'
 
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
 
@@ -267,6 +268,8 @@ export default async function DashboardPage() {
           })}
         </div>
       </div>
+
+      <EodPanelController />
 
       <style>{`
         @media (max-width: 900px)  { .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; } .flows-grid { grid-template-columns: repeat(3, 1fr) !important; } }
