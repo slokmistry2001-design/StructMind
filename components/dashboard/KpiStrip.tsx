@@ -182,7 +182,7 @@ function SkeletonCard() {
       display: 'flex',
       flexDirection: 'column',
       gap: '6px',
-      height: '120px',
+      height: '148px',
       overflow: 'hidden',
     }}>
       <div style={{ height: '8px', width: '45%', borderRadius: '3px', background: 'var(--border-subtle)', opacity: 0.6 }} />
@@ -211,6 +211,7 @@ function KpiStripCard({
       className="kpi-strip-card"
       style={{
         flex: '0 0 var(--kpi-card-w)',
+        minWidth: '220px',
         scrollSnapAlign: 'start',
         background:
           'repeating-linear-gradient(0deg,rgba(200,184,154,0) 0px,rgba(200,184,154,0) 3px,rgba(200,184,154,0.018) 3px,rgba(200,184,154,0.018) 4px),' +
@@ -222,7 +223,7 @@ function KpiStripCard({
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
-        height: '120px',
+        height: '148px',
         overflow: 'hidden',
         boxShadow: 'var(--shadow-card)',
         transition: 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease',
@@ -269,7 +270,7 @@ function KpiStripCard({
       )}
 
       {/* Mini chart — pushed to bottom */}
-      <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end' }}>
+      <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', minWidth: 0, overflow: 'hidden' }}>
         {chart}
       </div>
     </div>
@@ -283,6 +284,10 @@ const chipStyle: React.CSSProperties = {
   fontSize: '0.5625rem',
   color: 'var(--text-secondary)',
   letterSpacing: '0.02em',
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  display: 'block',
 }
 
 const extraStyle: React.CSSProperties = {

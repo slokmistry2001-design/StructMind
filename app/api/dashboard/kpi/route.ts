@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
-export const revalidate = 60
+export const revalidate = 300
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -206,11 +206,11 @@ export async function GET() {
   const tasksCompleted = allTasks.filter(t => t.completed).length
   const tasksPct = tasksTotal > 0 ? Math.round((tasksCompleted / tasksTotal) * 100) : 0
 
-  const completedThisWeek = allTasks.filter(t =>
-    t.completed &&
+  const completedThisWeek = tasksRes.data?.filter(t =>
+    t.completed === true &&
     t.completed_at &&
-    (t.completed_at as string) >= weekStart + 'T00:00:00'
-  ).length
+    new Date(t.completed_at as string) >= new Date(weekStart)
+  ).length ?? 0
 
   const overdueCount = allTasks.filter(t =>
     !t.completed && t.due_date && (t.due_date as string) < today
@@ -260,34 +260,34 @@ export async function GET() {
   const dailyActivityDots: boolean[] = weekDays.map(d => dumpDates.has(d))
 
   return NextResponse.json({
-    streak: { current: currentStreak, longest: longestStreak },
+    streak: { current: currentStreak ?? 0, longest: longestStreak ?? 0 },
     brainDumps: {
-      allTime: dumpsAllTime,
-      thisWeek: dumpsThisWeek,
-      avgPerWeek: avgDumpsPerWeek,
-      lastDaysAgo: lastDumpDaysAgo,
+      allTime: dumpsAllTime ?? 0,
+      thisWeek: dumpsThisWeek ?? 0,
+      avgPerWeek: avgDumpsPerWeek ?? 0,
+      lastDaysAgo: lastDumpDaysAgo ?? -1,
     },
-    weekly: { thisWeek: dumpsThisWeek, lastWeek: dumpsLastWeek, delta: weeklyDelta },
+    weekly: { thisWeek: dumpsThisWeek ?? 0, lastWeek: dumpsLastWeek ?? 0, delta: weeklyDelta ?? 0 },
     tasks: {
-      completed: tasksCompleted,
-      completedThisWeek,
-      total: tasksTotal,
-      pct: tasksPct,
-      overdue: overdueCount,
+      completed: tasksCompleted ?? 0,
+      completedThisWeek: completedThisWeek ?? 0,
+      total: tasksTotal ?? 0,
+      pct: tasksPct ?? 0,
+      overdue: overdueCount ?? 0,
     },
     consistency: {
-      score: consistencyScore,
-      daysActive: distinctDays,
-      daysThisMonth,
+      score: consistencyScore ?? 0,
+      daysActive: distinctDays ?? 0,
+      daysThisMonth: daysThisMonth ?? 0,
     },
     money: {
-      thisMonth: Math.round(spentThisMonth * 100) / 100,
-      lastMonth: Math.round(spentLastMonth * 100) / 100,
-      transactions: transactionCount,
-      topCategory,
+      thisMonth: Math.round((spentThisMonth ?? 0) * 100) / 100,
+      lastMonth: Math.round((spentLastMonth ?? 0) * 100) / 100,
+      transactions: transactionCount ?? 0,
+      topCategory: topCategory ?? null,
     },
-    dailyActivity: dayCounts,
-    dailyActivityDots,
-    todayEntryCount,
+    dailyActivity: dayCounts ?? [0, 0, 0, 0, 0, 0, 0],
+    dailyActivityDots: dailyActivityDots ?? [false, false, false, false, false, false, false],
+    todayEntryCount: todayEntryCount ?? 0,
   })
 }
