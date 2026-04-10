@@ -2,6 +2,50 @@ import { createClient } from './server'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
+export type WorkoutLog = {
+  id: string; date: string; type: string | null; duration: number | null; notes: string | null
+}
+export type NutritionLog = {
+  id: string; date: string; meal_name: string; calories: number | null; protein: number | null; meal_type: string | null
+}
+export type BookEntry = {
+  id: string; title: string; author: string | null; status: string | null; started_at: string | null
+}
+export type Expense = {
+  id: string; date: string; description: string | null; amount: number | null; category: string | null
+}
+export type AcademicLog = {
+  id: string; date: string; course: string | null; assignment: string | null; notes: string | null
+}
+export type WorkLog = {
+  id: string; date: string; notes: string | null; wins: string[] | null; blockers: string[] | null
+}
+export type ProjectLog = {
+  id: string; date: string; project_name: string | null; milestone: string | null; notes: string | null
+}
+export type SongEntry = {
+  id: string; name: string; artist: string | null; mood: string | null; created_at: string
+}
+export type PersonEntry = {
+  id: string; name: string; relationship: string | null
+}
+export type JournalEntry = {
+  id: string; date: string; mood: string | null; text: string | null; gratitude: string | null; tag: string | null
+}
+
+export type DayEntries = {
+  health: WorkoutLog[]
+  nutrition: NutritionLog[]
+  books: BookEntry[]
+  expenses: Expense[]
+  academic: AcademicLog[]
+  work: WorkLog[]
+  projects: ProjectLog[]
+  songs: SongEntry[]
+  people: PersonEntry[]
+  journal: JournalEntry[]
+}
+
 export type UnsignedDay = {
   date: string
   entryCount: number
@@ -248,4 +292,82 @@ export async function addMemoryNote(userId: string, date: string, note: string):
     .from('eod_memory_notes')
     .insert({ user_id: userId, date, note })
   if (error) throw new Error(error.message)
+}
+
+/** Fetch all entries across 10 flow tables for a specific date. */
+export async function getDayEntries(userId: string, date: string): Promise<DayEntries> {
+  const supabase = await createClient()
+  const dateStart = date + 'T00:00:00'
+  const dateEnd   = date + 'T23:59:59'
+
+  const [
+    healthRes, nutritionRes, booksRes, expensesRes,
+    academicRes, workRes, projectsRes, songsRes, peopleRes, journalRes,
+  ] = await Promise.all([
+    supabase.from('workout_logs').select('id, date, type, duration, notes')
+      .eq('user_id', userId).eq('date', date),
+    supabase.from('nutrition_logs').select('id, date, meal_name, calories, protein, meal_type')
+      .eq('user_id', userId).eq('date', date),
+    supabase.from('books').select('id, title, author, status, started_at')
+      .eq('user_id', userId).gte('started_at', dateStart).lte('started_at', dateEnd),
+    supabase.from('expenses').select('id, date, description, amount, category')
+      .eq('user_id', userId).eq('date', date),
+    supabase.from('academic_logs').select('id, date, course, assignment, notes')
+      .eq('user_id', userId).eq('date', date),
+    supabase.from('work_logs').select('id, date, notes, wins, blockers')
+      .eq('user_id', userId).eq('date', date),
+    supabase.from('project_logs').select('id, date, project_name, milestone, notes')
+      .eq('user_id', userId).eq('date', date),
+    supabase.from('songs').select('id, name, artist, mood, created_at')
+      .eq('user_id', userId).gte('created_at', dateStart).lte('created_at', dateEnd),
+    supabase.from('people').select('id, name, relationship')
+      .eq('user_id', userId).gte('created_at', dateStart).lte('created_at', dateEnd),
+    supabase.from('journal_entries').select('id, date, mood, text, gratitude, tag')
+      .eq('user_id', userId).eq('date', date),
+  ])
+
+  return {
+    health:    (healthRes.data    ?? []) as WorkoutLog[],
+    nutrition: (nutritionRes.data ?? []) as NutritionLog[],
+    books:     (booksRes.data     ?? []) as BookEntry[],
+    expenses:  (expensesRes.data  ?? []) as Expense[],
+    academic:  (academicRes.data  ?? []) as AcademicLog[],
+    work:      (workRes.data      ?? []) as WorkLog[],
+    projects:  (projectsRes.data  ?? []) as ProjectLog[],
+    songs:     (songsRes.data     ?? []) as SongEntry[],
+    people:    (peopleRes.data    ?? []) as PersonEntry[],
+    journal:   (journalRes.data   ?? []) as JournalEntry[],
+  }
+}
+
+/** Returns flow names the user has ever logged at least one entry in. */
+export async function getFlowsLoggedBefore(userId: string): Promise<string[]> {
+  const supabase = await createClient()
+
+  const [
+    healthRes, nutritionRes, booksRes, expensesRes,
+    academicRes, workRes, projectsRes, songsRes, journalRes,
+  ] = await Promise.all([
+    supabase.from('workout_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('nutrition_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('books').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('expenses').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('academic_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('work_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('project_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('songs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    supabase.from('journal_entries').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+  ])
+
+  const flows: string[] = []
+  if ((healthRes.count    ?? 0) > 0) flows.push('health')
+  if ((nutritionRes.count ?? 0) > 0) flows.push('nutrition')
+  if ((booksRes.count     ?? 0) > 0) flows.push('reading')
+  if ((expensesRes.count  ?? 0) > 0) flows.push('money')
+  if ((academicRes.count  ?? 0) > 0) flows.push('academic')
+  if ((workRes.count      ?? 0) > 0) flows.push('work')
+  if ((projectsRes.count  ?? 0) > 0) flows.push('projects')
+  if ((songsRes.count     ?? 0) > 0) flows.push('music')
+  if ((journalRes.count   ?? 0) > 0) flows.push('journal')
+  return flows
 }
