@@ -25,7 +25,8 @@ Devices: 375px mobile-first · 1024px+ desktop
 **Cards:** surface bg + linen texture + `box-shadow: 0 2px 8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04)`
 **Card hover:** `translateY(-2px) scale(1.015)`
 **Buttons:** hover `scale(1.03)` + coral glow · press `scale(0.97)`
-**Transition:** `all 0.2s cubic-bezier(0.34,1.56,0.64,1)`
+**Transition (CSS):** `all 0.2s cubic-bezier(0.34,1.56,0.64,1)` — simple hover state changes only (color, opacity, border).
+**Motion (Framer):** Use Framer Motion for mount/unmount, page entrance, and count-up animations. Spring config: `{ type: "spring", stiffness: 300, damping: 20 }`. Import from `lib/motion.ts`.
 **Background:** 22px notebook grid 3–4% opacity. DoodleBackground deferred to Phase 10.
 
 ## 4. THE 10 FLOWS
