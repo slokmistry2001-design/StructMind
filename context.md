@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Q&A confirm panel improvements complete
-**Next:** EOD Sign-off feature OR Nutrition Flow
-**Last commit:** d15247f
+**Phase:** EOD Sign-off complete (Phases A + B + C)
+**Next:** Nutrition Flow OR Reading Flow
+**Last commit:** 402f7be
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -29,6 +29,12 @@
 | Brain Dump voice upgrade | voice_corrections + user_preferences tables; Whisper vocab hints; /clean route (Claude + personal context); /corrections route (learns edits); BrainDumpModal: live waveform, state machine, status banners | 9d7f4db |
 | Confirm screen Q&A rebuild | BrainDumpConfirm: 85vw×85vh overlay, 40/60 grid, dark theme; Q cards per flow; live pill updates; progress bar; body stats one-time card; /estimate route (book pages + calories); Supabase recent context fetch; mobile tab layout | c1f8000 |
 | Confirm screen Q&A improvements | Combined exercise card (weight×sets×reps), suggestion card ("same as last time?"), context-aware weight ranges per exercise type, nutrition combined card, send button on custom inputs, Do Later / EOD dismiss, dense left panel with inline summary | d15247f |
+| Mobile layout + SwipeableDeck | SwipeableDeck carousel replaces mobile widget grid (To-Do→Goals→Pinned Note→Quick Glance); mobile sidebar display:none toggle; Quick Glance bug fix (getCurrentBook ordered by started_at) | 036192e |
+| Calendar complete rework | WeeklyStrip (mobile sticky 7-pill bar); ActivityCalendar desktop rewrite (live data, 32×32 rounded squares, intensity colors, EOD badge); getWeeklyCalendarData() in calendar.ts; /api/dashboard/calendar/week route; calendar removed from SwipeableDeck | a82ffb5 |
+| Calendar + dashboard polish | Rounded squares (6px radius); pill visibility (warm fill on empty days); dog-ear → gold SVG checkmark badge; amber hover glow (3-layer); week label; auto-contrast date numbers; border-emphasis on empty cells; Focus Note placeholder; widget row height stretch; 35/65 split desktop layout | 985cf9b |
+| EOD Phase A | eod_reviews table · DB migration · data layer (lib/supabase/eod.ts) · API routes (app/api/eod/) | ae8790c |
+| EOD Phase B | Slide-in panel (EodPanel) · unsigned days list · EodPanelController | adc07bf |
+| EOD Phase C | Full day review screen (EodDayReview) · entry list · prompts · reflection · recurring tasks · memory notes | 402f7be |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -37,7 +43,8 @@
 - Supabase project ref: `dfhzfltbhxesmjakxxqi`
 - CSS vars in globals.css `:root` — never hardcode colors
 - CSS component classes (.card, .btn-primary, etc.) in globals.css @layer components
-- Modal/confirm use scoped `<style>` tags; KpiCard/QuickGlance use scoped styles too
+- KpiCard styles in globals.css @layer components (moved from <style> tag to fix SSR hydration)
+- ActivityCalendar and WeeklyStrip use scoped `<style>` tags (both 'use client' — no hydration risk)
 - DoodleBackground deferred to Phase 10
 - Streak rule: calendar days (midnight reset) — RESOLVED
 - updateStreak() called in saveBrainDump.ts after every confirmed save
@@ -49,16 +56,61 @@
 - voice_corrections table: stores wrong→corrected word pairs with count, used to improve Whisper output
 - /api/brain-dump/estimate: haiku endpoint for book page count + calories burned estimates
 - expense amount can be null from parser — always guard with `?? 0` or `!= null` before toFixed()
+- Mobile topbar height: 52px (position: fixed, in Sidebar.tsx) — WeeklyStrip uses top: 52px sticky
+- Desktop TopBar height: 56px (hidden on mobile via @media max-width: 899px)
+- .widget-slot: min-height 195px, overflow visible — widgets use height: 100% to fill stretched row
+- .top-right grid: 1fr 1fr 1fr fit-content(260px) — calendar takes natural width, others share remaining space
+- 35/65 desktop split applies at min-width: 1024px; collapses to column below
+
+## CALENDAR ARCHITECTURE
+- **Desktop**: `components/dashboard/ActivityCalendar.tsx` — client component, fetches `/api/dashboard/calendar?start=&end=`, 32×32px rounded squares, intensity color fill, EOD gold checkmark badge, amber hover glow
+- **Mobile**: `components/ui/WeeklyStrip.tsx` — sticky at top:52px inside main, 7 pill buttons (Mon–Sun), same intensity system, EOD badge, opens DayModal
+- **Data**: `lib/supabase/calendar.ts` — `getCalendarData()` (month range) + `getWeeklyCalendarData()` (7-day Mon–Sun)
+- **API routes**: `/api/dashboard/calendar` (month), `/api/dashboard/calendar/week` (current week), `/api/dashboard/calendar/day` (modal entries)
+- **Intensity system**: 0 logs = warm subtle fill + border-emphasis; 1–2 = coral 40%; 3–4 incomplete = amber 60%; 3+ complete = green 60%; 5+ complete = bright green 90%
+- **EOD indicator**: gold circle (`--accent-amber`) with white SVG checkmark — 13px on desktop, 14px on mobile
+- **Today**: always `border: 2px solid var(--text-primary)` + intensity fill coexist
+
+## DASHBOARD LAYOUT (DESKTOP ≥1024px)
+```
+[Sidebar 220px] | [DashboardShell flex:1]
+                    [TopBar 56px sticky]
+                    [main padding 28px]
+                      [top-section flex]
+                        [top-left 35%]        [top-right 65% grid]
+                        Hey, Name.             Focus Note | Goals | To-Do | Calendar
+                        subtitle               (1fr)       (1fr)   (1fr)   (fit-content 260px)
+                        quote
+                      [KPI row — 4 cards]
+                      [Brain Dump banner]
+                      [Today's Summary]
+                      [Quick Glance]
+                      [All Flows 5-col grid]
+```
+
+## DASHBOARD LAYOUT (MOBILE ≤768px)
+```
+[Mobile TopBar fixed 52px]
+[WeeklyStrip sticky top:52px — 7 day pills]
+[main content]
+  [SwipeableDeck: To-Do → Goals → Pinned Note → Quick Glance]
+  [KPI row — 2 cols]
+  [Brain Dump banner]
+  [Today's Summary]
+  [All Flows 3-col grid]
+```
 
 ## OPEN DECISIONS
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
 - Monthly budget UX: user_preferences.calorie_goal exists but no UI to set it yet
-- EOD Sign-off: schema needed (eod_reviews table?), feature not yet designed
+- EOD Sign-off: schema needed (eod_reviews table?), feature not yet designed — currently detected via brain_dumps.confirmed_at as proxy
 - Habits Flow: not in original spec — needs schema + UI design before building
+- Focus Note widget: placeholder only — no live data yet, Brain Dump is the input path
 
 ## NEXT TASK OPTIONS
-- EOD Sign-off feature: end-of-day review of incomplete Brain Dump fields
-- Nutrition Flow: `/flow/nutrition/page.tsx` + `lib/supabase/nutrition.ts`
-- Reading Flow: `/flow/reading/page.tsx` + `lib/supabase/reading.ts`
-- How to Use page: onboarding / feature guide
+- **Nutrition Flow**: `/flow/nutrition/page.tsx` + `lib/supabase/nutrition.ts`
+- **Reading Flow**: `/flow/reading/page.tsx` + `lib/supabase/reading.ts`
+- **EOD Sign-off**: proper eod_reviews table + UI for end-of-day review
+- **Focus Note live data**: wire pinned_note from brain_dumps.parsed_json to the widget
+- **How to Use page**: onboarding / feature guide

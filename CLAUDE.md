@@ -9,9 +9,7 @@ Devices: 375px mobile-first · 1024px+ desktop
 ## 2. WORKFLOW RULES
 1. Read the relevant skill first: plan-feature / build-feature / resume-build.
 2. One plan step per response. Plan before coding. Never write code without a confirmed plan.
-3. Commit after every step: `git add -A && git commit -m "Step X: ..."`
-4. Never drop DB columns without explicit confirmation.
-5. Prefer str_replace edits. No explanations unless blocked.
+3. (Commit + context.md update handled by global CLAUDE.md rules.)
 
 ## 3. DESIGN — HARD RULES
 **Colors (CSS vars only — never hardcode):**
@@ -63,6 +61,10 @@ academic_logs:  id, user_id, course, assignment, notes, date
 work_logs:      id, user_id, date, notes, wins, blockers
 project_logs:   id, user_id, project_name, milestone, notes, date
 brain_dumps:    id, user_id, raw_text, parsed_json, confirmed_at
+eod_reviews:    id, user_id, date, mood, note, signed_at, recurring_tasks[], memory_notes[]
+goals:          id, user_id, text, flow, target_date, completed
+todos:          id, user_id, text, due_date, completed, flow
+pinned_notes:   id, user_id, text, updated_at
 ```
 
 ## 7. BUILD ORDER
@@ -75,7 +77,7 @@ brain_dumps:    id, user_id, raw_text, parsed_json, confirmed_at
 - [x] Goals + Todo + Pinned Note widgets (tables · parser · save handlers)
 - [x] Dashboard layout restructure (greeting · KPI row · calendar · Quick Glance)
 - [x] Health Flow (/flow/health — stats + entry list)
-- [ ] EOD Sign-off feature
+- [x] EOD Sign-off (eod_reviews table · unsigned days panel · full day review screen)
 - [ ] Nutrition Flow
 - [ ] Reading Flow
 - [ ] How to Use page
@@ -85,5 +87,10 @@ brain_dumps:    id, user_id, raw_text, parsed_json, confirmed_at
 - [ ] Phase 7: Vercel deploy + PWA + DoodleBackground
 
 ## 8. SESSION PROTOCOL
-Start: CLAUDE.md → context.md → relevant skill → state task in one line.
-End: commit → update context.md.
+**Start:** CLAUDE.md → `graphify query` graph first → context.md → relevant skill → state task in one line.
+**End:** commit → update context.md (global rules handle this automatically).
+
+## 9. CONTEXT NAVIGATION
+1. ALWAYS query the knowledge graph (`graphify-out/graph.json`) before reading raw files.
+2. Only read raw files if the graph answer is insufficient or Slok explicitly says so.
+
