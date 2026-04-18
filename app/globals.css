@@ -563,7 +563,6 @@
 @media (min-width: 900px) {
   .md-padding { padding: var(--padding-desktop) !important; }
   .desktop-sidebar { display: flex !important; }
-  .mobile-sidebar,
   .mobile-overlay,
   .mobile-topbar { display: none !important; }
 }
@@ -601,6 +600,5 @@ body { overflow-x: hidden; }
 
 @media (max-width: 768px) {
   .top-right { display: none; }
-  .mobile-sidebar { display: none; }
   .weekly-strip-wrapper { display: block; }
 }
