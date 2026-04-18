@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import {
   getTodayEntryCount, getGlobalStreak, getFlowStreaks,
@@ -6,32 +5,17 @@ import {
 import KpiStrip from '@/components/dashboard/KpiStrip'
 import QuickGlance from '@/components/dashboard/QuickGlance'
 import BrainDumpBanner from '@/components/dashboard/BrainDumpBanner'
-import {
-  IconDashboard,
-  IconHealth, IconSports, IconNutrition, IconReading,
-  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
-} from '@/components/ui/Icons'
+import { IconDashboard } from '@/components/ui/Icons'
 import Badge from '@/components/ui/Badge'
 import ActivityCalendar from '@/components/dashboard/ActivityCalendar'
 import TodoWidget from '@/components/dashboard/TodoWidget'
 import GoalsWidget from '@/components/dashboard/GoalsWidget'
 import SwipeableDeck from '@/components/ui/SwipeableDeck'
 import EodPanelController from '@/components/eod/EodPanelController'
+import PageEntranceWrapper from '@/components/dashboard/PageEntranceWrapper'
+import FlowsGrid from '@/components/dashboard/FlowsGrid'
 
 const STREAK_MILESTONES = [7, 14, 30, 60, 100]
-
-const FLOWS_GRID = [
-  { key: 'health',    name: 'Health',    path: '/flow/health',    color: '#B84A4A', bg: 'rgba(184,74,74,0.12)',   Icon: IconHealth,    sub: 'Workout · Sleep · Vitals' },
-  { key: 'sports',    name: 'Sports',    path: '/flow/sports',    color: '#C4753A', bg: 'rgba(196,117,58,0.12)',  Icon: IconSports,    sub: 'Bball · Cricket · Soccer' },
-  { key: 'nutrition', name: 'Nutrition', path: '/flow/nutrition', color: '#B8A83A', bg: 'rgba(184,168,58,0.12)', Icon: IconNutrition, sub: 'Meals · Macros · Water' },
-  { key: 'reading',   name: 'Reading',   path: '/flow/reading',   color: '#8AAA5A', bg: 'rgba(138,170,90,0.12)', Icon: IconReading,   sub: 'Books · Articles' },
-  { key: 'music',     name: 'Music',     path: '/flow/music',     color: '#3D6B45', bg: 'rgba(61,107,69,0.12)',  Icon: IconMusic,     sub: 'Listening · Concerts' },
-  { key: 'academic',  name: 'Academic',  path: '/flow/academic',  color: '#3A8A8A', bg: 'rgba(58,138,138,0.12)', Icon: IconAcademic,  sub: 'MHA · Notes' },
-  { key: 'work',      name: 'Work',      path: '/flow/work',      color: '#3A5F8A', bg: 'rgba(58,95,138,0.12)',  Icon: IconWork,      sub: 'Logs · Wins · Blockers' },
-  { key: 'projects',  name: 'Projects',  path: '/flow/projects',  color: '#7A4A8A', bg: 'rgba(122,74,138,0.12)', Icon: IconProjects,  sub: 'Active · Backlog' },
-  { key: 'people',    name: 'People',    path: '/flow/people',    color: '#8A4A6A', bg: 'rgba(138,74,106,0.12)', Icon: IconPeople,    sub: 'Contacts · Interactions' },
-  { key: 'money',     name: 'Money',     path: '/flow/money',     color: '#7A8AAA', bg: 'rgba(122,138,170,0.12)',Icon: IconMoney,     sub: 'Income · Expenses · Goals' },
-]
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -54,6 +38,7 @@ export default async function DashboardPage() {
   const milestonesHit = STREAK_MILESTONES.filter(m => streak.current >= m)
 
   return (
+    <PageEntranceWrapper>
     <div>
 
       {/* ── Top section — greeting left, widgets right ────────────────────── */}
@@ -236,37 +221,7 @@ export default async function DashboardPage() {
           </a>
         </div>
 
-        <div className="flows-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px' }}>
-          {FLOWS_GRID.map(({ key, name, path, color, bg, Icon, sub }) => {
-            const streakCount = flowStreaks[key] ?? 0
-            return (
-              <Link
-                key={key}
-                href={path}
-                className="flow-card"
-                style={{ '--flow-color': color } as React.CSSProperties}
-              >
-                {/* Flow icon */}
-                <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '10px' }}>
-                  <Icon size={15} color={color} />
-                </div>
-
-                {/* Flow name + subtitle */}
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '3px' }}>
-                  {name}
-                </p>
-                <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', color: 'var(--text-tertiary)', letterSpacing: '0.02em' }}>
-                  {sub}
-                </p>
-
-                {/* Streak badge */}
-                {streakCount >= 1 && (
-                  <div className="flow-streak-badge">{streakCount}d</div>
-                )}
-              </Link>
-            )
-          })}
-        </div>
+        <FlowsGrid flowStreaks={flowStreaks} />
       </div>
 
       <EodPanelController />
@@ -280,5 +235,6 @@ export default async function DashboardPage() {
         @media (min-width: 769px)  { .mobile-deck { display: none; } }
       `}</style>
     </div>
+    </PageEntranceWrapper>
   )
 }

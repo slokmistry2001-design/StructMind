@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { itemVariants } from '@/lib/motion'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -207,8 +209,9 @@ function KpiStripCard({
   chart: React.ReactNode
 }) {
   return (
-    <div
+    <motion.div
       className="kpi-strip-card"
+      variants={itemVariants}
       style={{
         flex: '0 0 var(--kpi-card-w)',
         minWidth: '220px',
@@ -273,7 +276,7 @@ function KpiStripCard({
       <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', minWidth: 0, overflow: 'hidden' }}>
         {chart}
       </div>
-    </div>
+    </motion.div>
   )
 }
 
@@ -378,9 +381,12 @@ export default function KpiStrip() {
       </div>
 
       {/* Scroll container */}
-      <div
+      <motion.div
         ref={scrollRef}
         className="kpi-strip-scroll"
+        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05 } } }}
+        initial="hidden"
+        animate="visible"
         style={{
           display: 'flex',
           gap: '12px',
@@ -544,7 +550,7 @@ export default function KpiStrip() {
             />
           </>
         )}
-      </div>
+      </motion.div>
 
       <style>{`
         :root { --kpi-card-w: calc(25% - 9px); }

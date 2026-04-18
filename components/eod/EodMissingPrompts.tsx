@@ -8,105 +8,154 @@ interface EodMissingPromptsProps {
 }
 
 const PROMPT_CONFIG: Record<string, { question: string; answers: string[] }> = {
-  health:    { question: 'Work out today?',                answers: ['Yes — add entry', 'No', 'Rest day'] },
-  nutrition: { question: 'Log any meals?',                 answers: ['Yes — add entry', 'No'] },
-  reading:   { question: 'Read today?',                    answers: ['Yes — add entry', 'No'] },
-  money:     { question: 'Spend anything?',                answers: ['Yes — add entry', 'No'] },
-  academic:  { question: 'Study or do any coursework?',    answers: ['Yes — add entry', 'No'] },
-  work:      { question: 'Any work today?',                answers: ['Yes — add entry', 'No'] },
+  health:    { question: 'Work out today?',             answers: ['Yes — add entry', 'No', 'Rest day'] },
+  nutrition: { question: 'Log any meals?',              answers: ['Yes — add entry', 'No'] },
+  reading:   { question: 'Read today?',                 answers: ['Yes — add entry', 'No'] },
+  money:     { question: 'Spend anything?',             answers: ['Yes — add entry', 'No'] },
+  academic:  { question: 'Study or do any coursework?', answers: ['Yes — add entry', 'No'] },
+  work:      { question: 'Any work today?',             answers: ['Yes — add entry', 'No'] },
+}
+
+const FLOW_LABELS: Record<string, string> = {
+  health: 'Health', nutrition: 'Nutrition', reading: 'Reading',
+  money: 'Money', academic: 'Academic', work: 'Work',
 }
 
 export default function EodMissingPrompts({ flowsWithEntries, flowsLoggedBefore }: EodMissingPromptsProps) {
   const [dismissed, setDismissed] = useState<Set<string>>(new Set())
-  const [selected, setSelected] = useState<Record<string, string>>({})
+  const [answers, setAnswers] = useState<Record<string, string>>({})
   const [addEntryNote, setAddEntryNote] = useState<Set<string>>(new Set())
 
-  const missing = Object.keys(PROMPT_CONFIG).filter(
-    flow =>
-      flowsLoggedBefore.includes(flow) &&
-      !flowsWithEntries.includes(flow) &&
-      !dismissed.has(flow)
+  const applicable = Object.keys(PROMPT_CONFIG).filter(
+    flow => flowsLoggedBefore.includes(flow) && !flowsWithEntries.includes(flow)
   )
 
-  if (missing.length === 0) return null
+  const unanswered = applicable.filter(f => !dismissed.has(f) && !answers[f])
+
+  if (applicable.length === 0) return null
 
   function handleAnswer(flow: string, answer: string) {
-    setSelected(prev => ({ ...prev, [flow]: answer }))
+    setAnswers(prev => ({ ...prev, [flow]: answer }))
     if (answer === 'Yes — add entry') {
       setAddEntryNote(prev => new Set([...prev, flow]))
-      // Dismiss after short delay to show the note
       setTimeout(() => setDismissed(prev => new Set([...prev, flow])), 2000)
     } else {
       setTimeout(() => setDismissed(prev => new Set([...prev, flow])), 300)
     }
   }
 
+  function dismissAll() {
+    unanswered.forEach(flow => {
+      setAnswers(prev => ({ ...prev, [flow]: 'No' }))
+    })
+    setTimeout(() => {
+      setDismissed(prev => new Set([...prev, ...unanswered]))
+    }, 300)
+  }
+
+  const allDone = applicable.every(f => dismissed.has(f) || answers[f])
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      {missing.map(flow => {
-        const cfg = PROMPT_CONFIG[flow]
-        const sel = selected[flow]
-        const showNote = addEntryNote.has(flow)
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
 
-        return (
-          <div key={flow} style={{
-            background:
-              'repeating-linear-gradient(0deg,rgba(200,184,154,0) 0px,rgba(200,184,154,0) 3px,rgba(200,184,154,0.018) 3px,rgba(200,184,154,0.018) 4px),' +
-              'var(--surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: '8px',
-            padding: '12px 14px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-          }}>
-            <span style={{
-              fontFamily: 'DM Sans, sans-serif',
-              fontSize: '14px',
-              color: 'var(--text-primary)',
-            }}>
-              {cfg.question}
-            </span>
+      {/* No to all button */}
+      {unanswered.length > 1 && (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '8px' }}>
+          <button
+            onClick={dismissAll}
+            style={{
+              background: 'none', border: 'none', cursor: 'pointer',
+              fontFamily: 'DM Mono, monospace', fontSize: '10px',
+              color: 'var(--text-tertiary)', letterSpacing: '0.04em',
+              padding: '2px 0',
+            }}
+          >No to all</button>
+        </div>
+      )}
 
-            {showNote ? (
-              <span style={{
+      {allDone ? (
+        <span style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '12px', color: 'var(--text-tertiary)', fontStyle: 'italic' }}>
+          All prompts answered
+        </span>
+      ) : (
+        applicable.map(flow => {
+          const cfg = PROMPT_CONFIG[flow]
+          const answer = answers[flow]
+          const isDismissed = dismissed.has(flow)
+          if (isDismissed) return null
+
+          // Answered but not yet dismissed — show collapsed line
+          if (answer) {
+            return (
+              <div key={flow} style={{
+                opacity: 0.5,
+                paddingBottom: '10px',
+                marginBottom: '10px',
+                borderBottom: '1px solid var(--border-subtle)',
                 fontFamily: 'DM Mono, monospace',
                 fontSize: '10px',
-                color: 'var(--accent-amber)',
-                letterSpacing: '0.04em',
+                color: 'var(--text-tertiary)',
+                letterSpacing: '0.03em',
               }}>
-                Open Brain Dump to add {flow} entry
-              </span>
-            ) : (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {cfg.answers.map(answer => {
-                  const isSelected = sel === answer
-                  return (
-                    <button
-                      key={answer}
-                      onClick={() => handleAnswer(flow, answer)}
-                      style={{
-                        padding: '5px 10px',
-                        borderRadius: '5px',
-                        background: isSelected ? 'var(--surface-elevated)' : 'transparent',
-                        border: `1px solid ${isSelected ? 'var(--accent-coral)' : 'var(--border-subtle)'}`,
-                        color: isSelected ? 'var(--accent-coral)' : 'var(--text-secondary)',
-                        fontFamily: 'DM Mono, monospace',
-                        fontSize: '10px',
-                        letterSpacing: '0.04em',
-                        cursor: 'pointer',
-                        transition: 'all 0.15s ease',
-                      }}
-                    >
-                      {answer}
-                    </button>
-                  )
-                })}
+                {FLOW_LABELS[flow] ?? flow}: {answer}
+                {addEntryNote.has(flow) && (
+                  <span style={{ color: 'var(--accent-amber)', marginLeft: '8px' }}>
+                    → Open Brain Dump to add entry
+                  </span>
+                )}
               </div>
-            )}
-          </div>
-        )
-      })}
+            )
+          }
+
+          return (
+            <div key={flow} style={{
+              paddingBottom: '12px',
+              marginBottom: '12px',
+              borderBottom: '1px solid var(--border-subtle)',
+            }}>
+              <span style={{
+                fontFamily: 'DM Sans, sans-serif',
+                fontSize: '13px',
+                color: 'var(--text-primary)',
+                display: 'block',
+                marginBottom: '8px',
+              }}>
+                {cfg.question}
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {cfg.answers.map(a => (
+                  <button
+                    key={a}
+                    onClick={() => handleAnswer(flow, a)}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '5px',
+                      background: 'transparent',
+                      border: '1px solid var(--border-subtle)',
+                      color: 'var(--text-secondary)',
+                      fontFamily: 'DM Mono, monospace',
+                      fontSize: '10px',
+                      letterSpacing: '0.04em',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease',
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.borderColor = 'var(--accent-coral)'
+                      e.currentTarget.style.color = 'var(--accent-coral)'
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.borderColor = 'var(--border-subtle)'
+                      e.currentTarget.style.color = 'var(--text-secondary)'
+                    }}
+                  >
+                    {a}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        })
+      )}
     </div>
   )
 }

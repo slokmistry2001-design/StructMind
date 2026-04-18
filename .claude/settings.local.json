@@ -27,7 +27,8 @@
       "Bash(open:*)",
       "Bash(ls -la /Users/slok/Desktop/Claude/structmind/*.md)",
       "Bash(kill 6630)",
-      "mcp__claude_ai_Supabase__execute_sql"
+      "mcp__claude_ai_Supabase__execute_sql",
+      "Bash(graphify hook:*)"
     ]
   }
 }
