@@ -3,7 +3,7 @@
 
 ## CURRENT STATE
 **Phase:** UI polish session complete (6 steps)
-**Next:** Nutrition Flow OR Reading Flow
+**Next:** Reading Flow OR How to Use page
 **Last commit:** a619c11
 **Status:** localhost:3000 · build passes · 0 TS errors
 
@@ -36,6 +36,7 @@
 | EOD Phase B | Slide-in panel (EodPanel) · unsigned days list · EodPanelController | adc07bf |
 | EOD Phase C | Full day review screen (EodDayReview) · entry list · prompts · reflection · recurring tasks · memory notes | 402f7be |
 | UI polish | CSS var cleanup (11 hex → tokens in page.tsx) · body font 14→15px · Framer Motion page entrance + stagger (FlowsGrid, KpiStrip) · mobile sidebar AnimatePresence slide · KPI count-up useSpring · quick-glance 19s fix (relational select, single client, dead user_settings query removed) | a619c11 |
+| Nutrition Flow | lib/supabase/nutrition.ts: avgDailyWater + MealEntry + meals[] per DayGroup · page.tsx: KPI (cal/protein/water avg, days logged) · meal breakdown · macro progress bars (protein/carbs/fat) · segmented water tracker · accent #B8A83A | a055fdf |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
