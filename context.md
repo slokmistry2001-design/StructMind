@@ -41,6 +41,7 @@
 | Sports Flow | lib/supabase/sports.ts: SPORT_KEYWORDS + isSportType filter on workout_logs; getSportsStats/getSportsSessions/getSportBreakdown · page.tsx: KPI (this week/most played/streak/total); recent sessions cards; horizontal sport breakdown bars · accent #C4753A | 7b645fe |
 | Work Flow | lib/supabase/work.ts: WorkLog/WorkStats; getWorkStats (logs/wins this week, open blockers, last date, wins streak); getWorkLogs · page.tsx: KPI row; log cards with color-coded left-bar sections (green wins / coral blockers / muted notes); wins streak segmented bar · accent #3A5F8A | e7bcba6 |
 | Beta prep | Focus Note wired to pinned_notes (getPinnedNote, desktop widget + mobile deck) · How to Use page (Brain Dump steps, EOD steps, all 10 flows with trigger chips + examples, Quick Tips table) · flow/loading.tsx shimmer skeleton · IconHelp + Sidebar "How to Use" link | f591d55 |
+| How to Use rebuild | Fullscreen route app/how-to-use (own layout, no sidebar) · ComponentPreview replaces Screenshot · TabNav (vertical desktop / horizontal mobile) · 8 sections: StartHere, BrainDump, Dashboard, Flows, EodSignoff, SidebarNav, SettingsSection, Tips (accordion FAQ) · Prev/Next nav · screenshots placeholder in public/how-to-use/ | da614a9 |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
