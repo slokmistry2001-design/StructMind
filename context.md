@@ -3,7 +3,7 @@
 
 ## CURRENT STATE
 **Phase:** UI polish session complete (6 steps)
-**Next:** How to Use page OR Music/Money/Journal Flows
+**Next:** Music Flow OR Money Flow OR How to Use page
 **Last commit:** a619c11
 **Status:** localhost:3000 · build passes · 0 TS errors
 
@@ -38,6 +38,7 @@
 | UI polish | CSS var cleanup (11 hex → tokens in page.tsx) · body font 14→15px · Framer Motion page entrance + stagger (FlowsGrid, KpiStrip) · mobile sidebar AnimatePresence slide · KPI count-up useSpring · quick-glance 19s fix (relational select, single client, dead user_settings query removed) | a619c11 |
 | Nutrition Flow | lib/supabase/nutrition.ts: avgDailyWater + MealEntry + meals[] per DayGroup · page.tsx: KPI (cal/protein/water avg, days logged) · meal breakdown · macro progress bars (protein/carbs/fat) · segmented water tracker · accent #B8A83A | a055fdf |
 | Reading Flow | lib/supabase/reading.ts: Book/CurrentBook/ReadingStats types; getReadingStats/getBooks/getCurrentBook · page.tsx: KPI (finished/reading/want-to-read/avg days); current book spotlight card + progress bar; book list grouped by status with genre tags, dates, notes, star ratings · accent #8AAA5A | 6b3b5fb |
+| Sports Flow | lib/supabase/sports.ts: SPORT_KEYWORDS + isSportType filter on workout_logs; getSportsStats/getSportsSessions/getSportBreakdown · page.tsx: KPI (this week/most played/streak/total); recent sessions cards; horizontal sport breakdown bars · accent #C4753A | 7b645fe |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
