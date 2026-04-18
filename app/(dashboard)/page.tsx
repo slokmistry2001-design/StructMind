@@ -65,7 +65,7 @@ export default async function DashboardPage() {
             fontFamily: 'Cormorant Garamond, Georgia, serif',
             fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
             fontWeight: 600,
-            color: '#B8B5AE',
+            color: 'var(--text-secondary)',
             lineHeight: 1.05,
             marginBottom: '6px',
           }}>
@@ -90,8 +90,8 @@ export default async function DashboardPage() {
             <div style={{
               height: '100%',
               minHeight: '195px',
-              background: '#1E1508',
-              border: '1px solid #2C2010',
+              background: 'var(--surface)',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '8px',
               padding: '14px',
               display: 'flex',
@@ -102,7 +102,7 @@ export default async function DashboardPage() {
                 fontFamily: 'DM Mono, monospace',
                 fontSize: '0.625rem',
                 fontWeight: 600,
-                color: '#4A3828',
+                color: 'var(--text-tertiary)',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 marginBottom: '8px',
@@ -185,7 +185,7 @@ export default async function DashboardPage() {
       <div style={{ marginBottom: '24px', marginTop: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: '18px', height: '1px', background: '#3D3020' }} />
+            <div style={{ width: '18px', height: '1px', background: 'var(--border-subtle)' }} />
             <span className="section-label">Today&apos;s Summary</span>
           </div>
           <a href="#" className="section-link">
@@ -196,9 +196,9 @@ export default async function DashboardPage() {
         {todayCount === 0 ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'var(--surface)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
             <div style={{ opacity: 0.4 }}>
-              <IconDashboard size={13} color="#6B5540" />
+              <IconDashboard size={13} color="var(--border-emphasis)" />
             </div>
-            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: '#C8B89A' }}>
+            <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
               No entries yet — start with a Brain Dump
             </p>
           </div>
@@ -208,7 +208,7 @@ export default async function DashboardPage() {
               <IconDashboard size={20} color="var(--accent-teal)" />
             </div>
             <div>
-              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', fontWeight: 500, color: '#C8B89A' }}>
+              <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-secondary)' }}>
                 {todayCount} {todayCount === 1 ? 'entry' : 'entries'} logged today
               </p>
               <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
@@ -228,7 +228,7 @@ export default async function DashboardPage() {
       <div style={{ marginBottom: '24px', marginTop: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ width: '18px', height: '1px', background: '#3D3020' }} />
+            <div style={{ width: '18px', height: '1px', background: 'var(--border-subtle)' }} />
             <span className="section-label">All Flows</span>
           </div>
           <a href="#" className="section-link">
@@ -252,10 +252,10 @@ export default async function DashboardPage() {
                 </div>
 
                 {/* Flow name + subtitle */}
-                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: '#C8B89A', marginBottom: '3px' }}>
+                <p style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '3px' }}>
                   {name}
                 </p>
-                <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', color: '#8A7660', letterSpacing: '0.02em' }}>
+                <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', color: 'var(--text-tertiary)', letterSpacing: '0.02em' }}>
                   {sub}
                 </p>
 
