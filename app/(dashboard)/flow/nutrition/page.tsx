@@ -19,31 +19,77 @@ function formatRelative(dateStr: string): string {
   return `${diffDays}d ago`
 }
 
+function capitalize(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
 // ── Icon ─────────────────────────────────────────────────────────────────────
 
 function IconNutrition({ size = 20, color = 'currentColor' }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2a9 9 0 0 0-9 9c0 4.17 2.84 7.67 6.69 8.69L12 22l2.31-2.31C18.16 18.67 21 15.17 21 11A9 9 0 0 0 12 2z"/>
-      <path d="M12 6v6l3 3"/>
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+      <path d="M8 12h8M12 8v8"/>
     </svg>
   )
 }
 
-// ── Water bar ────────────────────────────────────────────────────────────────
+// ── MacroBar ─────────────────────────────────────────────────────────────────
 
-function WaterBar({ glasses }: { glasses: number }) {
-  const goal = 8
-  const pct = Math.min(100, Math.round((glasses / goal) * 100))
+const MACRO_GOALS = { protein: 150, carbs: 250, fat: 70 }
+
+function MacroBar({
+  label, value, goal, color,
+}: {
+  label: string; value: number; goal: number; color: string
+}) {
+  const pct = Math.min(100, Math.round((value / goal) * 100))
   return (
-    <div style={{ marginTop: '10px' }}>
+    <div style={{ flex: 1, minWidth: '80px' }}>
       <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        marginBottom: '5px',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+        marginBottom: '4px',
       }}>
         <span style={{
+          fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+          color: 'var(--text-tertiary)', letterSpacing: '0.09em', textTransform: 'uppercase',
+        }}>
+          {label}
+        </span>
+        <span style={{
           fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
-          color: 'var(--text-tertiary)', letterSpacing: '0.1em', textTransform: 'uppercase',
+          color, letterSpacing: '0.04em',
+        }}>
+          {Math.round(value)}g
+        </span>
+      </div>
+      <div style={{
+        height: '3px', borderRadius: '2px',
+        background: 'var(--border-subtle)', overflow: 'hidden',
+      }}>
+        <div style={{
+          height: '100%', width: `${pct}%`, borderRadius: '2px',
+          background: color, transition: 'width 0.3s ease',
+        }} />
+      </div>
+    </div>
+  )
+}
+
+// ── WaterTracker ─────────────────────────────────────────────────────────────
+
+function WaterTracker({ glasses }: { glasses: number }) {
+  const goal = 8
+  const filled = Math.min(goal, glasses)
+  return (
+    <div style={{ marginTop: '12px' }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        marginBottom: '6px',
+      }}>
+        <span style={{
+          fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+          color: 'var(--text-tertiary)', letterSpacing: '0.09em', textTransform: 'uppercase',
         }}>
           Water
         </span>
@@ -52,57 +98,23 @@ function WaterBar({ glasses }: { glasses: number }) {
           color: glasses > 0 ? 'var(--accent-cyan)' : 'var(--text-tertiary)',
           letterSpacing: '0.04em',
         }}>
-          {glasses > 0 ? `${glasses} / ${goal} glasses` : 'Log via Brain Dump'}
+          {glasses > 0 ? `${glasses} / ${goal} glasses` : '—'}
         </span>
       </div>
-      <div style={{
-        height: '4px', borderRadius: '2px',
-        background: 'var(--border-subtle)',
-        overflow: 'hidden',
-      }}>
-        <div style={{
-          height: '100%',
-          width: `${pct}%`,
-          borderRadius: '2px',
-          background: glasses > 0 ? 'var(--accent-cyan)' : 'transparent',
-          transition: 'width 0.3s ease',
-        }} />
+      <div style={{ display: 'flex', gap: '4px' }}>
+        {Array.from({ length: goal }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              flex: 1,
+              height: '6px',
+              borderRadius: '3px',
+              background: i < filled ? 'var(--accent-cyan)' : 'var(--border-subtle)',
+              transition: 'background 0.2s ease',
+            }}
+          />
+        ))}
       </div>
-    </div>
-  )
-}
-
-// ── Macro chip ───────────────────────────────────────────────────────────────
-
-function MacroChip({
-  label, value, unit, color,
-}: {
-  label: string; value: number; unit?: string; color: string
-}) {
-  return (
-    <div style={{
-      display: 'flex', flexDirection: 'column', alignItems: 'center',
-      padding: '5px 10px',
-      background: 'var(--surface-elevated)',
-      border: '1px solid var(--border-subtle)',
-      borderRadius: '6px',
-      minWidth: '56px',
-    }}>
-      <span style={{
-        fontFamily: 'Cormorant Garamond, Georgia, serif',
-        fontSize: '1rem', fontWeight: 500,
-        color,
-        lineHeight: 1.1,
-      }}>
-        {value}{unit ?? ''}
-      </span>
-      <span style={{
-        fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
-        color: 'var(--text-tertiary)', letterSpacing: '0.08em',
-        textTransform: 'uppercase', marginTop: '2px',
-      }}>
-        {label}
-      </span>
     </div>
   )
 }
@@ -119,7 +131,7 @@ export default async function NutritionPage() {
     getNutritionByDate(uid),
   ])
 
-  const accent = 'var(--accent-grass)'
+  const accent = '#B8A83A'
 
   return (
     <div style={{ maxWidth: '1100px' }}>
@@ -147,8 +159,8 @@ export default async function NutritionPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div style={{
             width: '44px', height: '44px',
-            background: 'rgba(138,170,90,0.1)',
-            border: '1px solid rgba(138,170,90,0.22)',
+            background: 'rgba(184,168,58,0.1)',
+            border: '1px solid rgba(184,168,58,0.22)',
             borderRadius: '10px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
@@ -185,8 +197,8 @@ export default async function NutritionPage() {
         <KpiCard
           label="Avg Daily Calories"
           value={`${stats.avgDailyCalories}`}
-          accent="var(--accent-coral)"
-          sub={<span style={{ color: 'var(--text-tertiary)' }}>daily avg</span>}
+          accent={accent}
+          sub={<span style={{ color: 'var(--text-tertiary)' }}>kcal / day</span>}
         />
         <KpiCard
           label="Avg Protein"
@@ -195,16 +207,18 @@ export default async function NutritionPage() {
           sub={<span style={{ color: 'var(--text-tertiary)' }}>per day</span>}
         />
         <KpiCard
-          label="Avg Carbs"
-          value={`${stats.avgDailyCarbs}g`}
+          label="Avg Water"
+          value={`${stats.avgDailyWater}`}
           accent="var(--accent-cyan)"
-          sub={<span style={{ color: 'var(--text-tertiary)' }}>per day</span>}
+          sub={<span style={{ color: 'var(--text-tertiary)' }}>glasses / day</span>}
         />
         <KpiCard
-          label="Avg Fat"
-          value={`${stats.avgDailyFat}g`}
+          label="Days Logged"
+          value={`${stats.daysTracked}`}
           accent="var(--accent-amber)"
-          sub={<span style={{ color: 'var(--text-tertiary)' }}>per day</span>}
+          sub={<span style={{ color: 'var(--text-tertiary)' }}>
+            {stats.totalMealsLogged} meals total
+          </span>}
         />
       </div>
 
@@ -226,7 +240,7 @@ export default async function NutritionPage() {
             color: 'var(--text-tertiary)',
             letterSpacing: '0.06em',
           }}>
-            {stats.daysTracked} day{stats.daysTracked !== 1 ? 's' : ''} tracked · {stats.totalMealsLogged} meals
+            {stats.daysTracked} day{stats.daysTracked !== 1 ? 's' : ''} tracked
           </span>
         )}
       </div>
@@ -245,19 +259,19 @@ export default async function NutritionPage() {
             No nutrition logged yet
           </p>
           <p style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--text-tertiary)', fontSize: '0.8125rem' }}>
-            Start with a Brain Dump — mention meals, macros, or water intake
+            Use Brain Dump to log meals, macros, or water intake
           </p>
         </div>
       ) : (
         /* ── Day Cards ───────────────────────────────────────────────────── */
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {days.map(day => (
             <div key={day.date} className="nutrition-day-card">
 
               {/* Date row */}
               <div style={{
                 display: 'flex', alignItems: 'baseline',
-                justifyContent: 'space-between', marginBottom: '10px',
+                justifyContent: 'space-between', marginBottom: '12px',
               }}>
                 <span style={{
                   fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem',
@@ -273,25 +287,98 @@ export default async function NutritionPage() {
                 </span>
               </div>
 
-              {/* Macro chips */}
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                <MacroChip label="Cal"     value={day.totalCalories}            color="var(--accent-coral)" />
-                <MacroChip label="Protein" value={Math.round(day.totalProtein)} unit="g" color="var(--accent-teal)" />
-                <MacroChip label="Carbs"   value={Math.round(day.totalCarbs)}   unit="g" color="var(--accent-cyan)" />
-                <MacroChip label="Fat"     value={Math.round(day.totalFat)}     unit="g" color="var(--accent-amber)" />
+              {/* Meal breakdown */}
+              {day.meals.length > 0 && (
+                <div style={{
+                  display: 'flex', flexDirection: 'column',
+                  marginBottom: '12px',
+                }}>
+                  {day.meals.map((meal, i) => (
+                    <div key={i} style={{
+                      display: 'flex', alignItems: 'baseline',
+                      justifyContent: 'space-between',
+                      padding: '4px 0',
+                      borderTop: i === 0 ? 'none' : '1px solid var(--border-subtle)',
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                        {meal.meal_type && (
+                          <span style={{
+                            fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+                            color: 'var(--text-tertiary)', letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                          }}>
+                            {capitalize(meal.meal_type)}
+                          </span>
+                        )}
+                        <span style={{
+                          fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem',
+                          color: 'var(--text-secondary)',
+                        }}>
+                          {meal.meal_name}
+                        </span>
+                      </div>
+                      <span style={{
+                        fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+                        color: 'var(--text-tertiary)', letterSpacing: '0.03em',
+                      }}>
+                        {meal.calories > 0 ? `${meal.calories} kcal` : ''}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Macro progress bars */}
+              <div style={{
+                display: 'flex', gap: '10px',
+                padding: '10px 0',
+                borderTop: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid var(--border-subtle)',
+                marginBottom: '2px',
+              }}>
+                <MacroBar
+                  label="Protein"
+                  value={day.totalProtein}
+                  goal={MACRO_GOALS.protein}
+                  color="var(--accent-teal)"
+                />
+                <MacroBar
+                  label="Carbs"
+                  value={day.totalCarbs}
+                  goal={MACRO_GOALS.carbs}
+                  color="var(--accent-cyan)"
+                />
+                <MacroBar
+                  label="Fat"
+                  value={day.totalFat}
+                  goal={MACRO_GOALS.fat}
+                  color="var(--accent-amber)"
+                />
               </div>
 
-              {/* Meal count */}
-              <p style={{
-                fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
-                color: 'var(--text-tertiary)', letterSpacing: '0.04em',
-                marginTop: '8px',
+              {/* Total calories */}
+              <div style={{
+                display: 'flex', justifyContent: 'flex-end', marginTop: '6px',
               }}>
-                {day.mealCount} meal{day.mealCount !== 1 ? 's' : ''} logged
-              </p>
+                <span style={{
+                  fontFamily: 'Cormorant Garamond, Georgia, serif',
+                  fontSize: '1.0625rem', fontWeight: 500,
+                  color: accent,
+                  letterSpacing: '0.02em',
+                }}>
+                  {day.totalCalories.toLocaleString()}
+                  <span style={{
+                    fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+                    color: 'var(--text-tertiary)', letterSpacing: '0.06em',
+                    marginLeft: '4px', fontWeight: 400,
+                  }}>
+                    kcal
+                  </span>
+                </span>
+              </div>
 
-              {/* Water bar */}
-              <WaterBar glasses={day.waterGlasses} />
+              {/* Water tracker */}
+              <WaterTracker glasses={day.waterGlasses} />
             </div>
           ))}
         </div>
@@ -309,13 +396,13 @@ export default async function NutritionPage() {
             var(--surface);
           border: 1px solid var(--border-subtle);
           border-radius: 10px;
-          padding: 12px 14px;
+          padding: 14px 16px;
           box-shadow: var(--shadow-card);
           transition: transform 0.2s var(--spring), border-color 0.15s ease;
         }
         .nutrition-day-card:hover {
           transform: translateY(-1px);
-          border-color: rgba(138,170,90,0.3);
+          border-color: rgba(184,168,58,0.3);
         }
         @media (max-width: 640px) {
           .nutrition-kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
