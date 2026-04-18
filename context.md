@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** EOD Sign-off complete (Phases A + B + C)
+**Phase:** UI polish session complete (6 steps)
 **Next:** Nutrition Flow OR Reading Flow
-**Last commit:** 402f7be
+**Last commit:** a619c11
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -35,6 +35,7 @@
 | EOD Phase A | eod_reviews table · DB migration · data layer (lib/supabase/eod.ts) · API routes (app/api/eod/) | ae8790c |
 | EOD Phase B | Slide-in panel (EodPanel) · unsigned days list · EodPanelController | adc07bf |
 | EOD Phase C | Full day review screen (EodDayReview) · entry list · prompts · reflection · recurring tasks · memory notes | 402f7be |
+| UI polish | CSS var cleanup (11 hex → tokens in page.tsx) · body font 14→15px · Framer Motion page entrance + stagger (FlowsGrid, KpiStrip) · mobile sidebar AnimatePresence slide · KPI count-up useSpring · quick-glance 19s fix (relational select, single client, dead user_settings query removed) | a619c11 |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -48,8 +49,10 @@
 - DoodleBackground deferred to Phase 10
 - Streak rule: calendar days (midnight reset) — RESOLVED
 - updateStreak() called in saveBrainDump.ts after every confirmed save
-- Quick Glance data via /api/dashboard/quick-glance (server query, client fetch)
+- Quick Glance data via /api/dashboard/quick-glance (server query, client fetch) — inlined into route, single createClient(), relational select for workout+sets, no user_settings query (table doesn't exist; user_preferences has no monthly_budget)
 - firstName logic: first_name metadata → full_name first word → email prefix, capitalize
+- Framer Motion: pageVariants + itemVariants in lib/motion.ts · PageEntranceWrapper wraps dashboard · FlowsGrid client component with containerVariants stagger · KpiStrip scroll container + cards use motion stagger · CountUp component uses useMotionValue+useSpring
+- Mobile sidebar: AnimatePresence with motion.aside x:-240→0 + motion.div overlay opacity, spring from lib/motion.ts
 - BrainDumpConfirm is a self-contained position:fixed overlay (z-index 300) — breaks free of BrainDumpModal's 520px panel; BrainDumpModal early-returns confirm view
 - Question kinds: 'single' | 'exercise' | 'nutrition' | 'suggestion' — each rendered by its own isolated component (avoids hooks-in-loop)
 - user_preferences table now has: weight_unit, distance_unit, calorie_goal, protein_goal, height_cm, weight_kg, age, gender
