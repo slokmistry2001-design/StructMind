@@ -187,6 +187,16 @@ export async function getCurrentBook(userId: string): Promise<CurrentBook | null
 
 export type FlowStreakMap = Record<string, number>
 
+export async function getPinnedNote(userId: string): Promise<string | null> {
+  const supabase = await createClient()
+  const { data } = await supabase
+    .from('pinned_notes')
+    .select('text')
+    .eq('user_id', userId)
+    .single()
+  return data?.text ?? null
+}
+
 export async function getFlowStreaks(userId: string): Promise<FlowStreakMap> {
   const supabase = await createClient()
   const { data } = await supabase

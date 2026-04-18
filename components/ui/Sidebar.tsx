@@ -12,6 +12,7 @@ import {
   IconSignOut, IconMenu, IconClose, IconChevronDown, IconChevronRight,
   IconHealth, IconSports, IconNutrition, IconReading,
   IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
+  IconHelp,
 } from './Icons'
 
 // Unique accent color per flow — no repeats
@@ -178,6 +179,17 @@ export default function Sidebar({ user }: { user: User }) {
         {/* Divider + bottom */}
         <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '6px 10px 8px' }} />
         <div style={{ padding: '0 2px' }}>
+
+          {/* How to Use */}
+          <Link
+            href="/how-to-use"
+            className={`nav-item${pathname === '/how-to-use' ? ' active' : ''}`}
+            onClick={() => setMobileOpen(false)}
+            style={{ textDecoration: 'none' }}
+          >
+            <IconHelp size={13} color="currentColor" />
+            <span>How to Use</span>
+          </Link>
 
           {/* Settings link */}
           <button className="nav-item" style={{ border: 'none' }}>

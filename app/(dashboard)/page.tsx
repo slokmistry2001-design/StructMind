@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import {
-  getTodayEntryCount, getGlobalStreak, getFlowStreaks,
+  getTodayEntryCount, getGlobalStreak, getFlowStreaks, getPinnedNote,
 } from '@/lib/supabase/dashboard'
 import KpiStrip from '@/components/dashboard/KpiStrip'
 import QuickGlance from '@/components/dashboard/QuickGlance'
@@ -29,10 +29,11 @@ export default async function DashboardPage() {
     || 'there'
   const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1).toLowerCase()
 
-  const [todayCount, streak, flowStreaks] = await Promise.all([
+  const [todayCount, streak, flowStreaks, pinnedNote] = await Promise.all([
     getTodayEntryCount(uid),
     getGlobalStreak(uid),
     getFlowStreaks(uid),
+    getPinnedNote(uid),
   ])
 
   const milestonesHit = STREAK_MILESTONES.filter(m => streak.current >= m)
@@ -76,7 +77,9 @@ export default async function DashboardPage() {
               height: '100%',
               minHeight: '195px',
               background: 'var(--surface)',
-              border: '1px solid var(--border-subtle)',
+              border: pinnedNote
+                ? '1px solid var(--border-emphasis)'
+                : '1px solid var(--border-subtle)',
               borderRadius: '8px',
               padding: '14px',
               display: 'flex',
@@ -85,31 +88,43 @@ export default async function DashboardPage() {
             }}>
               <span style={{
                 fontFamily: 'DM Mono, monospace',
-                fontSize: '0.625rem',
+                fontSize: '0.5625rem',
                 fontWeight: 600,
-                color: 'var(--text-tertiary)',
+                color: 'var(--accent-amber)',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                marginBottom: '8px',
+                marginBottom: '10px',
                 flexShrink: 0,
               }}>Focus Note</span>
               <div style={{
                 flex: 1,
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                alignItems: pinnedNote ? 'flex-start' : 'center',
+                justifyContent: pinnedNote ? 'flex-start' : 'center',
               }}>
-                <p style={{
-                  fontFamily: 'DM Sans, sans-serif',
-                  fontSize: '12px',
-                  fontStyle: 'italic',
-                  color: 'var(--text-tertiary)',
-                  textAlign: 'center',
-                  lineHeight: 1.5,
-                  maxWidth: '140px',
-                }}>
-                  Nothing pinned yet — add a focus note via Brain Dump
-                </p>
+                {pinnedNote ? (
+                  <p style={{
+                    fontFamily: 'DM Sans, sans-serif',
+                    fontSize: '0.8125rem',
+                    color: 'var(--text-primary)',
+                    lineHeight: 1.6,
+                    whiteSpace: 'pre-wrap',
+                  }}>
+                    {pinnedNote}
+                  </p>
+                ) : (
+                  <p style={{
+                    fontFamily: 'DM Sans, sans-serif',
+                    fontSize: '0.75rem',
+                    fontStyle: 'italic',
+                    color: 'var(--text-tertiary)',
+                    textAlign: 'center',
+                    lineHeight: 1.5,
+                    maxWidth: '140px',
+                  }}>
+                    Nothing pinned — say &ldquo;note to self: …&rdquo; in Brain Dump
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -139,10 +154,36 @@ export default async function DashboardPage() {
             {
               label: 'Pinned Note',
               content: (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '268px' }}>
-                  <p style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.75rem', color: 'var(--text-tertiary)', letterSpacing: '0.06em', opacity: 0.4 }}>
-                    coming soon
-                  </p>
+                <div style={{
+                  minHeight: '268px', padding: '16px 18px',
+                  display: 'flex', flexDirection: 'column',
+                }}>
+                  <span style={{
+                    fontFamily: 'DM Mono, monospace', fontSize: '0.5625rem',
+                    color: 'var(--accent-amber)', letterSpacing: '0.12em',
+                    textTransform: 'uppercase', marginBottom: '12px',
+                  }}>
+                    Focus Note
+                  </span>
+                  {pinnedNote ? (
+                    <p style={{
+                      fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem',
+                      color: 'var(--text-primary)', lineHeight: 1.65,
+                      whiteSpace: 'pre-wrap',
+                    }}>
+                      {pinnedNote}
+                    </p>
+                  ) : (
+                    <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <p style={{
+                        fontFamily: 'DM Sans, sans-serif', fontSize: '0.8125rem',
+                        fontStyle: 'italic', color: 'var(--text-tertiary)',
+                        textAlign: 'center', lineHeight: 1.5, maxWidth: '200px',
+                      }}>
+                        Nothing pinned — say &ldquo;note to self: …&rdquo; in Brain Dump
+                      </p>
+                    </div>
+                  )}
                 </div>
               ),
             },
