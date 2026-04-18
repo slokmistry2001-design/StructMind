@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { itemVariants } from '@/lib/motion'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -169,6 +169,16 @@ function DotRow({ dots, color }: { dots: boolean[]; color: string }) {
   )
 }
 
+// ── Count-up ──────────────────────────────────────────────────────────────────
+
+function CountUp({ to, prefix = '' }: { to: number; prefix?: string }) {
+  const mv = useMotionValue(0)
+  const sv = useSpring(mv, { stiffness: 300, damping: 20 })
+  const display = useTransform(sv, v => `${prefix}${Math.round(v)}`)
+  useEffect(() => { mv.set(to) }, [to, mv])
+  return <motion.span>{display}</motion.span>
+}
+
 // ── Skeleton card ─────────────────────────────────────────────────────────────
 
 function SkeletonCard() {
@@ -201,7 +211,7 @@ function KpiStripCard({
   label, value, valueSuffix, accent, secondary, extra, chart,
 }: {
   label: string
-  value: string
+  value: React.ReactNode
   valueSuffix?: React.ReactNode   // e.g. letter grade beside number
   accent: string
   secondary: React.ReactNode
@@ -404,7 +414,7 @@ export default function KpiStrip() {
             {/* ── Card 1 — Streak ──────────────────────────────────────────── */}
             <KpiStripCard
               label="Streak"
-              value={`${data.streak.current}`}
+              value={<CountUp to={data.streak.current} />}
               accent="var(--accent-amber)"
               secondary={
                 <span style={chipStyle}>
@@ -418,7 +428,7 @@ export default function KpiStrip() {
             {/* ── Card 2 — This Week ───────────────────────────────────────── */}
             <KpiStripCard
               label="This Week"
-              value={`${data.weekly.thisWeek}`}
+              value={<CountUp to={data.weekly.thisWeek} />}
               accent="var(--accent-teal)"
               secondary={
                 <span style={chipStyle}>
@@ -437,7 +447,7 @@ export default function KpiStrip() {
             {/* ── Card 3 — Brain Dumps ─────────────────────────────────────── */}
             <KpiStripCard
               label="Brain Dumps"
-              value={`${data.brainDumps.allTime}`}
+              value={<CountUp to={data.brainDumps.allTime} />}
               accent="var(--accent-coral)"
               secondary={
                 <span style={chipStyle}>
@@ -464,7 +474,7 @@ export default function KpiStrip() {
             {/* ── Card 4 — Tasks ───────────────────────────────────────────── */}
             <KpiStripCard
               label="Tasks"
-              value={`${data.tasks.completedThisWeek}`}
+              value={<CountUp to={data.tasks.completedThisWeek} />}
               accent="var(--accent-grass)"
               secondary={
                 <span style={chipStyle}>
@@ -492,7 +502,7 @@ export default function KpiStrip() {
             {/* ── Card 5 — Consistency ─────────────────────────────────────── */}
             <KpiStripCard
               label="Consistency"
-              value={`${data.consistency.score}`}
+              value={<CountUp to={data.consistency.score} />}
               valueSuffix={
                 <span style={{
                   fontFamily: 'DM Mono, monospace',
@@ -526,7 +536,7 @@ export default function KpiStrip() {
             {/* ── Card 6 — Money ───────────────────────────────────────────── */}
             <KpiStripCard
               label="Money This Month"
-              value={`$${data.money.thisMonth.toFixed(0)}`}
+              value={<CountUp to={data.money.thisMonth} prefix="$" />}
               accent="var(--accent-amber)"
               secondary={
                 <span style={chipStyle}>
