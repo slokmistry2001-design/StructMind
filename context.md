@@ -3,7 +3,7 @@
 
 ## CURRENT STATE
 **Phase:** UI polish session complete (6 steps)
-**Next:** Music Flow OR Money Flow OR Projects Flow
+**Next:** Music Flow OR Money Flow OR Vercel deploy
 **Last commit:** a619c11
 **Status:** localhost:3000 · build passes · 0 TS errors
 
@@ -40,6 +40,7 @@
 | Reading Flow | lib/supabase/reading.ts: Book/CurrentBook/ReadingStats types; getReadingStats/getBooks/getCurrentBook · page.tsx: KPI (finished/reading/want-to-read/avg days); current book spotlight card + progress bar; book list grouped by status with genre tags, dates, notes, star ratings · accent #8AAA5A | 6b3b5fb |
 | Sports Flow | lib/supabase/sports.ts: SPORT_KEYWORDS + isSportType filter on workout_logs; getSportsStats/getSportsSessions/getSportBreakdown · page.tsx: KPI (this week/most played/streak/total); recent sessions cards; horizontal sport breakdown bars · accent #C4753A | 7b645fe |
 | Work Flow | lib/supabase/work.ts: WorkLog/WorkStats; getWorkStats (logs/wins this week, open blockers, last date, wins streak); getWorkLogs · page.tsx: KPI row; log cards with color-coded left-bar sections (green wins / coral blockers / muted notes); wins streak segmented bar · accent #3A5F8A | e7bcba6 |
+| Beta prep | Focus Note wired to pinned_notes (getPinnedNote, desktop widget + mobile deck) · How to Use page (Brain Dump steps, EOD steps, all 10 flows with trigger chips + examples, Quick Tips table) · flow/loading.tsx shimmer skeleton · IconHelp + Sidebar "How to Use" link | f591d55 |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
