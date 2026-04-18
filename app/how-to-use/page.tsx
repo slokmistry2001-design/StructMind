@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
-import TabNav, { TABS, type TabKey } from '@/components/how-to-use/TabNav'
+import TabNav from '@/components/how-to-use/TabNav'
+import { TABS, type TabKey } from '@/components/how-to-use/tabs'
 import StartHere     from '@/components/how-to-use/sections/StartHere'
 import BrainDump     from '@/components/how-to-use/sections/BrainDump'
 import Dashboard     from '@/components/how-to-use/sections/Dashboard'
