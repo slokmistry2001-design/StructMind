@@ -1,12 +1,12 @@
 # Graph Report - .  (2026-04-18)
 
 ## Corpus Check
-- 82 files · ~54,441 words
+- 89 files · ~62,442 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 330 nodes · 395 edges · 60 communities detected
-- Extraction: 80% EXTRACTED · 20% INFERRED · 0% AMBIGUOUS · INFERRED: 80 edges (avg confidence: 0.8)
+- 357 nodes · 440 edges · 63 communities detected
+- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 93 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -70,30 +70,33 @@
 - [[_COMMUNITY_Community 57|Community 57]]
 - [[_COMMUNITY_Community 58|Community 58]]
 - [[_COMMUNITY_Community 59|Community 59]]
+- [[_COMMUNITY_Community 60|Community 60]]
+- [[_COMMUNITY_Community 61|Community 61]]
+- [[_COMMUNITY_Community 62|Community 62]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `createClient()` - 49 edges
-2. `GET()` - 33 edges
-3. `POST()` - 13 edges
-4. `base()` - 13 edges
+1. `createClient()` - 58 edges
+2. `GET()` - 35 edges
+3. `base()` - 14 edges
+4. `POST()` - 13 edges
 5. `10 Flows System` - 13 edges
 6. `Design System` - 11 edges
 7. `StructMind App` - 10 edges
 8. `DB Schema` - 9 edges
-9. `flash()` - 6 edges
-10. `Brain Dump Feature` - 6 edges
+9. `set()` - 6 edges
+10. `flash()` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `handleLogout()` --calls--> `createClient()`  [INFERRED]
+  components/ui/Sidebar.tsx → lib/supabase/server.ts
 - `loadCtx()` --calls--> `createClient()`  [INFERRED]
   components/brain-dump/BrainDumpConfirm.tsx → lib/supabase/server.ts
 - `saveBodyStats()` --calls--> `createClient()`  [INFERRED]
   components/brain-dump/BrainDumpConfirm.tsx → lib/supabase/server.ts
 - `GET()` --calls--> `createClient()`  [INFERRED]
   app/api/dashboard/kpi/route.ts → lib/supabase/server.ts
-- `GET()` --calls--> `getEodReview()`  [INFERRED]
-  app/api/dashboard/kpi/route.ts → lib/supabase/eod.ts
-- `GET()` --calls--> `getRecurringTasks()`  [INFERRED]
-  app/api/dashboard/kpi/route.ts → lib/supabase/eod.ts
+- `GET()` --calls--> `getCalendarData()`  [INFERRED]
+  app/api/dashboard/kpi/route.ts → lib/supabase/calendar.ts
 
 ## Hyperedges (group relationships)
 - **StructMind Core Tech Stack** — claude_structmind_app, claude_nextjs, claude_supabase, claude_claude_api, claude_vercel, claude_tailwind [EXTRACTED 1.00]
@@ -107,51 +110,51 @@
 
 ### Community 0 - "Community 0"
 Cohesion: 0.06
-Nodes (30): getCalendarData(), getDayEntries(), getWeeklyCalendarData(), addMemoryNote(), addRecurringTask(), daysAgo(), getDayEntries(), getEodReview() (+22 more)
+Nodes (33): daysAgo(), getActiveFlows(), getCurrentBook(), getFlowStreaks(), getGlobalStreak(), getLastWorkout(), getMonthlySpend(), getPinnedNote() (+25 more)
 
 ### Community 1 - "Community 1"
+Cohesion: 0.09
+Nodes (22): addMemoryNote(), addRecurringTask(), daysAgo(), getDayEntries(), getEodReview(), getFlowsLoggedBefore(), getMemoryNotes(), getRecurringTasks() (+14 more)
+
+### Community 2 - "Community 2"
 Cohesion: 0.07
 Nodes (36): 10 Flows System, Academic Flow, Brain Dump Feature, Claude API (claude-sonnet-4-20250514), DB Schema, EOD Sign-off Feature, Health Flow, Money Flow (+28 more)
 
-### Community 2 - "Community 2"
-Cohesion: 0.12
-Nodes (10): currentWeekMonday(), daysAgo(), endOfLastMonth(), GET(), getMondayOfWeek(), isoDate(), PATCH(), POST() (+2 more)
-
 ### Community 3 - "Community 3"
-Cohesion: 0.13
-Nodes (9): acceptSuggestion(), answerExerciseField(), answerNutritionField(), flash(), generateQuestions(), getExerciseWeightRange(), loadCtx(), patchItemRaw() (+1 more)
+Cohesion: 0.09
+Nodes (9): set(), getNutritionByDate(), getNutritionStats(), computeStreak(), getSportBreakdown(), getSportsSessions(), getSportsStats(), isSportType() (+1 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.11
-Nodes (3): set(), getNutritionByDate(), getNutritionStats()
+Cohesion: 0.13
+Nodes (9): acceptSuggestion(), answerExerciseField(), answerNutritionField(), flash(), generateQuestions(), getExerciseWeightRange(), loadCtx(), patchItemRaw() (+1 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.12
 Nodes (19): Design System, Session Protocol, Workflow Rules, Rationale: Typography Change from Inter, Rationale: Linen Texture Added, Rationale: Tactile Interaction Added, Rationale: Coffee Brown Color Change, Decision D11: Typography Stack (+11 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.27
-Nodes (13): base(), IconBell(), IconChart(), IconChevronDown(), IconClose(), IconDashboard(), IconFlame(), IconHealth() (+5 more)
+Cohesion: 0.16
+Nodes (2): formatDate(), formatRelative()
 
 ### Community 7 - "Community 7"
-Cohesion: 0.18
-Nodes (7): addTodo(), completeTodo(), getCompletedArchive(), getCompletedToday(), getTodos(), handleAdd(), load()
+Cohesion: 0.26
+Nodes (14): base(), IconBell(), IconChart(), IconChevronDown(), IconClose(), IconDashboard(), IconFlame(), IconHealth() (+6 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.23
-Nodes (11): daysAgo(), getActiveFlows(), getCurrentBook(), getFlowStreaks(), getGlobalStreak(), getLastWorkout(), getMonthlySpend(), getTodayEntryCount() (+3 more)
-
-### Community 9 - "Community 9"
 Cohesion: 0.2
 Nodes (0): 
 
-### Community 10 - "Community 10"
+### Community 9 - "Community 9"
 Cohesion: 0.33
 Nodes (5): cleanText(), handleMicToggle(), handleStopRecording(), sendToWhisper(), startRecording()
 
-### Community 11 - "Community 11"
+### Community 10 - "Community 10"
 Cohesion: 0.33
-Nodes (2): formatDate(), formatRelative()
+Nodes (3): getCalendarData(), getDayEntries(), getWeeklyCalendarData()
+
+### Community 11 - "Community 11"
+Cohesion: 0.47
+Nodes (4): computeWinsStreak(), getWorkLogs(), getWorkStats(), startOfWeek()
 
 ### Community 12 - "Community 12"
 Cohesion: 0.5
@@ -175,7 +178,7 @@ Nodes (0):
 
 ### Community 17 - "Community 17"
 Cohesion: 0.67
-Nodes (0): 
+Nodes (3): getHealthStats(), getWorkoutEntries(), startOfMonth()
 
 ### Community 18 - "Community 18"
 Cohesion: 0.67
@@ -183,7 +186,7 @@ Nodes (0):
 
 ### Community 19 - "Community 19"
 Cohesion: 0.67
-Nodes (0): 
+Nodes (1): handleLogout()
 
 ### Community 20 - "Community 20"
 Cohesion: 0.67
@@ -194,11 +197,11 @@ Cohesion: 0.67
 Nodes (0): 
 
 ### Community 22 - "Community 22"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 23 - "Community 23"
-Cohesion: 1.0
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 24 - "Community 24"
@@ -323,46 +326,54 @@ Nodes (0):
 
 ### Community 54 - "Community 54"
 Cohesion: 1.0
-Nodes (1): User Preferences Table
+Nodes (0): 
 
 ### Community 55 - "Community 55"
 Cohesion: 1.0
-Nodes (1): Decision D3: Background System
+Nodes (0): 
 
 ### Community 56 - "Community 56"
 Cohesion: 1.0
-Nodes (1): Decision T5: Brain Dump Parser Returns JSON Only
+Nodes (0): 
 
 ### Community 57 - "Community 57"
 Cohesion: 1.0
-Nodes (1): Decision T7: Never Drop Columns Without Asking
+Nodes (1): User Preferences Table
 
 ### Community 58 - "Community 58"
 Cohesion: 1.0
-Nodes (1): Open Decision O2: Streak Calculation
+Nodes (1): Decision D3: Background System
 
 ### Community 59 - "Community 59"
+Cohesion: 1.0
+Nodes (1): Decision T5: Brain Dump Parser Returns JSON Only
+
+### Community 60 - "Community 60"
+Cohesion: 1.0
+Nodes (1): Decision T7: Never Drop Columns Without Asking
+
+### Community 61 - "Community 61"
+Cohesion: 1.0
+Nodes (1): Open Decision O2: Streak Calculation
+
+### Community 62 - "Community 62"
 Cohesion: 1.0
 Nodes (1): Linear Design Reference
 
 ## Knowledge Gaps
 - **31 isolated node(s):** `Music Flow`, `Sports Flow`, `Next.js 14 App Router`, `Vercel`, `Tailwind CSS v4` (+26 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 22`** (2 nodes): `flattenParsed()`, `brainDump.ts`
+- **Thin community `Community 24`** (2 nodes): `flattenParsed()`, `brainDump.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 23`** (2 nodes): `layout.tsx`, `RootLayout()`
+- **Thin community `Community 25`** (2 nodes): `layout.tsx`, `RootLayout()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 24`** (2 nodes): `page.tsx`, `ReadingPage()`
+- **Thin community `Community 26`** (2 nodes): `page.tsx`, `SectionLabel()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 25`** (2 nodes): `page.tsx`, `MusicPage()`
+- **Thin community `Community 27`** (2 nodes): `page.tsx`, `MusicPage()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 26`** (2 nodes): `page.tsx`, `ProjectsPage()`
+- **Thin community `Community 28`** (2 nodes): `page.tsx`, `ProjectsPage()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 27`** (2 nodes): `page.tsx`, `AcademicPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 28`** (2 nodes): `page.tsx`, `SportsPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 29`** (2 nodes): `page.tsx`, `WorkPage()`
+- **Thin community `Community 29`** (2 nodes): `page.tsx`, `AcademicPage()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 30`** (2 nodes): `page.tsx`, `MoneyPage()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -402,42 +413,48 @@ Nodes (1): Linear Design Reference
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 48`** (1 nodes): `page.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 49`** (1 nodes): `DoodleBackground.tsx`
+- **Thin community `Community 49`** (1 nodes): `loading.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 50`** (1 nodes): `FlowPage.tsx`
+- **Thin community `Community 50`** (1 nodes): `DoodleBackground.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 51`** (1 nodes): `KpiCard.tsx`
+- **Thin community `Community 51`** (1 nodes): `FlowPage.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 52`** (1 nodes): `motion.ts`
+- **Thin community `Community 52`** (1 nodes): `KpiCard.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 53`** (1 nodes): `brainDumpParser.ts`
+- **Thin community `Community 53`** (1 nodes): `PageEntranceWrapper.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 54`** (1 nodes): `User Preferences Table`
+- **Thin community `Community 54`** (1 nodes): `FlowsGrid.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 55`** (1 nodes): `Decision D3: Background System`
+- **Thin community `Community 55`** (1 nodes): `motion.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 56`** (1 nodes): `Decision T5: Brain Dump Parser Returns JSON Only`
+- **Thin community `Community 56`** (1 nodes): `brainDumpParser.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 57`** (1 nodes): `Decision T7: Never Drop Columns Without Asking`
+- **Thin community `Community 57`** (1 nodes): `User Preferences Table`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 58`** (1 nodes): `Open Decision O2: Streak Calculation`
+- **Thin community `Community 58`** (1 nodes): `Decision D3: Background System`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 59`** (1 nodes): `Linear Design Reference`
+- **Thin community `Community 59`** (1 nodes): `Decision T5: Brain Dump Parser Returns JSON Only`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 60`** (1 nodes): `Decision T7: Never Drop Columns Without Asking`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 61`** (1 nodes): `Open Decision O2: Streak Calculation`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 62`** (1 nodes): `Linear Design Reference`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `createClient()` connect `Community 0` to `Community 2`, `Community 3`, `Community 4`, `Community 7`, `Community 8`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
-- **Why does `GET()` connect `Community 2` to `Community 0`, `Community 8`, `Community 3`, `Community 4`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **Why does `set()` connect `Community 4` to `Community 3`?**
+- **Why does `createClient()` connect `Community 0` to `Community 1`, `Community 3`, `Community 4`, `Community 10`, `Community 11`, `Community 17`, `Community 19`?**
+  _High betweenness centrality (0.142) - this node is a cross-community bridge._
+- **Why does `GET()` connect `Community 1` to `Community 0`, `Community 10`, `Community 3`, `Community 4`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `set()` connect `Community 3` to `Community 4`?**
   _High betweenness centrality (0.037) - this node is a cross-community bridge._
-- **Are the 48 inferred relationships involving `createClient()` (e.g. with `GET()` and `POST()`) actually correct?**
-  _`createClient()` has 48 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 16 inferred relationships involving `GET()` (e.g. with `createClient()` and `getEodReview()`) actually correct?**
-  _`GET()` has 16 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 57 inferred relationships involving `createClient()` (e.g. with `GET()` and `POST()`) actually correct?**
+  _`createClient()` has 57 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 18 inferred relationships involving `GET()` (e.g. with `createClient()` and `getEodReview()`) actually correct?**
+  _`GET()` has 18 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 5 inferred relationships involving `POST()` (e.g. with `createClient()` and `saveEodReview()`) actually correct?**
   _`POST()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Music Flow`, `Sports Flow`, `Next.js 14 App Router` to the rest of the system?**
