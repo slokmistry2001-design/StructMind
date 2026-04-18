@@ -53,6 +53,7 @@
     --radius-pill: 20px;
     --padding-card: 12px;
     --padding-mobile: 20px;
+    --mobile-topbar-height: 52px;
     --padding-desktop: 28px;
     --gap-cards: 8px;
     --gap-elements: 6px;
@@ -83,7 +84,7 @@
     color: var(--text-primary);
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
@@ -575,6 +576,13 @@
 
 body { overflow-x: hidden; }
 .main-inner { overflow-x: hidden; min-width: 0; }
+
+@media (max-width: 768px) {
+  .full-screen-overlay {
+    top: var(--mobile-topbar-height) !important;
+    height: calc(100vh - var(--mobile-topbar-height)) !important;
+  }
+}
 
 @media (max-width: 1023px) {
   .top-section {
