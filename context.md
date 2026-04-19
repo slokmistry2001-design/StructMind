@@ -56,7 +56,7 @@
 - DoodleBackground deferred to Phase 10
 - Streak rule: calendar days (midnight reset) — RESOLVED
 - updateStreak() called in saveBrainDump.ts after every confirmed save
-- Quick Glance data via /api/dashboard/quick-glance (server query, client fetch) — inlined into route, single createClient(), relational select for workout+sets, no user_settings query (table doesn't exist; user_preferences has no monthly_budget)
+- Quick Glance data via lib/supabase/quickGlance.ts → getQuickGlanceData(uid) called in dashboard page.tsx Promise.all — server component, prop-driven, no client fetch. API route /api/dashboard/quick-glance kept but no longer used by dashboard.
 - firstName logic: first_name metadata → full_name first word → email prefix, capitalize
 - Framer Motion: pageVariants + itemVariants in lib/motion.ts · PageEntranceWrapper wraps dashboard · FlowsGrid client component with containerVariants stagger · KpiStrip scroll container + cards use motion stagger · CountUp component uses useMotionValue+useSpring
 - Mobile sidebar: AnimatePresence with motion.aside x:-240→0 + motion.div overlay opacity, spring from lib/motion.ts
@@ -113,14 +113,12 @@
 ## OPEN DECISIONS
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
-- Monthly budget UX: user_preferences.calorie_goal exists but no UI to set it yet
-- EOD Sign-off: schema needed (eod_reviews table?), feature not yet designed — currently detected via brain_dumps.confirmed_at as proxy
+- Monthly budget UX: user_preferences has no monthly_budget column — budget card always shows "Set a budget in settings"
 - Habits Flow: not in original spec — needs schema + UI design before building
-- Focus Note widget: placeholder only — no live data yet, Brain Dump is the input path
+- How to Use screenshots: ComponentPreview shows placeholder until PNGs dropped into public/how-to-use/
 
 ## NEXT TASK OPTIONS
-- **Nutrition Flow**: `/flow/nutrition/page.tsx` + `lib/supabase/nutrition.ts`
-- **Reading Flow**: `/flow/reading/page.tsx` + `lib/supabase/reading.ts`
-- **EOD Sign-off**: proper eod_reviews table + UI for end-of-day review
-- **Focus Note live data**: wire pinned_note from brain_dumps.parsed_json to the widget
-- **How to Use page**: onboarding / feature guide
+- **Music Flow**: `/flow/music/page.tsx` + `lib/supabase/music.ts` — songs table (name, artist, type, mood, link)
+- **Money Flow**: `/flow/money/page.tsx` + `lib/supabase/money.ts` — expenses table (date, description, amount, category)
+- **Journal Flow**: `/flow/journal/page.tsx` + `lib/supabase/journal.ts` — journal_entries table
+- **Vercel deploy**: set env vars, push, verify build

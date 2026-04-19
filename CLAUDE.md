@@ -79,13 +79,17 @@ pinned_notes:   id, user_id, text, updated_at
 - [x] Dashboard layout restructure (greeting · KPI row · calendar · Quick Glance)
 - [x] Health Flow (/flow/health — stats + entry list)
 - [x] EOD Sign-off (eod_reviews table · unsigned days panel · full day review screen)
-- [ ] Nutrition Flow
-- [ ] Reading Flow
-- [ ] How to Use page
-- [ ] Phase 4 remaining: Music · Money · Journal Flows
-- [ ] Phase 5: People · Academic · Work · Projects Flows
-- [ ] Phase 6: Flow toggle settings
-- [ ] Phase 7: Vercel deploy + PWA + DoodleBackground
+- [x] Nutrition Flow (/flow/nutrition — KPI, meal breakdown, macros, water tracker)
+- [x] Reading Flow (/flow/reading — KPI, current book spotlight, book list by status)
+- [x] Sports Flow (/flow/sports — KPI, sessions, sport breakdown bars)
+- [x] Work Flow (/flow/work — KPI, log cards, wins streak)
+- [x] How to Use page (/how-to-use — standalone fullscreen, 8 tabs, ComponentPreview)
+- [x] Focus Note widget wired to pinned_notes
+- [x] Quick Glance server-side fetch (eliminated 19s post-hydration waterfall)
+- [ ] Music Flow · Money Flow · Journal Flow
+- [ ] People Flow · Academic Flow · Projects Flow
+- [ ] Flow toggle settings (Phase 6)
+- [ ] Vercel deploy + PWA + DoodleBackground (Phase 7)
 
 ## 8. SESSION PROTOCOL
 **Start:** CLAUDE.md → `graphify query` graph first → context.md → relevant skill → state task in one line.
