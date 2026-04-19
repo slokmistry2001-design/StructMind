@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** UI polish session complete (6 steps)
+**Phase:** Quick Glance server-side fix complete
 **Next:** Music Flow OR Money Flow OR Vercel deploy
-**Last commit:** a619c11
+**Last commit:** f8a31c2
 **Status:** localhost:3000 · build passes · 0 TS errors
 
 ## COMPLETED PHASES
@@ -42,6 +42,7 @@
 | Work Flow | lib/supabase/work.ts: WorkLog/WorkStats; getWorkStats (logs/wins this week, open blockers, last date, wins streak); getWorkLogs · page.tsx: KPI row; log cards with color-coded left-bar sections (green wins / coral blockers / muted notes); wins streak segmented bar · accent #3A5F8A | e7bcba6 |
 | Beta prep | Focus Note wired to pinned_notes (getPinnedNote, desktop widget + mobile deck) · How to Use page (Brain Dump steps, EOD steps, all 10 flows with trigger chips + examples, Quick Tips table) · flow/loading.tsx shimmer skeleton · IconHelp + Sidebar "How to Use" link | f591d55 |
 | How to Use rebuild | Fullscreen route app/how-to-use (own layout, no sidebar) · ComponentPreview replaces Screenshot · TabNav (vertical desktop / horizontal mobile) · 8 sections: StartHere, BrainDump, Dashboard, Flows, EodSignoff, SidebarNav, SettingsSection, Tips (accordion FAQ) · Prev/Next nav · screenshots placeholder in public/how-to-use/ | da614a9 |
+| Quick Glance fix | lib/supabase/quickGlance.ts + server-side fetch in page.tsx Promise.all + QuickGlance converted to server component (prop-driven) — eliminates post-hydration 19s waterfall | f8a31c2 |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
