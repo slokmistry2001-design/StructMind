@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import {
   getTodayEntryCount, getGlobalStreak, getFlowStreaks, getPinnedNote,
 } from '@/lib/supabase/dashboard'
+import { getQuickGlanceData } from '@/lib/supabase/quickGlance'
 import KpiStrip from '@/components/dashboard/KpiStrip'
 import QuickGlance from '@/components/dashboard/QuickGlance'
 import BrainDumpBanner from '@/components/dashboard/BrainDumpBanner'
@@ -29,11 +30,12 @@ export default async function DashboardPage() {
     || 'there'
   const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1).toLowerCase()
 
-  const [todayCount, streak, flowStreaks, pinnedNote] = await Promise.all([
+  const [todayCount, streak, flowStreaks, pinnedNote, quickGlance] = await Promise.all([
     getTodayEntryCount(uid),
     getGlobalStreak(uid),
     getFlowStreaks(uid),
     getPinnedNote(uid),
+    getQuickGlanceData(uid),
   ])
 
   const milestonesHit = STREAK_MILESTONES.filter(m => streak.current >= m)
@@ -187,7 +189,7 @@ export default async function DashboardPage() {
                 </div>
               ),
             },
-            { label: 'Quick Glance', content: <QuickGlance /> },
+            { label: 'Quick Glance', content: <QuickGlance data={quickGlance} /> },
           ]}
         />
       </div>
@@ -247,7 +249,7 @@ export default async function DashboardPage() {
 
       {/* ── Quick Glance ────────────────────────────────────────────────────── */}
       <div className="desktop-quick-glance" style={{ marginTop: '32px', marginBottom: '24px' }}>
-        <QuickGlance />
+        <QuickGlance data={quickGlance} />
       </div>
 
       {/* ── All Flows Grid ───────────────────────────────────────────────────── */}
