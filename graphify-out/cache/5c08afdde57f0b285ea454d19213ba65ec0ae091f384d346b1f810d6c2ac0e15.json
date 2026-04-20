@@ -1,1 +1,1 @@
-{"nodes": [{"id": "next_config_mjs", "label": "next.config.mjs", "file_type": "code", "source_file": "next.config.mjs", "source_location": "L1"}], "edges": [], "raw_calls": []}
+{"nodes": [{"id": "next_config_nextconfig", "label": "nextConfig (Next.js config)", "file_type": "code", "source_file": "next.config.mjs", "source_location": "next.config.mjs:2", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

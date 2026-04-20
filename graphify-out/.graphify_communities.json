@@ -1,0 +1,718 @@
+{
+  "0": [
+    "app_auth_login_page_tsx",
+    "app_auth_signup_page_tsx",
+    "app_how_to_use_layout_tsx",
+    "calendar_dayentry",
+    "calendar_fmttime",
+    "calendar_getcalendardata",
+    "calendar_getdayentries",
+    "calendar_getweeklycalendardata",
+    "calendar_todatestr",
+    "calendar_weekdayday",
+    "eod_addmemorynote",
+    "eod_addrecurringtask",
+    "eod_dayentries",
+    "eod_daysago",
+    "eod_eodreview",
+    "eod_getdayentries",
+    "eod_geteodreview",
+    "eod_getflowsloggedbefore",
+    "eod_getmemorynotes",
+    "eod_getrecurringtasks",
+    "eod_getunsigneddays",
+    "eod_isodate",
+    "eod_saveeodreview",
+    "eod_togglerecurringtask",
+    "eod_unsignedday",
+    "flows_live_flows",
+    "health_exerciseset",
+    "health_gethealthstats",
+    "health_getworkoutentries",
+    "health_healthstats",
+    "health_startofmonth",
+    "health_workoutentry",
+    "layout_howtouselayout",
+    "lib_actions_savebraindump_ts",
+    "lib_actions_updatestreak_ts",
+    "lib_supabase_calendar_ts",
+    "lib_supabase_eod_ts",
+    "lib_supabase_health_ts",
+    "lib_supabase_reading_ts",
+    "lib_supabase_server_ts",
+    "page_handlelogin",
+    "page_handlesignup",
+    "reading_book",
+    "reading_currentbook",
+    "reading_getbooks",
+    "reading_getcurrentbook",
+    "reading_getreadingstats",
+    "reading_startofweek",
+    "savebraindump_savebraindump",
+    "server_createclient",
+    "server_createclient_server",
+    "updatestreak_updatestreak",
+    "work_getworklogs",
+    "work_worklog"
+  ],
+  "1": [
+    "anthropic_sdk",
+    "components_activitycalendar",
+    "components_badge",
+    "components_braindumpbanner",
+    "components_braindumpmodal",
+    "components_eodpanelcontroller",
+    "components_flowsgrid",
+    "components_goalswidget",
+    "components_icons",
+    "components_kpicard",
+    "components_pageentrancewrapper",
+    "components_quickglance",
+    "components_sidebar",
+    "components_swipeabledeck",
+    "components_toast",
+    "components_todowidget",
+    "components_weeklystrip",
+    "corrections_route",
+    "dashboard_layout",
+    "dashboard_page",
+    "db_nutrition_logs",
+    "db_people",
+    "db_project_logs",
+    "db_voice_corrections",
+    "estimate_route",
+    "flow_loading",
+    "health_page",
+    "lib_supabase_client",
+    "lib_supabase_dashboard",
+    "lib_supabase_health",
+    "lib_supabase_nutrition",
+    "lib_supabase_quickglance",
+    "lib_supabase_reading",
+    "lib_supabase_server",
+    "lib_supabase_sports",
+    "lib_supabase_work",
+    "login_page",
+    "nutrition_page",
+    "openai_sdk",
+    "reading_page",
+    "signup_page",
+    "sports_page",
+    "transcribe_route",
+    "ui_card",
+    "ui_dashboardshell",
+    "ui_doodlebackground",
+    "ui_topbar",
+    "work_page"
+  ],
+  "2": [
+    "activitycalendar_activitycalendar",
+    "components_dashboard_kpistrip_tsx",
+    "dashboard_daysago",
+    "dashboard_getactiveflows",
+    "dashboard_getcurrentbook",
+    "dashboard_getflowstreaks",
+    "dashboard_getglobalstreak",
+    "dashboard_getlastworkout",
+    "dashboard_getmonthlyspend",
+    "dashboard_getpinnednote",
+    "dashboard_gettodayentrycount",
+    "dashboard_getweeklystats",
+    "dashboard_startofmonth",
+    "dashboard_today",
+    "daymodal_daymodal",
+    "flowsgrid_flows_grid_config",
+    "flowsgrid_flowsgrid",
+    "hooks_usestreak_ts",
+    "kpicard_kpicard",
+    "kpistrip_barsparkline",
+    "kpistrip_comparebar",
+    "kpistrip_countup",
+    "kpistrip_dotrow",
+    "kpistrip_fmt",
+    "kpistrip_horizbar",
+    "kpistrip_kpistrip",
+    "kpistrip_kpistripcard",
+    "kpistrip_linesparkline",
+    "kpistrip_radialring",
+    "kpistrip_semigauge",
+    "lib_supabase_dashboard_ts",
+    "motion_itemvariants",
+    "motion_pagevariants",
+    "motion_spring",
+    "pageentrancewrapper_pageentrancewrapper",
+    "quickglance_glancecard",
+    "quickglance_quickglance",
+    "usestreak_usestreak"
+  ],
+  "3": [
+    "braindumpbanner_braindumpbanner",
+    "braindumpconfirm_acceptsuggestion",
+    "braindumpconfirm_answerexercisefield",
+    "braindumpconfirm_answernutritionfield",
+    "braindumpconfirm_bodystatscard",
+    "braindumpconfirm_braindumpconfirm",
+    "braindumpconfirm_check",
+    "braindumpconfirm_dismisssuggestion",
+    "braindumpconfirm_entryinlinesummary",
+    "braindumpconfirm_entrymissingfields",
+    "braindumpconfirm_exercisecard",
+    "braindumpconfirm_flash",
+    "braindumpconfirm_flow_hex",
+    "braindumpconfirm_generatequestions",
+    "braindumpconfirm_getexerciseweightrange",
+    "braindumpconfirm_handledolater",
+    "braindumpconfirm_isquestiondone",
+    "braindumpconfirm_loadctx",
+    "braindumpconfirm_missingcount",
+    "braindumpconfirm_nutritioncard",
+    "braindumpconfirm_patchitemraw",
+    "braindumpconfirm_pick",
+    "braindumpconfirm_reeditquestion",
+    "braindumpconfirm_savebodystats",
+    "braindumpconfirm_singlequestioncard",
+    "braindumpconfirm_submitcustom",
+    "braindumpconfirm_suggestioncard",
+    "braindumpconfirm_toggle",
+    "braindumpmodal_braindumpmodal",
+    "braindumpskeleton_braindumpskeleton",
+    "components_brain_dump_braindumpconfirm_tsx",
+    "components_brain_dump_braindumpskeleton_tsx"
+  ],
+  "4": [
+    "actions_savebraindump",
+    "actions_updatestreak",
+    "client_createclient_browser",
+    "components_dashboard_goalswidget_tsx",
+    "components_dashboard_todowidget_tsx",
+    "decisions_open_o2_streak_calc",
+    "decisions_open_o3_people_flow",
+    "decisions_p5_brain_dump_core",
+    "decisions_t4_claude_model",
+    "goals_addgoal",
+    "goals_getgoals",
+    "goals_updategoalbest",
+    "goalswidget_dotcolor",
+    "goalswidget_handleadd",
+    "goalswidget_handleclick",
+    "goalswidget_load",
+    "lib_supabase_goals_ts",
+    "lib_supabase_todos_ts",
+    "prompts_brain_dump_model",
+    "prompts_brain_dump_system_prompt",
+    "todos_addtodo",
+    "todos_completetodo",
+    "todos_getcompletedarchive",
+    "todos_getcompletedtoday",
+    "todos_gettodos",
+    "todowidget_duedatelabel",
+    "todowidget_flowcolor",
+    "todowidget_handleadd",
+    "todowidget_handleclick",
+    "todowidget_handlecomplete",
+    "todowidget_load"
+  ],
+  "5": [
+    "anthropic_sdk_client",
+    "app_api_braindump_clean_route",
+    "app_api_braindump_route",
+    "app_api_dashboard_calendar_day_route",
+    "app_api_dashboard_calendar_route",
+    "app_api_dashboard_calendar_week_route",
+    "app_api_dashboard_kpi_route",
+    "app_api_dashboard_quickglance_route",
+    "app_api_eod_entries_route",
+    "app_api_eod_entry_route",
+    "app_api_eod_memory_notes_route",
+    "app_api_eod_recurring_tasks_route",
+    "app_api_eod_route",
+    "app_api_eod_unsigned_route",
+    "app_howtouse_layout_howtouselayout",
+    "app_howtouse_page_howtousepage",
+    "components_howtouse_tabnav",
+    "components_howtouse_tabs",
+    "db_books",
+    "db_brain_dumps",
+    "db_eod_reviews",
+    "db_exercise_sets",
+    "db_expenses",
+    "db_todos",
+    "db_user_preferences",
+    "db_user_streaks",
+    "db_workout_logs",
+    "lib_prompts_braindumpparser",
+    "lib_supabase_calendar_functions",
+    "lib_supabase_eod_functions",
+    "lib_supabase_server_createclient"
+  ],
+  "6": [
+    "components_ui_icons_tsx",
+    "flowpage_flowpage",
+    "flows_flows",
+    "icons_base",
+    "icons_flow_icons",
+    "icons_iconacademic",
+    "icons_iconbell",
+    "icons_iconchart",
+    "icons_iconchevrondown",
+    "icons_iconchevronright",
+    "icons_iconclose",
+    "icons_icondashboard",
+    "icons_iconflame",
+    "icons_iconhealth",
+    "icons_iconhelp",
+    "icons_iconmenu",
+    "icons_iconmoney",
+    "icons_iconmusic",
+    "icons_iconnutrition",
+    "icons_iconpeople",
+    "icons_iconprojects",
+    "icons_iconreading",
+    "icons_iconsettings",
+    "icons_iconsignout",
+    "icons_iconsports",
+    "icons_iconwork",
+    "sidebar_live_flows_nav",
+    "sidebar_sidebar",
+    "sidebar_sidebarcontent"
+  ],
+  "7": [
+    "app_api_brain_dump_clean_route_ts",
+    "app_api_brain_dump_corrections_route_ts",
+    "app_api_brain_dump_estimate_route_ts",
+    "app_api_brain_dump_route_ts",
+    "app_api_dashboard_calendar_day_route_ts",
+    "app_api_dashboard_calendar_route_ts",
+    "app_api_dashboard_calendar_week_route_ts",
+    "app_api_dashboard_kpi_route_ts",
+    "app_api_dashboard_quick_glance_route_ts",
+    "app_api_eod_entries_route_ts",
+    "app_api_eod_entry_route_ts",
+    "app_api_eod_memory_notes_route_ts",
+    "app_api_eod_recurring_tasks_route_ts",
+    "app_api_eod_route_ts",
+    "app_api_eod_unsigned_route_ts",
+    "app_api_transcribe_route_ts",
+    "route_currentweekmonday",
+    "route_daysago",
+    "route_endoflastmonth",
+    "route_get",
+    "route_getmondayofweek",
+    "route_isodate",
+    "route_patch",
+    "route_post",
+    "route_startoflastmonth",
+    "route_startofmonth"
+  ],
+  "8": [
+    "components_eod_eoddayrow_tsx",
+    "eoddayreview_compactentrycard",
+    "eoddayreview_entryeditoverlay",
+    "eoddayreview_eoddayreview",
+    "eoddayreview_flow_color",
+    "eoddayreview_flow_table",
+    "eoddayreview_flowgroup",
+    "eoddayreview_memorynotessection",
+    "eoddayreview_signoffbtn",
+    "eoddayrow_eoddayrow",
+    "eoddayrow_formatdate",
+    "eoddayrow_warnicon",
+    "eodmissingprompts_eodmissingprompts",
+    "eodmissingprompts_prompt_config",
+    "eodrecurringtasks_eodrecurringtask_type",
+    "eodrecurringtasks_eodrecurringtasks",
+    "lib_supabase_middleware_ts",
+    "lib_supabase_middleware_updatesession",
+    "middleware_middleware",
+    "middleware_ts",
+    "middleware_updatesession"
+  ],
+  "9": [
+    "eoddayreview_set",
+    "lib_supabase_nutrition_ts",
+    "lib_supabase_sports_ts",
+    "lib_supabase_work_ts",
+    "nutrition_daygroup_type",
+    "nutrition_getnutritionbydate",
+    "nutrition_getnutritionstats",
+    "nutrition_nutritionstats_type",
+    "sports_computestreak",
+    "sports_getsportbreakdown",
+    "sports_getsportssessions",
+    "sports_getsportsstats",
+    "sports_issporttype",
+    "sports_sport_keywords",
+    "sports_startofweek",
+    "work_computewinsstreak",
+    "work_getworkstats",
+    "work_hascontent",
+    "work_startofweek",
+    "work_workstats"
+  ],
+  "10": [
+    "components_ui_flowpage_tsx",
+    "components_ui_icons",
+    "components_ui_sidebar_tsx",
+    "components_ui_topbar_tsx",
+    "sidebar_handlelogout",
+    "sidebar_toggleflow",
+    "topbar_handleclick",
+    "topbar_handlesignout",
+    "types_braindump_confirmitem",
+    "types_braindump_flattenparsed",
+    "types_braindump_flowconfig",
+    "types_braindump_flowkey",
+    "types_braindump_parseddump",
+    "types_braindump_parsedexercise",
+    "types_braindump_parsedexpense",
+    "types_braindump_parsedmeal",
+    "types_braindump_parsedperson",
+    "types_braindump_parsedsong",
+    "types_braindump_parsedtodoitem"
+  ],
+  "11": [
+    "braindump_braindump",
+    "braindump_stepblock",
+    "componentpreview_componentpreview",
+    "dashboard_dashboard",
+    "dashboard_widgetdoc",
+    "eodpanel_emptystate",
+    "eodpanel_eodpanel",
+    "eodpanel_skeletonrow",
+    "eodpanelcontroller_eodpanelcontroller",
+    "eodreflection_chipinput",
+    "eodreflection_eodreflection",
+    "eodreflection_reflectionstate",
+    "eodsignoff_eodpart",
+    "eodsignoff_eodsignoff",
+    "featurecard_featurecard",
+    "settingssection_settingssection",
+    "sidebarnav_sidebarnav",
+    "starthere_starthere"
+  ],
+  "12": [
+    "components_eod_eoddayreview_tsx",
+    "eoddayreview_backarrow",
+    "eoddayreview_formatfulldate",
+    "eoddayreview_handleaddnote",
+    "eoddayreview_handlereopen",
+    "eoddayreview_handlesave",
+    "eoddayreview_handlesaveedit",
+    "eoddayreview_handlesignoff",
+    "eoddayreview_num",
+    "eoddayreview_ontouchend",
+    "eoddayreview_ontouchstart",
+    "eoddayreview_openedit",
+    "eoddayreview_pencilicon",
+    "eoddayreview_shiftdate",
+    "eoddayreview_str",
+    "eoddayreview_todayiso"
+  ],
+  "13": [
+    "app_dashboard_flow_health_page_tsx",
+    "app_dashboard_flow_nutrition_page_tsx",
+    "app_dashboard_flow_reading_page_tsx",
+    "app_dashboard_flow_sports_page_tsx",
+    "app_dashboard_flow_work_page_tsx",
+    "page_capitalize",
+    "page_formatdate",
+    "page_formatduration",
+    "page_formatexercise",
+    "page_formatlastlogged",
+    "page_formatrelative",
+    "page_formatvolume",
+    "page_iconnutrition",
+    "page_iconsports",
+    "page_iconwork"
+  ],
+  "14": [
+    "activitycalendar_cellstyle",
+    "activitycalendar_daysinmonth",
+    "activitycalendar_firstdayoffset",
+    "activitycalendar_getdatetextcolor",
+    "activitycalendar_handleclick",
+    "activitycalendar_navhoveroff",
+    "activitycalendar_navhoveron",
+    "activitycalendar_nextmonth",
+    "activitycalendar_prevmonth",
+    "components_dashboard_activitycalendar_tsx"
+  ],
+  "15": [
+    "braindumpmodal_cleantext",
+    "braindumpmodal_draw",
+    "braindumpmodal_handlemictoggle",
+    "braindumpmodal_handler",
+    "braindumpmodal_handlestoprecording",
+    "braindumpmodal_handlesubmit",
+    "braindumpmodal_sendtowhisper",
+    "braindumpmodal_startrecording",
+    "components_brain_dump_braindumpmodal_tsx"
+  ],
+  "16": [
+    "badge_badge",
+    "button_button",
+    "components_ui_badge_tsx",
+    "components_ui_button_tsx",
+    "components_ui_toast_tsx",
+    "toast_toast"
+  ],
+  "17": [
+    "academic_page",
+    "components_flowpage",
+    "money_page",
+    "music_page",
+    "people_page",
+    "projects_page"
+  ],
+  "18": [
+    "components_ui_weeklystrip_tsx",
+    "swipeabledeck_deckcard",
+    "swipeabledeck_swipeabledeck",
+    "weeklystrip_formatweekof",
+    "weeklystrip_pillfill",
+    "weeklystrip_weeklystrip"
+  ],
+  "19": [
+    "goalswidget_demo_goals",
+    "goalswidget_goalrow",
+    "goalswidget_goalswidget",
+    "todowidget_demo_todos",
+    "todowidget_todorow",
+    "todowidget_todowidget"
+  ],
+  "20": [
+    "decisions_p4_flows_modular",
+    "decisions_t6_one_table_per_flow",
+    "flows_flow_config",
+    "flows_flowkey",
+    "flows_hidden_flows",
+    "flows_isflowlive"
+  ],
+  "21": [
+    "components_eod_eodpanel_tsx",
+    "eodpanel_e",
+    "eodpanel_fetchunsigned",
+    "eodpanel_handledismissconfirm",
+    "eodpanel_handlesignall"
+  ],
+  "22": [
+    "context_quick_glance_fix",
+    "lib_supabase_quickglance_ts",
+    "quickglance_daysagostr",
+    "quickglance_getquickglancedata",
+    "quickglance_quickglancedata"
+  ],
+  "23": [
+    "context_framer_motion_pattern",
+    "context_next_tasks",
+    "skill_build_feature",
+    "skill_plan_feature",
+    "skill_resume_build"
+  ],
+  "24": [
+    "components_ui_swipeabledeck_tsx",
+    "swipeabledeck_measure",
+    "swipeabledeck_ontouchend",
+    "swipeabledeck_ontouchstart"
+  ],
+  "25": [
+    "components_eod_eodpanelcontroller_tsx",
+    "eodpanelcontroller_closereview",
+    "eodpanelcontroller_navigatereview",
+    "eodpanelcontroller_openreview"
+  ],
+  "26": [
+    "components_eod_eodreflection_tsx",
+    "eodreflection_commit",
+    "eodreflection_set"
+  ],
+  "27": [
+    "components_eod_eodrecurringtasks_tsx",
+    "eodrecurringtasks_handleadd",
+    "eodrecurringtasks_togglecheck"
+  ],
+  "28": [
+    "components_eod_eodmissingprompts_tsx",
+    "eodmissingprompts_dismissall",
+    "eodmissingprompts_handleanswer"
+  ],
+  "29": [
+    "tabnav_tabnav",
+    "tabs_tabkey",
+    "tabs_tabs"
+  ],
+  "30": [
+    "braindump_flattenparsed",
+    "types_braindump_ts"
+  ],
+  "31": [
+    "app_layout_tsx",
+    "layout_rootlayout"
+  ],
+  "32": [
+    "app_how_to_use_page_tsx",
+    "page_getsection"
+  ],
+  "33": [
+    "app_dashboard_flow_music_page_tsx",
+    "page_musicpage"
+  ],
+  "34": [
+    "app_dashboard_flow_projects_page_tsx",
+    "page_projectspage"
+  ],
+  "35": [
+    "app_dashboard_flow_academic_page_tsx",
+    "page_academicpage"
+  ],
+  "36": [
+    "app_dashboard_flow_money_page_tsx",
+    "page_moneypage"
+  ],
+  "37": [
+    "app_dashboard_flow_people_page_tsx",
+    "page_peoplepage"
+  ],
+  "38": [
+    "card_card",
+    "components_ui_card_tsx"
+  ],
+  "39": [
+    "components_ui_dashboardshell_tsx",
+    "dashboardshell_handler"
+  ],
+  "40": [
+    "braindumpbanner_open",
+    "components_dashboard_braindumpbanner_tsx"
+  ],
+  "41": [
+    "components_dashboard_quickglance_tsx",
+    "quickglance_dayslabel"
+  ],
+  "42": [
+    "components_dashboard_daymodal_tsx",
+    "daymodal_handler"
+  ],
+  "43": [
+    "client_createclient",
+    "lib_supabase_client_ts"
+  ],
+  "44": [
+    "config_isflowlive",
+    "lib_flows_config_ts"
+  ],
+  "45": [
+    "next_config_mjs"
+  ],
+  "46": [
+    "next_env_d_ts"
+  ],
+  "47": [
+    "postcss_config_js"
+  ],
+  "48": [
+    "types_css_d_ts"
+  ],
+  "49": [
+    "app_dashboard_layout_tsx"
+  ],
+  "50": [
+    "app_dashboard_page_tsx"
+  ],
+  "51": [
+    "app_dashboard_flow_loading_tsx"
+  ],
+  "52": [
+    "components_ui_doodlebackground_tsx"
+  ],
+  "53": [
+    "components_how_to_use_tabnav_tsx"
+  ],
+  "54": [
+    "components_how_to_use_componentpreview_tsx"
+  ],
+  "55": [
+    "components_how_to_use_tabs_ts"
+  ],
+  "56": [
+    "components_how_to_use_featurecard_tsx"
+  ],
+  "57": [
+    "components_how_to_use_sections_settingssection_tsx"
+  ],
+  "58": [
+    "components_how_to_use_sections_dashboard_tsx"
+  ],
+  "59": [
+    "components_how_to_use_sections_eodsignoff_tsx"
+  ],
+  "60": [
+    "components_how_to_use_sections_starthere_tsx"
+  ],
+  "61": [
+    "components_how_to_use_sections_tips_tsx"
+  ],
+  "62": [
+    "components_how_to_use_sections_sidebarnav_tsx"
+  ],
+  "63": [
+    "components_how_to_use_sections_flows_tsx"
+  ],
+  "64": [
+    "components_how_to_use_sections_braindump_tsx"
+  ],
+  "65": [
+    "components_dashboard_kpicard_tsx"
+  ],
+  "66": [
+    "components_dashboard_pageentrancewrapper_tsx"
+  ],
+  "67": [
+    "components_dashboard_flowsgrid_tsx"
+  ],
+  "68": [
+    "lib_motion_ts"
+  ],
+  "69": [
+    "lib_prompts_braindumpparser_ts"
+  ],
+  "70": [
+    "next_config_nextconfig"
+  ],
+  "71": [
+    "app_layout_rootlayout"
+  ],
+  "72": [
+    "icons_iconpencil"
+  ],
+  "73": [
+    "icons_iconmic"
+  ],
+  "74": [
+    "icons_iconsearch"
+  ],
+  "75": [
+    "icons_iconplus"
+  ],
+  "76": [
+    "starthere_howitworkscard"
+  ],
+  "77": [
+    "calendar_calendarday"
+  ],
+  "78": [
+    "reading_readingstats"
+  ],
+  "79": [
+    "goals_goal"
+  ],
+  "80": [
+    "todos_todo"
+  ],
+  "81": [
+    "sports_sportsstats"
+  ],
+  "82": [
+    "sports_sportbreakdown"
+  ]
+}
