@@ -11,7 +11,7 @@ import {
   IconDashboard, IconChart, IconSettings,
   IconSignOut, IconMenu, IconClose, IconChevronDown, IconChevronRight,
   IconHealth, IconSports, IconNutrition, IconReading,
-  IconWork, IconHelp, IconFlows, IconBrainDump,
+  IconWork, IconHelp, IconFlows, IconBrain, IconEodCheck,
 } from './Icons'
 import { FLOW_CONFIG, HIDDEN_FLOWS } from '@/lib/flows/config'
 
@@ -282,7 +282,7 @@ export default function Sidebar({ user }: { user: User }) {
       <AnimatePresence>
         {mobileOpen && (
           <>
-            {/* Mobile overlay */}
+            {/* Mobile overlay — 45% black per spec */}
             <motion.div
               key="overlay"
               onClick={() => setMobileOpen(false)}
@@ -290,7 +290,7 @@ export default function Sidebar({ user }: { user: User }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 40 }}
+              style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 40 }}
             />
 
             {/* Mobile drawer */}
@@ -312,15 +312,24 @@ export default function Sidebar({ user }: { user: User }) {
       {/* ── Mobile bottom tab bar ────────────────────────────────────────────── */}
       <MobileTabBar
         pathname={pathname}
-        onOpenMenu={() => setMobileOpen(true)}
+        mobileOpen={mobileOpen}
+        onToggleMenu={() => setMobileOpen(p => !p)}
       />
     </>
   )
 }
 
-function MobileTabBar({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: () => void }) {
-  const isHome = pathname === '/'
-  const isFlows = pathname.startsWith('/flow/')
+function MobileTabBar({
+  pathname,
+  mobileOpen,
+  onToggleMenu,
+}: {
+  pathname: string
+  mobileOpen: boolean
+  onToggleMenu: () => void
+}) {
+  const isHome  = pathname === '/'
+  const isFlows = pathname.startsWith('/flow')
 
   function openBrainDump() {
     if (typeof window !== 'undefined') {
@@ -328,10 +337,55 @@ function MobileTabBar({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: 
     }
   }
 
-  const NAV_TABS = [
-    { id: 'home',  label: 'Home',  Icon: IconDashboard, href: '/',             isActive: isHome },
-    { id: 'flows', label: 'Flows', Icon: IconFlows,     href: '/flow/health',  isActive: isFlows },
-  ]
+  function openEod() {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('open-eod-panel'))
+    }
+  }
+
+  // pill shared across Home / Flows / EOD / More
+  const pillStyle = {
+    position: 'absolute' as const,
+    top: '8px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    width: '56px',
+    height: '44px',
+    borderRadius: '14px',
+    background: 'rgba(156,74,50,0.18)',
+    border: '1px solid rgba(156,74,50,0.22)',
+    pointerEvents: 'none' as const,
+  }
+
+  const pillTransition = { type: 'spring' as const, stiffness: 400, damping: 30 }
+
+  const tabStyle = (isActive: boolean) => ({
+    flex: 1,
+    display: 'flex',
+    flexDirection: 'column' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    gap: '3px',
+    padding: '8px 4px 6px',
+    minHeight: '60px',
+    textDecoration: 'none',
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    position: 'relative' as const,
+    WebkitTapHighlightColor: 'transparent',
+    color: isActive ? 'var(--accent-coral)' : 'var(--text-tertiary)',
+  })
+
+  const labelStyle = (isActive: boolean) => ({
+    fontFamily: 'DM Sans, sans-serif',
+    fontSize: '0.6875rem',
+    lineHeight: 1.2,
+    color: isActive ? 'var(--accent-coral)' : 'var(--text-tertiary)',
+    fontWeight: isActive ? 500 : 400,
+    position: 'relative' as const,
+    zIndex: 1,
+  })
 
   return (
     <nav
@@ -343,68 +397,30 @@ function MobileTabBar({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: 
         left: 0,
         right: 0,
         zIndex: 60,
-        background: 'rgba(26,18,8,0.96)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        background: 'rgba(22,15,6,0.97)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
         borderTop: '1px solid var(--border-subtle)',
-        boxShadow: '0 -4px 24px rgba(0,0,0,0.5)',
+        boxShadow: '0 -2px 16px rgba(0,0,0,0.4)',
         paddingBottom: 'env(safe-area-inset-bottom)',
         alignItems: 'stretch',
       }}
     >
-      {/* Left nav tabs */}
-      {NAV_TABS.map(({ id, label, Icon, href, isActive }) => (
-        <a
-          key={id}
-          href={href}
-          style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '4px',
-            padding: '10px 4px 8px',
-            minHeight: '60px',
-            textDecoration: 'none',
-            position: 'relative',
-            WebkitTapHighlightColor: 'transparent',
-          }}
-        >
-          {isActive && (
-            <motion.div
-              layoutId="mobileTabPill"
-              style={{
-                position: 'absolute',
-                top: '6px',
-                borderRadius: '10px',
-                background: 'rgba(156,74,50,0.2)',
-                border: '1px solid rgba(156,74,50,0.25)',
-                height: '34px',
-                width: '52px',
-              }}
-              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-            />
-          )}
-          <Icon
-            size={22}
-            color={isActive ? 'var(--accent-coral)' : 'var(--text-secondary)'}
-          />
-          <span style={{
-            fontFamily: 'DM Mono, monospace',
-            fontSize: '0.5625rem',
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            color: isActive ? 'var(--accent-coral)' : 'var(--text-secondary)',
-            lineHeight: 1,
-            fontWeight: isActive ? 500 : 400,
-          }}>
-            {label}
-          </span>
-        </a>
-      ))}
+      {/* Home */}
+      <a href="/" style={tabStyle(isHome)}>
+        {isHome && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
+        <IconDashboard size={24} color="currentColor" />
+        <span style={labelStyle(isHome)}>Home</span>
+      </a>
 
-      {/* Center: Brain Dump action */}
+      {/* Flows */}
+      <a href="/flow" style={tabStyle(isFlows)}>
+        {isFlows && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
+        <IconFlows size={24} color="currentColor" />
+        <span style={labelStyle(isFlows)}>Flows</span>
+      </a>
+
+      {/* Dump — raised coral FAB, not a nav destination */}
       <button
         onClick={openBrainDump}
         style={{
@@ -413,8 +429,8 @@ function MobileTabBar({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: 
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '4px',
-          padding: '0 4px 8px',
+          gap: '3px',
+          padding: '0 4px 6px',
           background: 'none',
           border: 'none',
           cursor: 'pointer',
@@ -430,108 +446,46 @@ function MobileTabBar({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 16px rgba(156,74,50,0.5), 0 1px 0 rgba(255,255,255,0.12) inset',
-          marginTop: '-18px',
-          transition: 'transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s ease',
+          boxShadow: '0 4px 16px rgba(156,74,50,0.55), inset 0 1px 0 rgba(255,255,255,0.15)',
+          marginTop: '-20px',
           flexShrink: 0,
+          transition: 'transform 0.15s cubic-bezier(0.34,1.56,0.64,1)',
         }}>
-          <IconBrainDump size={20} color="#fff" />
+          <IconBrain size={22} color="var(--text-primary)" />
         </div>
         <span style={{
-          fontFamily: 'DM Mono, monospace',
-          fontSize: '0.5625rem',
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
+          fontFamily: 'DM Sans, sans-serif',
+          fontSize: '0.6875rem',
+          lineHeight: 1.2,
           color: 'var(--accent-coral)',
-          lineHeight: 1,
           fontWeight: 500,
         }}>
           Dump
         </span>
       </button>
 
-      {/* Right nav tabs */}
-      <a
-        href="/how-to-use"
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '4px',
-          padding: '10px 4px 8px',
-          minHeight: '60px',
-          textDecoration: 'none',
-          position: 'relative',
-          WebkitTapHighlightColor: 'transparent',
-        }}
-      >
-        {pathname === '/how-to-use' && (
-          <motion.div
-            layoutId="mobileTabPill"
-            style={{
-              position: 'absolute',
-              top: '6px',
-              borderRadius: '10px',
-              background: 'rgba(156,74,50,0.2)',
-              border: '1px solid rgba(156,74,50,0.25)',
-              height: '34px',
-              width: '52px',
-            }}
-            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-          />
-        )}
-        <IconHelp
-          size={22}
-          color={pathname === '/how-to-use' ? 'var(--accent-coral)' : 'var(--text-secondary)'}
-        />
-        <span style={{
-          fontFamily: 'DM Mono, monospace',
-          fontSize: '0.5625rem',
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          color: pathname === '/how-to-use' ? 'var(--accent-coral)' : 'var(--text-secondary)',
-          lineHeight: 1,
-        }}>
-          Help
-        </span>
-      </a>
+      {/* EOD */}
+      <button onClick={openEod} style={tabStyle(false)}>
+        <IconEodCheck size={24} color="currentColor" />
+        <span style={labelStyle(false)}>EOD</span>
+      </button>
 
-      <button
-        onClick={onOpenMenu}
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '4px',
-          padding: '10px 4px 8px',
-          minHeight: '60px',
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          WebkitTapHighlightColor: 'transparent',
-        }}
-        aria-label="Open navigation"
-      >
-        <IconMenu size={22} color="var(--text-secondary)" />
-        <span style={{
-          fontFamily: 'DM Mono, monospace',
-          fontSize: '0.5625rem',
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          color: 'var(--text-secondary)',
-          lineHeight: 1,
-        }}>
-          More
-        </span>
+      {/* More — toggles drawer open/closed, shows X when open */}
+      <button onClick={onToggleMenu} style={tabStyle(mobileOpen)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'}>
+        {mobileOpen && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
+        {mobileOpen
+          ? <IconClose size={24} color="currentColor" />
+          : <IconMenu size={24} color="currentColor" />
+        }
+        <span style={labelStyle(mobileOpen)}>More</span>
       </button>
 
       <style>{`
         @media (max-width: 899px) {
           .mobile-bottom-bar { display: flex !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .mobile-bottom-bar * { transition-duration: 0.01ms !important; }
         }
       `}</style>
     </nav>

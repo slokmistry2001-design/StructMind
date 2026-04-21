@@ -319,6 +319,30 @@ export function IconBrainDump({ size, color, strokeWidth }: IconProps = {}) {
   )
 }
 
+export function IconBrain({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Outer brain silhouette — side profile */}
+      <path d="M10 4C7.5 4 5.5 5.5 5 7.5C3.5 8 3 9.5 3 11C3 12.5 4 14 5.5 14.5C5.5 15.5 6.2 16.5 7.2 17H12.8C13.8 16.5 14.5 15.5 14.5 14.5C16 14 17 12.5 17 11C17 9.5 16.5 8 15 7.5C14.5 5.5 12.5 4 10 4Z" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+      {/* Gyral folds */}
+      <path d="M10 5.5C9.5 7 10 8.5 9 10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <path d="M13.5 7.5C13 9 13.5 10.5 12.5 12" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+      <path d="M6.5 11C7.5 12 9 11.5 9.5 10" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function IconEodCheck({ size, color, strokeWidth }: IconProps = {}) {
+  const p = base({ size, color, strokeWidth })
+  return (
+    <svg width={p.size} height={p.size} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="7.5" stroke={p.color} strokeWidth={p.strokeWidth} />
+      <path d="M6.5 10L8.5 12.5L13.5 7.5" stroke={p.color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 // Map flow name → icon component
 export const FLOW_ICONS: Record<string, (props: IconProps) => React.ReactElement> = {
   health:    IconHealth,
