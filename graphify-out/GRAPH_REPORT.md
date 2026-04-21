@@ -1,12 +1,12 @@
 # Graph Report - .  (2026-04-20)
 
 ## Corpus Check
-- 107 files · ~102,409 words
+- 107 files · ~102,480 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 322 nodes · 335 edges · 57 communities detected
-- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 70 edges (avg confidence: 0.79)
+- 324 nodes · 335 edges · 58 communities detected
+- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 69 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -67,6 +67,7 @@
 - [[_COMMUNITY_Community 54|Community 54]]
 - [[_COMMUNITY_Community 55|Community 55]]
 - [[_COMMUNITY_Community 56|Community 56]]
+- [[_COMMUNITY_Community 57|Community 57]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `createClient() [server]` - 25 edges
@@ -117,7 +118,7 @@ Nodes (36): DayEntry interface, getCalendarData(), getDayEntries() [calendar], g
 
 ### Community 1 - "Community 1"
 Cohesion: 0.08
-Nodes (31): Anthropic SDK client, ActivityCalendar, Badge component, BrainDumpBanner, BrainDumpModal, FlowsGrid, GoalsWidget, PageEntranceWrapper (+23 more)
+Nodes (30): Anthropic SDK client, ActivityCalendar, Badge component, BrainDumpBanner, BrainDumpModal, FlowsGrid, GoalsWidget, PageEntranceWrapper (+22 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.11
@@ -193,15 +194,15 @@ Nodes (4): ActivityCalendar, getGlobalStreak, DayModal, useStreak
 
 ### Community 20 - "Community 20"
 Cohesion: 0.67
-Nodes (3): Badge, Button, Toast
+Nodes (0): 
 
 ### Community 21 - "Community 21"
 Cohesion: 0.67
-Nodes (3): getFlowStreaks, FLOWS_GRID (config), FlowsGrid
+Nodes (3): Badge, Button, Toast
 
 ### Community 22 - "Community 22"
-Cohesion: 1.0
-Nodes (0): 
+Cohesion: 0.67
+Nodes (3): getFlowStreaks, FLOWS_GRID (config), FlowsGrid
 
 ### Community 23 - "Community 23"
 Cohesion: 1.0
@@ -213,15 +214,15 @@ Nodes (0):
 
 ### Community 25 - "Community 25"
 Cohesion: 1.0
-Nodes (2): EodMissingPrompts, PROMPT_CONFIG
+Nodes (0): 
 
 ### Community 26 - "Community 26"
 Cohesion: 1.0
-Nodes (1): nextConfig (Next.js config)
+Nodes (2): EodMissingPrompts, PROMPT_CONFIG
 
 ### Community 27 - "Community 27"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): nextConfig (Next.js config)
 
 ### Community 28 - "Community 28"
 Cohesion: 1.0
@@ -233,23 +234,23 @@ Nodes (0):
 
 ### Community 30 - "Community 30"
 Cohesion: 1.0
-Nodes (1): RootLayout (global HTML shell)
+Nodes (0): 
 
 ### Community 31 - "Community 31"
 Cohesion: 1.0
-Nodes (1): FlowLoading (skeleton)
+Nodes (1): RootLayout (global HTML shell)
 
 ### Community 32 - "Community 32"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): FlowLoading (skeleton)
 
 ### Community 33 - "Community 33"
 Cohesion: 1.0
-Nodes (1): Card component
+Nodes (0): 
 
 ### Community 34 - "Community 34"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): Card component
 
 ### Community 35 - "Community 35"
 Cohesion: 1.0
@@ -261,163 +262,167 @@ Nodes (0):
 
 ### Community 37 - "Community 37"
 Cohesion: 1.0
-Nodes (1): HowItWorksCard
+Nodes (0): 
 
 ### Community 38 - "Community 38"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): HowItWorksCard
 
 ### Community 39 - "Community 39"
 Cohesion: 1.0
-Nodes (1): EodDayRow
+Nodes (0): 
 
 ### Community 40 - "Community 40"
 Cohesion: 1.0
-Nodes (1): KpiCard component
+Nodes (1): EodDayRow
 
 ### Community 41 - "Community 41"
 Cohesion: 1.0
-Nodes (1): PageEntranceWrapper
+Nodes (1): KpiCard component
 
 ### Community 42 - "Community 42"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): PageEntranceWrapper
 
 ### Community 43 - "Community 43"
 Cohesion: 1.0
-Nodes (1): lib/supabase/nutrition (getNutritionStats, getNutritionByDate)
+Nodes (0): 
 
 ### Community 44 - "Community 44"
 Cohesion: 1.0
-Nodes (1): getTodayEntryCount
+Nodes (1): lib/supabase/nutrition (getNutritionStats, getNutritionByDate)
 
 ### Community 45 - "Community 45"
 Cohesion: 1.0
-Nodes (1): getActiveFlows
+Nodes (1): getTodayEntryCount
 
 ### Community 46 - "Community 46"
 Cohesion: 1.0
-Nodes (1): getPinnedNote
+Nodes (1): getActiveFlows
 
 ### Community 47 - "Community 47"
 Cohesion: 1.0
-Nodes (1): lib/supabase/work (getWorkStats, getWorkLogs)
+Nodes (1): getPinnedNote
 
 ### Community 48 - "Community 48"
 Cohesion: 1.0
-Nodes (1): CalendarDay interface
+Nodes (1): lib/supabase/work (getWorkStats, getWorkLogs)
 
 ### Community 49 - "Community 49"
 Cohesion: 1.0
-Nodes (1): lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)
+Nodes (1): CalendarDay interface
 
 ### Community 50 - "Community 50"
 Cohesion: 1.0
-Nodes (1): ReadingStats interface
+Nodes (1): lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)
 
 ### Community 51 - "Community 51"
 Cohesion: 1.0
-Nodes (1): Goal interface
+Nodes (1): ReadingStats interface
 
 ### Community 52 - "Community 52"
 Cohesion: 1.0
-Nodes (1): lib/supabase/health (getHealthStats, getWorkoutEntries)
+Nodes (1): Goal interface
 
 ### Community 53 - "Community 53"
 Cohesion: 1.0
-Nodes (1): Todo interface
+Nodes (1): lib/supabase/health (getHealthStats, getWorkoutEntries)
 
 ### Community 54 - "Community 54"
 Cohesion: 1.0
-Nodes (1): lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)
+Nodes (1): Todo interface
 
 ### Community 55 - "Community 55"
 Cohesion: 1.0
-Nodes (1): SportsStats interface
+Nodes (1): lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)
 
 ### Community 56 - "Community 56"
+Cohesion: 1.0
+Nodes (1): SportsStats interface
+
+### Community 57 - "Community 57"
 Cohesion: 1.0
 Nodes (1): SportBreakdown interface
 
 ## Knowledge Gaps
 - **123 isolated node(s):** `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise`, `ParsedMeal`, `ParsedExpense` (+118 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 22`** (2 nodes): `page.tsx`, `getSection()`
+- **Thin community `Community 23`** (2 nodes): `page.tsx`, `getSection()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 23`** (2 nodes): `TabNav.tsx`, `TabIcon()`
+- **Thin community `Community 24`** (2 nodes): `TabNav.tsx`, `TabIcon()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 24`** (2 nodes): `HtuBackButton.tsx`, `HtuBackButton()`
+- **Thin community `Community 25`** (2 nodes): `HtuBackButton.tsx`, `HtuBackButton()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 25`** (2 nodes): `EodMissingPrompts`, `PROMPT_CONFIG`
+- **Thin community `Community 26`** (2 nodes): `EodMissingPrompts`, `PROMPT_CONFIG`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 26`** (1 nodes): `nextConfig (Next.js config)`
+- **Thin community `Community 27`** (1 nodes): `nextConfig (Next.js config)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 27`** (1 nodes): `next-env.d.ts`
+- **Thin community `Community 28`** (1 nodes): `next-env.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 28`** (1 nodes): `postcss.config.js`
+- **Thin community `Community 29`** (1 nodes): `postcss.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 29`** (1 nodes): `css.d.ts`
+- **Thin community `Community 30`** (1 nodes): `css.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 30`** (1 nodes): `RootLayout (global HTML shell)`
+- **Thin community `Community 31`** (1 nodes): `RootLayout (global HTML shell)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 31`** (1 nodes): `FlowLoading (skeleton)`
+- **Thin community `Community 32`** (1 nodes): `FlowLoading (skeleton)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 32`** (1 nodes): `page.tsx`
+- **Thin community `Community 33`** (1 nodes): `page.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 33`** (1 nodes): `Card component`
+- **Thin community `Community 34`** (1 nodes): `Card component`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 34`** (1 nodes): `FlowSwitcherStrip.tsx`
+- **Thin community `Community 35`** (1 nodes): `FlowSwitcherStrip.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 35`** (1 nodes): `FlowPage.tsx`
+- **Thin community `Community 36`** (1 nodes): `FlowPage.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 36`** (1 nodes): `tabs.ts`
+- **Thin community `Community 37`** (1 nodes): `tabs.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 37`** (1 nodes): `HowItWorksCard`
+- **Thin community `Community 38`** (1 nodes): `HowItWorksCard`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 38`** (1 nodes): `Tips.tsx`
+- **Thin community `Community 39`** (1 nodes): `Tips.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 39`** (1 nodes): `EodDayRow`
+- **Thin community `Community 40`** (1 nodes): `EodDayRow`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 40`** (1 nodes): `KpiCard component`
+- **Thin community `Community 41`** (1 nodes): `KpiCard component`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 41`** (1 nodes): `PageEntranceWrapper`
+- **Thin community `Community 42`** (1 nodes): `PageEntranceWrapper`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 42`** (1 nodes): `motion.ts`
+- **Thin community `Community 43`** (1 nodes): `motion.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 43`** (1 nodes): `lib/supabase/nutrition (getNutritionStats, getNutritionByDate)`
+- **Thin community `Community 44`** (1 nodes): `lib/supabase/nutrition (getNutritionStats, getNutritionByDate)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 44`** (1 nodes): `getTodayEntryCount`
+- **Thin community `Community 45`** (1 nodes): `getTodayEntryCount`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 45`** (1 nodes): `getActiveFlows`
+- **Thin community `Community 46`** (1 nodes): `getActiveFlows`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 46`** (1 nodes): `getPinnedNote`
+- **Thin community `Community 47`** (1 nodes): `getPinnedNote`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 47`** (1 nodes): `lib/supabase/work (getWorkStats, getWorkLogs)`
+- **Thin community `Community 48`** (1 nodes): `lib/supabase/work (getWorkStats, getWorkLogs)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 48`** (1 nodes): `CalendarDay interface`
+- **Thin community `Community 49`** (1 nodes): `CalendarDay interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 49`** (1 nodes): `lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)`
+- **Thin community `Community 50`** (1 nodes): `lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 50`** (1 nodes): `ReadingStats interface`
+- **Thin community `Community 51`** (1 nodes): `ReadingStats interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 51`** (1 nodes): `Goal interface`
+- **Thin community `Community 52`** (1 nodes): `Goal interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 52`** (1 nodes): `lib/supabase/health (getHealthStats, getWorkoutEntries)`
+- **Thin community `Community 53`** (1 nodes): `lib/supabase/health (getHealthStats, getWorkoutEntries)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 53`** (1 nodes): `Todo interface`
+- **Thin community `Community 54`** (1 nodes): `Todo interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 54`** (1 nodes): `lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)`
+- **Thin community `Community 55`** (1 nodes): `lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 55`** (1 nodes): `SportsStats interface`
+- **Thin community `Community 56`** (1 nodes): `SportsStats interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 56`** (1 nodes): `SportBreakdown interface`
+- **Thin community `Community 57`** (1 nodes): `SportBreakdown interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `createClient() [server]` connect `Community 0` to `Community 3`, `Community 7`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **What connects `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise` to the rest of the system?**
   _123 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
