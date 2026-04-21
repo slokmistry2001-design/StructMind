@@ -2,10 +2,10 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** How-To-Use redesign (Phases 1 done, 2-4 pending) + Graphify deep run complete
-**Next:** Visually confirm HTU redesign → Phases 2-4 → Music/Money Flow
-**Last commit:** b89ff4b
-**Status:** localhost:3000 · build passes · Graphify: 550 nodes, 722 edges, 83 communities · Obsidian vault at graphify-out/obsidian/
+**Phase:** UI/UX polish pass done (Phases 2-7) · HTU redesign Phases 2-4 still pending
+**Next:** Visually confirm polish pass → HTU Phases 2-4 → Music/Money Flow
+**Last commit:** d313207
+**Status:** localhost:3000 · build passes · TypeScript clean
 
 ## COMPLETED PHASES
 | Phase | What | Commit |
@@ -45,6 +45,7 @@
 | Quick Glance fix | lib/supabase/quickGlance.ts + server-side fetch in page.tsx Promise.all + QuickGlance converted to server component (prop-driven) — eliminates post-hydration 19s waterfall | f8a31c2 |
 | HTU redesign Phase 1 | TabNav rewrite: horizontal pill strip (desktop) + fixed bottom tab bar (mobile) · Framer Motion layoutId sliding coral pill · page.tsx renders TabNav once · 'use client' fixes on FeatureCard + StartHere | 15e7a52 |
 | Graphify deep run | Full semantic extraction (5 parallel subagents, --mode deep) · AST 340+615 nodes+edges · Semantic 307+349 · Merged: 550 nodes, 722 edges, 83 named communities · Obsidian vault 633 notes at graphify-out/obsidian/ | b89ff4b |
+| UI/UX polish pass | Mobile bottom tab bar (Home/Flows/Dump FAB/Help/More) · HTU TabNav SVG icons + 0.5625rem labels + safe-area · Back buttons all 5 flow pages (44px, chevron SVG) · nav-item.active coral + inset left bar · all hardcoded hex → CSS vars (section-label, kpi-*, EodDayReview FLOW_COLOR, reading STATUS_COLOR) · EOD button clears mobile tab bar · prefers-reduced-motion CSS + reducedSpring · IconChevronLeft/Flows/BrainDump added | d313207 |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
