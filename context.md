@@ -2,10 +2,10 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Quick Glance server-side fix complete
-**Next:** Music Flow OR Money Flow OR Vercel deploy
-**Last commit:** f8a31c2
-**Status:** localhost:3000 · build passes · 0 TS errors
+**Phase:** How-To-Use redesign (Phases 1 done, 2-4 pending) + Graphify deep run complete
+**Next:** Visually confirm HTU redesign → Phases 2-4 → Music/Money Flow
+**Last commit:** b89ff4b
+**Status:** localhost:3000 · build passes · Graphify: 550 nodes, 722 edges, 83 communities · Obsidian vault at graphify-out/obsidian/
 
 ## COMPLETED PHASES
 | Phase | What | Commit |
@@ -43,6 +43,8 @@
 | Beta prep | Focus Note wired to pinned_notes (getPinnedNote, desktop widget + mobile deck) · How to Use page (Brain Dump steps, EOD steps, all 10 flows with trigger chips + examples, Quick Tips table) · flow/loading.tsx shimmer skeleton · IconHelp + Sidebar "How to Use" link | f591d55 |
 | How to Use rebuild | Fullscreen route app/how-to-use (own layout, no sidebar) · ComponentPreview replaces Screenshot · TabNav (vertical desktop / horizontal mobile) · 8 sections: StartHere, BrainDump, Dashboard, Flows, EodSignoff, SidebarNav, SettingsSection, Tips (accordion FAQ) · Prev/Next nav · screenshots placeholder in public/how-to-use/ | da614a9 |
 | Quick Glance fix | lib/supabase/quickGlance.ts + server-side fetch in page.tsx Promise.all + QuickGlance converted to server component (prop-driven) — eliminates post-hydration 19s waterfall | f8a31c2 |
+| HTU redesign Phase 1 | TabNav rewrite: horizontal pill strip (desktop) + fixed bottom tab bar (mobile) · Framer Motion layoutId sliding coral pill · page.tsx renders TabNav once · 'use client' fixes on FeatureCard + StartHere | 15e7a52 |
+| Graphify deep run | Full semantic extraction (5 parallel subagents, --mode deep) · AST 340+615 nodes+edges · Semantic 307+349 · Merged: 550 nodes, 722 edges, 83 named communities · Obsidian vault 633 notes at graphify-out/obsidian/ | b89ff4b |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
