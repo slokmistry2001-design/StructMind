@@ -355,14 +355,15 @@
   }
 
   .nav-item.active {
-    background: rgba(196,97,74,0.1);
-    color: var(--text-primary);
+    background: rgba(156,74,50,0.14);
+    color: var(--accent-coral);
+    box-shadow: inset 2px 0 0 var(--accent-coral);
   }
 
   /* ── Section label ──────────────────────── */
   .section-label {
     font-family: 'DM Mono', monospace;
-    color: #6B5540;
+    color: var(--dust);
     font-size: 0.625rem;
     font-weight: 500;
     letter-spacing: 0.14em;
@@ -373,12 +374,12 @@
   .section-link {
     font-family: 'DM Sans', sans-serif;
     font-size: 0.7rem;
-    color: #8A7660;
+    color: var(--coffee-light);
     text-decoration: none;
     transition: color 0.15s ease;
   }
   .section-link:hover {
-    color: #C8B89A;
+    color: var(--parchment);
     text-decoration: underline;
   }
   .section-link-arrow {
@@ -433,7 +434,7 @@
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #8A7660;
+    color: var(--coffee-light);
   }
   .kpi-icon {
     color: var(--kpi-accent);
@@ -445,7 +446,7 @@
     font-family: 'DM Mono', monospace;
     font-size: 1.9rem;
     font-weight: 500;
-    color: #C8B89A;
+    color: var(--parchment);
     line-height: 1;
     margin-bottom: 4px;
   }
@@ -453,7 +454,7 @@
     font-family: 'DM Sans', sans-serif;
     font-size: 0.72rem;
     font-weight: 400;
-    color: #8A7660;
+    color: var(--coffee-light);
     margin-bottom: 10px;
     display: flex;
     align-items: center;
@@ -528,14 +529,14 @@
 
 .widget-placeholder {
   height: 100%;
-  background: #1E1508;
-  border: 1px solid #2C2010;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 14px;
   font-family: 'DM Mono', monospace;
   font-size: 11px;
-  font-weight: 600;
-  color: #4A3828;
+  font-weight: 500;
+  color: var(--border-emphasis);
   letter-spacing: 0.12em;
   box-sizing: border-box;
 }
@@ -570,7 +571,18 @@
 @media (max-width: 899px) {
   .desktop-sidebar { display: none !important; }
   .mobile-topbar  { display: flex !important; }
-  .mobile-main { padding-top: calc(52px + var(--padding-mobile)) !important; }
+  .mobile-main {
+    padding-top: calc(52px + var(--padding-mobile)) !important;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom) + 8px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body { overflow-x: hidden; }

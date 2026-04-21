@@ -9,6 +9,7 @@ import {
   flattenParsed,
 } from '@/types/brainDump';
 import { createClient } from '@/lib/supabase/client';
+import { isFlowLive } from '@/lib/flows/config';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -868,7 +869,11 @@ export default function BrainDumpConfirm({
   const progressColor = pct === 100 ? '#B8893A' : pct >= 71 ? '#8AAA5A' : pct >= 41 ? '#B8A83A' : '#B84A4A';
 
   function toggle(id: string) {
-    setItems(prev => prev.map(i => i.id === id ? { ...i, checked: !i.checked } : i));
+    setItems(prev => prev.map(i => {
+      if (i.id !== id) return i;
+      if (!isFlowLive(i.flow)) return i; // hidden flows always saved
+      return { ...i, checked: !i.checked };
+    }));
   }
 
   function flash(entryId: string, field: string) {
@@ -1088,6 +1093,27 @@ export default function BrainDumpConfirm({
         {items.map(item => {
           const cfg = FLOW_CONFIG[item.flow];
           const flowColor = FLOW_HEX[item.flow] ?? '#6B5540';
+          const live = isFlowLive(item.flow);
+
+          // Hidden flow — silent capture indicator, no Q&A, not toggleable
+          if (!live) {
+            return (
+              <div key={item.id} className="bdc-entry" style={{ opacity: 0.5 }}>
+                <div className="bdc-entry-header">
+                  <span className="bdc-flow-dot" style={{ background: flowColor }} />
+                  <span className="bdc-flow-name" style={{ color: flowColor }}>{cfg.label}</span>
+                  <span className="bdc-entry-label" style={{ flex: 1 }}>{item.label}</span>
+                  <span style={{
+                    fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+                    letterSpacing: '0.06em', color: 'var(--text-tertiary)',
+                    border: '1px solid var(--border-subtle)', borderRadius: '3px',
+                    padding: '1px 5px', whiteSpace: 'nowrap', flexShrink: 0,
+                  }}>saved · coming soon</span>
+                </div>
+              </div>
+            );
+          }
+
           const allMissing = entryMissingFields(item);
           const summary = entryInlineSummary(item);
           const missing = missingCount(item, questions);
@@ -1184,6 +1210,7 @@ export default function BrainDumpConfirm({
           {ctxLoaded && questions.map(q => {
             const item = items.find(i => i.id === q.entryId);
             if (!item || !item.checked) return null;
+            if (!isFlowLive(item.flow)) return null; // hidden flows need no Q&A
 
             if (q.kind === 'suggestion') {
               return (

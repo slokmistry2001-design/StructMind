@@ -30,9 +30,16 @@ function todayIso() { return new Date().toISOString().split('T')[0] }
 // ── Flow colors + table map ───────────────────────────────────────────────────
 
 const FLOW_COLOR: Record<string, string> = {
-  health: '#3D9E8C', nutrition: '#8AAA5A', books: '#9B6FD4',
-  expenses: '#B8893A', academic: '#4BA8B8', work: '#3A5F8A',
-  projects: '#C4614A', songs: '#3ABFBF', people: '#8AAA5A', journal: '#4BA8B8',
+  health:    'var(--accent-teal)',
+  nutrition: 'var(--accent-grass)',
+  books:     'var(--accent-purple)',
+  expenses:  'var(--accent-amber)',
+  academic:  'var(--accent-cyan)',
+  work:      'var(--flow-work)',
+  projects:  'var(--accent-coral)',
+  songs:     'var(--accent-teal)',
+  people:    'var(--accent-grass)',
+  journal:   'var(--accent-cyan)',
 }
 
 const FLOW_TABLE: Record<string, string> = {

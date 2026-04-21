@@ -3,18 +3,20 @@ import { createClient } from '@/lib/supabase/server'
 export interface QuickGlanceData {
   lastWorkout: { name: string; detail: string | null; daysAgo: number } | null
   currentBook: { title: string; author: string | null } | null
-  monthlySpend: { spent: number; budget: number }
+  weeklyEntries: number
 }
 
-function startOfMonth(): string {
+function daysAgoStr(n: number): string {
   const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`
+  d.setDate(d.getDate() - n)
+  return d.toISOString().split('T')[0]
 }
 
 export async function getQuickGlanceData(userId: string): Promise<QuickGlanceData> {
   const supabase = await createClient()
+  const weekStart = daysAgoStr(6)
 
-  const [workoutRes, bookRes, spendRes] = await Promise.all([
+  const [workoutRes, bookRes, weeklyRes] = await Promise.all([
     supabase
       .from('workout_logs')
       .select('id, type, date, exercise_sets(exercise_name, weight, reps)')
@@ -34,10 +36,11 @@ export async function getQuickGlanceData(userId: string): Promise<QuickGlanceDat
       .single(),
 
     supabase
-      .from('expenses')
-      .select('amount')
+      .from('brain_dumps')
+      .select('id', { count: 'exact', head: true })
       .eq('user_id', userId)
-      .gte('date', startOfMonth()),
+      .not('confirmed_at', 'is', null)
+      .gte('confirmed_at', weekStart + 'T00:00:00'),
   ])
 
   let lastWorkout: QuickGlanceData['lastWorkout'] = null
@@ -59,11 +62,9 @@ export async function getQuickGlanceData(userId: string): Promise<QuickGlanceDat
     ? { title: bookRes.data.title, author: bookRes.data.author }
     : null
 
-  const spent = (spendRes.data ?? []).reduce((sum, r) => sum + (r.amount ?? 0), 0)
-
   return {
     lastWorkout,
     currentBook,
-    monthlySpend: { spent, budget: 0 },
+    weeklyEntries: weeklyRes.count ?? 0,
   }
 }

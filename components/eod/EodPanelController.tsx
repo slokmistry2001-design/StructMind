@@ -24,6 +24,7 @@ export default function EodPanelController() {
     <>
       {/* TODO: Phase D — move to TopBar */}
       <button
+        className="eod-trigger-btn"
         onClick={() => setIsOpen(true)}
         style={{
           position: 'fixed',
@@ -48,6 +49,11 @@ export default function EodPanelController() {
       >
         EOD REVIEW
       </button>
+      <style>{`
+        @media (max-width: 899px) {
+          .eod-trigger-btn { bottom: calc(72px + env(safe-area-inset-bottom) + 8px) !important; }
+        }
+      `}</style>
 
       <EodPanel
         isOpen={isOpen && reviewDate === null}

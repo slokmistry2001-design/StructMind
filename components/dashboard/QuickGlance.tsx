@@ -28,11 +28,6 @@ function GlanceCard({ label, title, sub, leftBorder }: {
 export default function QuickGlance({ data }: { data: QuickGlanceData }) {
   const daysLabel = (n: number) => n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n}d ago`
 
-  const budgetOver = data.monthlySpend.budget > 0 && data.monthlySpend.spent > data.monthlySpend.budget
-  const budgetPct = data.monthlySpend.budget > 0
-    ? Math.round((data.monthlySpend.spent / data.monthlySpend.budget) * 100)
-    : null
-
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
@@ -59,14 +54,10 @@ export default function QuickGlance({ data }: { data: QuickGlanceData }) {
         />
 
         <GlanceCard
-          label="Budget This Month"
-          leftBorder="var(--flow-money)"
-          title={`$${data.monthlySpend.spent.toFixed(2)} spent`}
-          sub={
-            budgetPct !== null
-              ? `${budgetPct}% of $${data.monthlySpend.budget} budget${budgetOver ? ' — over!' : ''}`
-              : 'Set a budget in settings'
-          }
+          label="This Week"
+          leftBorder="var(--accent-teal)"
+          title={`${data.weeklyEntries} ${data.weeklyEntries === 1 ? 'session' : 'sessions'}`}
+          sub={data.weeklyEntries === 0 ? 'No Brain Dumps this week' : 'Brain Dumps in the last 7 days'}
         />
       </div>
       <style>{`

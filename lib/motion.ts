@@ -1,10 +1,14 @@
 import { Variants } from "framer-motion";
 
-// Spring config — use for mount/unmount, page entrance, count-up
 export const spring = {
   type: "spring" as const,
   stiffness: 300,
   damping: 20,
+};
+
+export const reducedSpring = {
+  type: "tween" as const,
+  duration: 0,
 };
 
 // Hover: whileHover={{ scale: 1.03 }} + coral glow via motion.div style

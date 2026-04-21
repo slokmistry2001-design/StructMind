@@ -105,34 +105,18 @@ export async function getUnsignedDays(userId: string): Promise<UnsignedDay[]> {
   const start = daysAgo(29)
   const today = isoDate(new Date())
 
-  // Fetch all 10 flow tables in parallel for the last 30 days
+  // Live flows only — hidden flow tables excluded from unsigned-day calculation
   const [
     workoutRes,
     nutritionRes,
     booksRes,
-    songsRes,
-    expensesRes,
-    journalRes,
-    peopleRes,
-    interactionsRes,
-    academicRes,
     workRes,
-    projectRes,
-    brainDumpRes,
     signedRes,
   ] = await Promise.all([
     supabase.from('workout_logs').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
     supabase.from('nutrition_logs').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
     supabase.from('books').select('started_at').eq('user_id', userId).gte('started_at', start),
-    supabase.from('songs').select('created_at').eq('user_id', userId).gte('created_at', start + 'T00:00:00'),
-    supabase.from('expenses').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
-    supabase.from('journal_entries').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
-    supabase.from('people').select('created_at').eq('user_id', userId).gte('created_at', start + 'T00:00:00'),
-    supabase.from('interactions').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
-    supabase.from('academic_logs').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
     supabase.from('work_logs').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
-    supabase.from('project_logs').select('date').eq('user_id', userId).gte('date', start).lte('date', today),
-    supabase.from('brain_dumps').select('confirmed_at').eq('user_id', userId).gte('confirmed_at', start + 'T00:00:00').not('confirmed_at', 'is', null),
     supabase.from('eod_reviews').select('date').eq('user_id', userId).eq('is_signed', true).gte('date', start).lte('date', today),
   ])
 
@@ -152,26 +136,17 @@ export async function getUnsignedDays(userId: string): Promise<UnsignedDay[]> {
     days[d].flows.add(flow)
   }
 
-  for (const r of workoutRes.data ?? [])       bump(r.date as string, 'health')
-  for (const r of nutritionRes.data ?? [])      bump(r.date as string, 'nutrition')
-  for (const r of booksRes.data ?? [])          bump((r.started_at as string), 'reading')
-  for (const r of songsRes.data ?? [])          bump((r.created_at as string), 'music')
-  for (const r of expensesRes.data ?? [])       bump(r.date as string, 'money')
-  for (const r of journalRes.data ?? [])        bump(r.date as string, 'journal')
-  for (const r of peopleRes.data ?? [])         bump((r.created_at as string), 'people')
-  for (const r of interactionsRes.data ?? [])   bump(r.date as string, 'people')
-  for (const r of academicRes.data ?? [])       bump(r.date as string, 'academic')
-  for (const r of workRes.data ?? [])           bump(r.date as string, 'work')
-  for (const r of projectRes.data ?? [])        bump(r.date as string, 'projects')
-  for (const r of brainDumpRes.data ?? [])      bump((r.confirmed_at as string), 'brain_dump')
+  for (const r of workoutRes.data ?? [])   bump(r.date as string, 'health')
+  for (const r of nutritionRes.data ?? []) bump(r.date as string, 'nutrition')
+  for (const r of booksRes.data ?? [])     bump((r.started_at as string), 'reading')
+  for (const r of workRes.data ?? [])      bump(r.date as string, 'work')
 
   const result: UnsignedDay[] = []
   for (const [date, data] of Object.entries(days)) {
     if (signedDates.has(date)) continue
     const entryCount = Object.values(data.counts).reduce((a, b) => a + b, 0)
     const flowCount = data.flows.size
-    // hasMissingData = has brain dumps but fewer than 3 flows logged
-    const hasMissingData = data.flows.has('brain_dump') && flowCount < 3
+    const hasMissingData = flowCount < 2
     result.push({ date, entryCount, flowCount, hasMissingData })
   }
 
@@ -300,29 +275,15 @@ export async function getDayEntries(userId: string, date: string): Promise<DayEn
   const dateStart = date + 'T00:00:00'
   const dateEnd   = date + 'T23:59:59'
 
-  const [
-    healthRes, nutritionRes, booksRes, expensesRes,
-    academicRes, workRes, projectsRes, songsRes, peopleRes, journalRes,
-  ] = await Promise.all([
+  // Live flows only — hidden flow tables return empty arrays (data still captured silently)
+  const [healthRes, nutritionRes, booksRes, workRes] = await Promise.all([
     supabase.from('workout_logs').select('id, date, type, duration, notes')
       .eq('user_id', userId).eq('date', date),
     supabase.from('nutrition_logs').select('id, date, meal_name, calories, protein, meal_type')
       .eq('user_id', userId).eq('date', date),
     supabase.from('books').select('id, title, author, status, started_at')
       .eq('user_id', userId).gte('started_at', dateStart).lte('started_at', dateEnd),
-    supabase.from('expenses').select('id, date, description, amount, category')
-      .eq('user_id', userId).eq('date', date),
-    supabase.from('academic_logs').select('id, date, course, assignment, notes')
-      .eq('user_id', userId).eq('date', date),
     supabase.from('work_logs').select('id, date, notes, wins, blockers')
-      .eq('user_id', userId).eq('date', date),
-    supabase.from('project_logs').select('id, date, project_name, milestone, notes')
-      .eq('user_id', userId).eq('date', date),
-    supabase.from('songs').select('id, name, artist, mood, created_at')
-      .eq('user_id', userId).gte('created_at', dateStart).lte('created_at', dateEnd),
-    supabase.from('people').select('id, name, relationship')
-      .eq('user_id', userId).gte('created_at', dateStart).lte('created_at', dateEnd),
-    supabase.from('journal_entries').select('id, date, mood, text, gratitude, tag')
       .eq('user_id', userId).eq('date', date),
   ])
 
@@ -330,13 +291,13 @@ export async function getDayEntries(userId: string, date: string): Promise<DayEn
     health:    (healthRes.data    ?? []) as WorkoutLog[],
     nutrition: (nutritionRes.data ?? []) as NutritionLog[],
     books:     (booksRes.data     ?? []) as BookEntry[],
-    expenses:  (expensesRes.data  ?? []) as Expense[],
-    academic:  (academicRes.data  ?? []) as AcademicLog[],
+    expenses:  [] as Expense[],
+    academic:  [] as AcademicLog[],
     work:      (workRes.data      ?? []) as WorkLog[],
-    projects:  (projectsRes.data  ?? []) as ProjectLog[],
-    songs:     (songsRes.data     ?? []) as SongEntry[],
-    people:    (peopleRes.data    ?? []) as PersonEntry[],
-    journal:   (journalRes.data   ?? []) as JournalEntry[],
+    projects:  [] as ProjectLog[],
+    songs:     [] as SongEntry[],
+    people:    [] as PersonEntry[],
+    journal:   [] as JournalEntry[],
   }
 }
 
@@ -344,30 +305,18 @@ export async function getDayEntries(userId: string, date: string): Promise<DayEn
 export async function getFlowsLoggedBefore(userId: string): Promise<string[]> {
   const supabase = await createClient()
 
-  const [
-    healthRes, nutritionRes, booksRes, expensesRes,
-    academicRes, workRes, projectsRes, songsRes, journalRes,
-  ] = await Promise.all([
+  // Live flows only — "Did you..." prompts only for flows the user has ever used
+  const [healthRes, nutritionRes, booksRes, workRes] = await Promise.all([
     supabase.from('workout_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
     supabase.from('nutrition_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
     supabase.from('books').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-    supabase.from('expenses').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-    supabase.from('academic_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
     supabase.from('work_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-    supabase.from('project_logs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-    supabase.from('songs').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-    supabase.from('journal_entries').select('id', { count: 'exact', head: true }).eq('user_id', userId),
   ])
 
   const flows: string[] = []
   if ((healthRes.count    ?? 0) > 0) flows.push('health')
   if ((nutritionRes.count ?? 0) > 0) flows.push('nutrition')
   if ((booksRes.count     ?? 0) > 0) flows.push('reading')
-  if ((expensesRes.count  ?? 0) > 0) flows.push('money')
-  if ((academicRes.count  ?? 0) > 0) flows.push('academic')
   if ((workRes.count      ?? 0) > 0) flows.push('work')
-  if ((projectsRes.count  ?? 0) > 0) flows.push('projects')
-  if ((songsRes.count     ?? 0) > 0) flows.push('music')
-  if ((journalRes.count   ?? 0) > 0) flows.push('journal')
   return flows
 }

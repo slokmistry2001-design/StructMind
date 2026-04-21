@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import TabNav from '@/components/how-to-use/TabNav'
 import { TABS, type TabKey } from '@/components/how-to-use/tabs'
-import StartHere     from '@/components/how-to-use/sections/StartHere'
-import BrainDump     from '@/components/how-to-use/sections/BrainDump'
-import Dashboard     from '@/components/how-to-use/sections/Dashboard'
-import Flows         from '@/components/how-to-use/sections/Flows'
-import EodSignoff    from '@/components/how-to-use/sections/EodSignoff'
-import SidebarNav    from '@/components/how-to-use/sections/SidebarNav'
+import StartHere      from '@/components/how-to-use/sections/StartHere'
+import BrainDump      from '@/components/how-to-use/sections/BrainDump'
+import Dashboard      from '@/components/how-to-use/sections/Dashboard'
+import Flows          from '@/components/how-to-use/sections/Flows'
+import EodSignoff     from '@/components/how-to-use/sections/EodSignoff'
+import SidebarNav     from '@/components/how-to-use/sections/SidebarNav'
 import SettingsSection from '@/components/how-to-use/sections/SettingsSection'
-import Tips          from '@/components/how-to-use/sections/Tips'
+import Tips           from '@/components/how-to-use/sections/Tips'
 
 function getSection(tab: TabKey) {
   switch (tab) {
@@ -30,16 +30,16 @@ export default async function HowToUsePage({
 }: {
   searchParams: Promise<{ tab?: string }>
 }) {
-  const params = await searchParams
+  const params   = await searchParams
   const activeKey = (params.tab ?? 'start-here') as TabKey
-  const activeIdx  = TABS.findIndex(t => t.key === activeKey)
+  const activeIdx = TABS.findIndex(t => t.key === activeKey)
   const prev = activeIdx > 0 ? TABS[activeIdx - 1] : null
   const next = activeIdx < TABS.length - 1 ? TABS[activeIdx + 1] : null
 
   return (
     <div style={{ minHeight: '100vh' }}>
 
-      {/* Top bar */}
+      {/* ── Top bar ────────────────────────────────────────────────────── */}
       <div style={{
         borderBottom: '1px solid var(--border-subtle)',
         padding: '14px 32px',
@@ -69,79 +69,64 @@ export default async function HowToUsePage({
         <div style={{ width: '80px' }} />
       </div>
 
-      {/* Mobile tab strip */}
+      {/* ── Tab nav — renders ONCE, handles desktop pills + mobile bar ── */}
       <Suspense fallback={null}>
         <TabNav />
       </Suspense>
 
-      {/* Body — desktop: sidebar + content */}
-      <div style={{
-        display: 'flex',
-        maxWidth: '1160px',
+      {/* ── Content ─────────────────────────────────────────────────────── */}
+      <main style={{
+        maxWidth: '960px',
         margin: '0 auto',
-        padding: '0 24px',
+        padding: '36px 32px 120px',
       }}>
+        {getSection(activeKey)}
 
-        {/* Desktop tab nav */}
-        <Suspense fallback={null}>
-          <TabNav />
-        </Suspense>
-
-        {/* Content */}
-        <main style={{
-          flex: 1, minWidth: 0,
-          padding: '48px 0 80px 48px',
-          maxWidth: '820px',
+        {/* Prev / Next */}
+        <div style={{
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          marginTop: '64px',
+          paddingTop: '24px',
+          borderTop: '1px solid var(--border-subtle)',
         }}>
-          {getSection(activeKey)}
+          {prev ? (
+            <Link
+              href={`/how-to-use?tab=${prev.key}`}
+              style={{
+                fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem',
+                color: 'var(--text-secondary)', textDecoration: 'none',
+                display: 'flex', flexDirection: 'column', gap: '3px',
+              }}
+            >
+              <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-tertiary)' }}>
+                ← Previous
+              </span>
+              <span style={{ color: 'var(--text-primary)' }}>{prev.label}</span>
+            </Link>
+          ) : <div />}
 
-          {/* Prev / Next navigation */}
-          <div style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            marginTop: '64px',
-            paddingTop: '24px',
-            borderTop: '1px solid var(--border-subtle)',
-          }}>
-            {prev ? (
-              <Link
-                href={`/how-to-use?tab=${prev.key}`}
-                style={{
-                  fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem',
-                  color: 'var(--text-secondary)', textDecoration: 'none',
-                  display: 'flex', flexDirection: 'column', gap: '3px',
-                }}
-              >
-                <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-tertiary)' }}>
-                  ← Previous
-                </span>
-                <span style={{ color: 'var(--text-primary)' }}>{prev.label}</span>
-              </Link>
-            ) : <div />}
-
-            {next ? (
-              <Link
-                href={`/how-to-use?tab=${next.key}`}
-                style={{
-                  fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem',
-                  color: 'var(--text-secondary)', textDecoration: 'none',
-                  display: 'flex', flexDirection: 'column', gap: '3px',
-                  alignItems: 'flex-end',
-                }}
-              >
-                <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-tertiary)' }}>
-                  Next →
-                </span>
-                <span style={{ color: 'var(--text-primary)' }}>{next.label}</span>
-              </Link>
-            ) : <div />}
-          </div>
-        </main>
-      </div>
+          {next ? (
+            <Link
+              href={`/how-to-use?tab=${next.key}`}
+              style={{
+                fontFamily: 'DM Sans, sans-serif', fontSize: '0.875rem',
+                color: 'var(--text-secondary)', textDecoration: 'none',
+                display: 'flex', flexDirection: 'column', gap: '3px',
+                alignItems: 'flex-end',
+              }}
+            >
+              <span style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-tertiary)' }}>
+                Next →
+              </span>
+              <span style={{ color: 'var(--text-primary)' }}>{next.label}</span>
+            </Link>
+          ) : <div />}
+        </div>
+      </main>
 
       <style>{`
-        /* Hide desktop tab nav on mobile — it's already hidden by TabNav's own media query */
         @media (max-width: 768px) {
-          main { padding-left: 0 !important; padding-top: 28px !important; }
+          main { padding: 24px 16px 120px !important; }
         }
       `}</style>
     </div>

@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getReadingStats, getBooks, getCurrentBook } from '@/lib/supabase/reading'
 import KpiCard from '@/components/dashboard/KpiCard'
 import type { Book, BookStatus } from '@/lib/supabase/reading'
+import { IconChevronLeft } from '@/components/ui/Icons'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -18,7 +19,7 @@ const STATUS_LABEL: Record<BookStatus, string> = {
   want_to_read: 'Want to Read',
 }
 const STATUS_COLOR: Record<BookStatus, string> = {
-  reading:      '#8AAA5A',
+  reading:      'var(--accent-grass)',
   finished:     'var(--accent-teal)',
   want_to_read: 'var(--text-tertiary)',
 }
@@ -81,19 +82,23 @@ export default async function ReadingPage() {
         <Link
           href="/"
           style={{
-            fontFamily: 'DM Mono, monospace',
-            color: 'var(--text-tertiary)',
-            fontSize: '0.6875rem',
-            letterSpacing: '0.06em',
-            textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
-            marginBottom: '16px',
-            textTransform: 'uppercase',
+            gap: '5px',
+            minHeight: '44px',
+            padding: '0 8px',
+            marginLeft: '-8px',
+            marginBottom: '8px',
+            fontFamily: 'DM Sans, sans-serif',
+            fontSize: '0.875rem',
+            color: 'var(--text-secondary)',
+            textDecoration: 'none',
+            borderRadius: '8px',
+            transition: 'color 0.15s ease',
           }}
         >
-          ← Dashboard
+          <IconChevronLeft size={16} color="currentColor" />
+          Dashboard
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>

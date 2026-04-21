@@ -3,7 +3,7 @@ import {
   getTodayEntryCount, getGlobalStreak, getFlowStreaks, getPinnedNote,
 } from '@/lib/supabase/dashboard'
 import { getQuickGlanceData } from '@/lib/supabase/quickGlance'
-import KpiStrip from '@/components/dashboard/KpiStrip'
+// import KpiStrip from '@/components/dashboard/KpiStrip' // KPI_STRIP_HIDDEN_V1
 import QuickGlance from '@/components/dashboard/QuickGlance'
 import BrainDumpBanner from '@/components/dashboard/BrainDumpBanner'
 import { IconDashboard } from '@/components/ui/Icons'
@@ -143,8 +143,8 @@ export default async function DashboardPage() {
 
       </div>
 
-      {/* ── KPI Strip ────────────────────────────────────────────────────────── */}
-      <KpiStrip />
+      {/* KPI_STRIP_HIDDEN_V1 — restore in later version */}
+      {/* <KpiStrip /> */}
 
       {/* ── Mobile Swipeable Deck ───────────────────────────────────────────── */}
       <div className="mobile-deck" style={{ marginBottom: '24px' }}>

@@ -28,7 +28,14 @@
       "Bash(ls -la /Users/slok/Desktop/Claude/structmind/*.md)",
       "Bash(kill 6630)",
       "mcp__claude_ai_Supabase__execute_sql",
-      "Bash(graphify hook:*)"
+      "Bash(graphify hook:*)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/how-to-use)",
+      "Bash(curl *)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(mv .git/hooks/post-commit .git/hooks/post-commit.bak)",
+      "Bash(mv .git/hooks/post-commit.bak .git/hooks/post-commit)",
+      "Bash(graphify query *)"
     ]
   }
 }

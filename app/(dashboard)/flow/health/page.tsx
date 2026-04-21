@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { getHealthStats, getWorkoutEntries } from '@/lib/supabase/health'
 import KpiCard from '@/components/dashboard/KpiCard'
-import { IconHealth } from '@/components/ui/Icons'
+import { IconHealth, IconChevronLeft } from '@/components/ui/Icons'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -62,19 +62,23 @@ export default async function HealthPage() {
         <Link
           href="/"
           style={{
-            fontFamily: 'DM Mono, monospace',
-            color: 'var(--text-tertiary)',
-            fontSize: '0.6875rem',
-            letterSpacing: '0.06em',
-            textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
-            marginBottom: '16px',
-            textTransform: 'uppercase',
+            gap: '5px',
+            minHeight: '44px',
+            padding: '0 8px',
+            marginLeft: '-8px',
+            marginBottom: '8px',
+            fontFamily: 'DM Sans, sans-serif',
+            fontSize: '0.875rem',
+            color: 'var(--text-secondary)',
+            textDecoration: 'none',
+            borderRadius: '8px',
+            transition: 'color 0.15s ease',
           }}
         >
-          ← Dashboard
+          <IconChevronLeft size={16} color="currentColor" />
+          Dashboard
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>

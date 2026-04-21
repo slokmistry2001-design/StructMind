@@ -11,35 +11,16 @@ import {
   IconDashboard, IconChart, IconSettings,
   IconSignOut, IconMenu, IconClose, IconChevronDown, IconChevronRight,
   IconHealth, IconSports, IconNutrition, IconReading,
-  IconMusic, IconAcademic, IconWork, IconProjects, IconPeople, IconMoney,
-  IconHelp,
+  IconWork, IconHelp, IconFlows, IconBrainDump,
 } from './Icons'
+import { FLOW_CONFIG, HIDDEN_FLOWS } from '@/lib/flows/config'
 
-// Unique accent color per flow — no repeats
-const FLOW_COLORS: Record<string, string> = {
-  health:    '#B84A4A',
-  sports:    '#C4753A',
-  nutrition: '#B8A83A',
-  reading:   '#8AAA5A',
-  music:     '#3D6B45',
-  academic:  '#3A8A8A',
-  work:      '#3A5F8A',
-  projects:  '#7A4A8A',
-  people:    '#8A4A6A',
-  money:     '#7A8AAA',
-}
-
-const FLOWS = [
+const LIVE_FLOWS_NAV = [
   { name: 'Health',    path: '/flow/health',    key: 'health',    Icon: IconHealth,    sub: [{ label: 'Workouts', path: '/flow/health/workouts' }, { label: 'Sleep', path: '/flow/health/sleep' }] },
   { name: 'Sports',    path: '/flow/sports',    key: 'sports',    Icon: IconSports,    sub: [{ label: 'Sessions', path: '/flow/sports/sessions' }] },
   { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', Icon: IconNutrition, sub: [{ label: 'Meals', path: '/flow/nutrition/meals' }] },
   { name: 'Reading',   path: '/flow/reading',   key: 'reading',   Icon: IconReading,   sub: [{ label: 'Books', path: '/flow/reading/books' }] },
-  { name: 'Music',     path: '/flow/music',     key: 'music',     Icon: IconMusic,     sub: [{ label: 'Songs', path: '/flow/music/songs' }] },
-  { name: 'Academic',  path: '/flow/academic',  key: 'academic',  Icon: IconAcademic,  sub: [{ label: 'Courses', path: '/flow/academic/courses' }] },
   { name: 'Work',      path: '/flow/work',      key: 'work',      Icon: IconWork,      sub: [{ label: 'Logs', path: '/flow/work/logs' }] },
-  { name: 'Projects',  path: '/flow/projects',  key: 'projects',  Icon: IconProjects,  sub: [{ label: 'All Projects', path: '/flow/projects/list' }] },
-  { name: 'People',    path: '/flow/people',    key: 'people',    Icon: IconPeople,    sub: [{ label: 'Contacts', path: '/flow/people/contacts' }] },
-  { name: 'Money',     path: '/flow/money',     key: 'money',     Icon: IconMoney,     sub: [{ label: 'Expenses', path: '/flow/money/expenses' }] },
 ]
 
 export default function Sidebar({ user }: { user: User }) {
@@ -120,11 +101,11 @@ export default function Sidebar({ user }: { user: User }) {
         <div style={{ height: '1px', background: 'var(--border-subtle)', margin: '8px 10px 6px' }} />
         <p className="section-label" style={{ padding: '0 10px', marginBottom: '4px', color: 'var(--text-tertiary)' }}>Flows</p>
 
-        {/* Flow nav items with collapsible sub-items */}
-        {FLOWS.map(({ name, path, key, Icon, sub }) => {
+        {/* Live flow nav items with collapsible sub-items */}
+        {LIVE_FLOWS_NAV.map(({ name, path, key, Icon, sub }) => {
           const isActive = pathname === path || pathname.startsWith(path + '/')
           const isExpanded = expandedFlow === key
-          const dotColor = FLOW_COLORS[key]
+          const dotColor = FLOW_CONFIG[key as keyof typeof FLOW_CONFIG].accent
           return (
             <div key={key}>
               <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -173,6 +154,35 @@ export default function Sidebar({ user }: { user: User }) {
             </div>
           )
         })}
+
+        {/* Under works — hidden flows, non-clickable */}
+        <div style={{ margin: '10px 10px 4px', height: '1px', background: 'var(--border-subtle)' }} />
+        <div style={{ padding: '2px 10px 6px' }}>
+          <span style={{
+            fontFamily: 'DM Mono, monospace', fontSize: '0.5rem',
+            letterSpacing: '0.1em', textTransform: 'uppercase',
+            color: 'var(--text-tertiary)', display: 'block', marginBottom: '2px',
+          }}>
+            Under works
+          </span>
+          <span style={{
+            fontFamily: 'Caveat, cursive', fontSize: '0.7rem',
+            color: 'var(--text-tertiary)', opacity: 0.6,
+            display: 'block', marginBottom: '6px', fontStyle: 'italic',
+          }}>
+            Coming soon
+          </span>
+          {HIDDEN_FLOWS.map(key => (
+            <div key={key} style={{
+              fontFamily: 'DM Mono, monospace', fontSize: '0.65rem',
+              color: 'var(--text-tertiary)', opacity: 0.5,
+              padding: '3px 0',
+              letterSpacing: '0.03em',
+            }}>
+              {FLOW_CONFIG[key].label}
+            </div>
+          ))}
+        </div>
 
         <div style={{ flex: 1 }} />
 
@@ -257,13 +267,8 @@ export default function Sidebar({ user }: { user: User }) {
             {today}
           </span>
         )}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', padding: '8px', minHeight: '44px', minWidth: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <IconClose size={18} color="currentColor" /> : <IconMenu size={18} color="currentColor" />}
-        </button>
+        {/* Spacer to keep wordmark centered */}
+        <div style={{ width: '44px' }} />
       </div>
 
       {/* Desktop sidebar — 220px fixed */}
@@ -303,6 +308,232 @@ export default function Sidebar({ user }: { user: User }) {
           </>
         )}
       </AnimatePresence>
+
+      {/* ── Mobile bottom tab bar ────────────────────────────────────────────── */}
+      <MobileTabBar
+        pathname={pathname}
+        onOpenMenu={() => setMobileOpen(true)}
+      />
     </>
+  )
+}
+
+function MobileTabBar({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: () => void }) {
+  const isHome = pathname === '/'
+  const isFlows = pathname.startsWith('/flow/')
+
+  function openBrainDump() {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('brain-dump-open'))
+    }
+  }
+
+  const NAV_TABS = [
+    { id: 'home',  label: 'Home',  Icon: IconDashboard, href: '/',             isActive: isHome },
+    { id: 'flows', label: 'Flows', Icon: IconFlows,     href: '/flow/health',  isActive: isFlows },
+  ]
+
+  return (
+    <nav
+      className="mobile-bottom-bar"
+      style={{
+        display: 'none',
+        position: 'fixed',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 60,
+        background: 'rgba(26,18,8,0.96)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderTop: '1px solid var(--border-subtle)',
+        boxShadow: '0 -4px 24px rgba(0,0,0,0.5)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        alignItems: 'stretch',
+      }}
+    >
+      {/* Left nav tabs */}
+      {NAV_TABS.map(({ id, label, Icon, href, isActive }) => (
+        <a
+          key={id}
+          href={href}
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '4px',
+            padding: '10px 4px 8px',
+            minHeight: '60px',
+            textDecoration: 'none',
+            position: 'relative',
+            WebkitTapHighlightColor: 'transparent',
+          }}
+        >
+          {isActive && (
+            <motion.div
+              layoutId="mobileTabPill"
+              style={{
+                position: 'absolute',
+                top: '6px',
+                borderRadius: '10px',
+                background: 'rgba(156,74,50,0.2)',
+                border: '1px solid rgba(156,74,50,0.25)',
+                height: '34px',
+                width: '52px',
+              }}
+              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+            />
+          )}
+          <Icon
+            size={22}
+            color={isActive ? 'var(--accent-coral)' : 'var(--text-secondary)'}
+          />
+          <span style={{
+            fontFamily: 'DM Mono, monospace',
+            fontSize: '0.5625rem',
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            color: isActive ? 'var(--accent-coral)' : 'var(--text-secondary)',
+            lineHeight: 1,
+            fontWeight: isActive ? 500 : 400,
+          }}>
+            {label}
+          </span>
+        </a>
+      ))}
+
+      {/* Center: Brain Dump action */}
+      <button
+        onClick={openBrainDump}
+        style={{
+          flex: '0 0 72px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '4px',
+          padding: '0 4px 8px',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          WebkitTapHighlightColor: 'transparent',
+        }}
+        aria-label="Open Brain Dump"
+      >
+        <div style={{
+          width: '48px',
+          height: '48px',
+          borderRadius: '50%',
+          background: 'var(--accent-coral)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 4px 16px rgba(156,74,50,0.5), 0 1px 0 rgba(255,255,255,0.12) inset',
+          marginTop: '-18px',
+          transition: 'transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s ease',
+          flexShrink: 0,
+        }}>
+          <IconBrainDump size={20} color="#fff" />
+        </div>
+        <span style={{
+          fontFamily: 'DM Mono, monospace',
+          fontSize: '0.5625rem',
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: 'var(--accent-coral)',
+          lineHeight: 1,
+          fontWeight: 500,
+        }}>
+          Dump
+        </span>
+      </button>
+
+      {/* Right nav tabs */}
+      <a
+        href="/how-to-use"
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '4px',
+          padding: '10px 4px 8px',
+          minHeight: '60px',
+          textDecoration: 'none',
+          position: 'relative',
+          WebkitTapHighlightColor: 'transparent',
+        }}
+      >
+        {pathname === '/how-to-use' && (
+          <motion.div
+            layoutId="mobileTabPill"
+            style={{
+              position: 'absolute',
+              top: '6px',
+              borderRadius: '10px',
+              background: 'rgba(156,74,50,0.2)',
+              border: '1px solid rgba(156,74,50,0.25)',
+              height: '34px',
+              width: '52px',
+            }}
+            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+          />
+        )}
+        <IconHelp
+          size={22}
+          color={pathname === '/how-to-use' ? 'var(--accent-coral)' : 'var(--text-secondary)'}
+        />
+        <span style={{
+          fontFamily: 'DM Mono, monospace',
+          fontSize: '0.5625rem',
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: pathname === '/how-to-use' ? 'var(--accent-coral)' : 'var(--text-secondary)',
+          lineHeight: 1,
+        }}>
+          Help
+        </span>
+      </a>
+
+      <button
+        onClick={onOpenMenu}
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '4px',
+          padding: '10px 4px 8px',
+          minHeight: '60px',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          WebkitTapHighlightColor: 'transparent',
+        }}
+        aria-label="Open navigation"
+      >
+        <IconMenu size={22} color="var(--text-secondary)" />
+        <span style={{
+          fontFamily: 'DM Mono, monospace',
+          fontSize: '0.5625rem',
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: 'var(--text-secondary)',
+          lineHeight: 1,
+        }}>
+          More
+        </span>
+      </button>
+
+      <style>{`
+        @media (max-width: 899px) {
+          .mobile-bottom-bar { display: flex !important; }
+        }
+      `}</style>
+    </nav>
   )
 }
