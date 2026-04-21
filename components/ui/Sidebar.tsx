@@ -263,7 +263,7 @@ export default function Sidebar({ user }: { user: User }) {
           <span style={{ color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, serif', fontWeight: 500, fontSize: '1rem' }}>StructMind</span>
         </div>
         {today && (
-          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--accent-amber)', fontSize: '0.5625rem', letterSpacing: '0.08em', textTransform: 'uppercase', position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}>
+          <span style={{ fontFamily: 'DM Sans, sans-serif', color: 'var(--text-secondary)', fontSize: '0.8125rem', position: 'absolute', left: '50%', transform: 'translateX(-50%)', whiteSpace: 'nowrap' }}>
             {today}
           </span>
         )}

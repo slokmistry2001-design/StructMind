@@ -83,16 +83,16 @@ export default function TopBar({ user, onOpenBrainDump, streak = 0, todayCount =
       <div style={{ display: 'flex', alignItems: 'center', flex: '0 0 auto', minWidth: 0 }}>
         {today && (
           <>
-            <span style={{ fontFamily: 'DM Mono, monospace', color: '#C8B89A', fontSize: '0.5625rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 500, lineHeight: 1 }}>
+            <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--parchment)', fontSize: '0.6875rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500, lineHeight: 1 }}>
               {today}
             </span>
-            <div style={{ width: '1px', height: '14px', background: '#2C2216', margin: '0 12px', flexShrink: 0 }} />
+            <div style={{ width: '1px', height: '14px', background: 'var(--border-subtle)', margin: '0 12px', flexShrink: 0 }} />
           </>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <span style={{ fontFamily: 'DM Mono, monospace', color: '#6B5540', fontSize: '0.625rem', letterSpacing: '0.05em' }}>Home</span>
-          <span style={{ color: '#6B5540', fontSize: '0.625rem', lineHeight: 1 }}>›</span>
-          <span style={{ fontFamily: 'DM Mono, monospace', color: '#6B5540', fontSize: '0.625rem', letterSpacing: '0.05em', fontWeight: 500 }}>
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--dust)', fontSize: '0.6875rem', letterSpacing: '0.05em' }}>Home</span>
+          <span style={{ color: 'var(--dust)', fontSize: '0.6875rem', lineHeight: 1 }}>›</span>
+          <span style={{ fontFamily: 'DM Mono, monospace', color: 'var(--dust)', fontSize: '0.6875rem', letterSpacing: '0.05em', fontWeight: 500 }}>
             {isFlow ? crumbLabel : 'Dashboard'}
           </span>
         </div>
@@ -104,7 +104,7 @@ export default function TopBar({ user, onOpenBrainDump, streak = 0, todayCount =
           height: '28px', padding: '0 10px', borderRadius: '6px', flexShrink: 0,
           background: 'rgba(92,74,50,0.15)', border: '1px solid rgba(92,74,50,0.25)',
           display: 'flex', alignItems: 'center',
-          fontFamily: 'DM Mono, monospace', fontSize: '0.68rem', color: '#8A7660',
+          fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', color: 'var(--coffee-light)',
           whiteSpace: 'nowrap',
         }}>
           {todayCount} today
@@ -139,9 +139,9 @@ export default function TopBar({ user, onOpenBrainDump, streak = 0, todayCount =
             height: '32px', padding: '0 10px', borderRadius: '7px', flexShrink: 0,
             background: 'rgba(196,117,58,0.15)', border: '1px solid rgba(196,117,58,0.25)',
             display: 'flex', alignItems: 'center', gap: '5px',
-            fontFamily: 'DM Mono, monospace', fontSize: '0.72rem', fontWeight: 500, color: '#C4753A',
+            fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 500, color: 'var(--accent-coral)',
           }}>
-            <IconFlame size={14} color="#C4753A" />
+            <IconFlame size={14} color="var(--accent-coral)" />
             {streak}
           </div>
         )}
@@ -160,7 +160,7 @@ export default function TopBar({ user, onOpenBrainDump, streak = 0, todayCount =
           <IconBell size={13} color="currentColor" />
           <span style={{
             background: 'var(--accent-amber)', color: '#fff',
-            borderRadius: '8px', fontSize: '0.5625rem', fontWeight: 600,
+            borderRadius: '8px', fontSize: '0.5625rem', fontWeight: 500,
             padding: '1px 4px', lineHeight: 1.4, fontFamily: 'DM Mono, monospace',
           }}>3</span>
         </button>
