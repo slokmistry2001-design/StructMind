@@ -243,7 +243,7 @@
       "author": null,
       "contributor": null,
       "id": "middleware_middleware",
-      "community": 13,
+      "community": 15,
       "norm_label": "middleware (route guard)"
     },
     {
@@ -461,7 +461,7 @@
       "source_file": "app/how-to-use/page.tsx",
       "source_location": "L1",
       "id": "app_how_to_use_page_tsx",
-      "community": 23,
+      "community": 22,
       "norm_label": "page.tsx"
     },
     {
@@ -470,7 +470,7 @@
       "source_file": "app/how-to-use/page.tsx",
       "source_location": "L15",
       "id": "page_getsection",
-      "community": 23,
+      "community": 22,
       "norm_label": "getsection()"
     },
     {
@@ -638,7 +638,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "exercise_sets (supabase table)",
       "id": "db_exercise_sets"
     },
@@ -768,7 +768,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "voice_corrections (supabase table)",
       "id": "db_voice_corrections"
     },
@@ -991,7 +991,7 @@
       "author": null,
       "contributor": null,
       "id": "music_page",
-      "community": 14,
+      "community": 13,
       "norm_label": "musicpage"
     },
     {
@@ -1004,7 +1004,7 @@
       "author": null,
       "contributor": null,
       "id": "projects_page",
-      "community": 14,
+      "community": 13,
       "norm_label": "projectspage"
     },
     {
@@ -1053,7 +1053,7 @@
       "author": null,
       "contributor": null,
       "id": "academic_page",
-      "community": 14,
+      "community": 13,
       "norm_label": "academicpage"
     },
     {
@@ -1120,7 +1120,7 @@
       "author": null,
       "contributor": null,
       "id": "money_page",
-      "community": 14,
+      "community": 13,
       "norm_label": "moneypage"
     },
     {
@@ -1133,7 +1133,7 @@
       "author": null,
       "contributor": null,
       "id": "people_page",
-      "community": 14,
+      "community": 13,
       "norm_label": "peoplepage"
     },
     {
@@ -1195,7 +1195,7 @@
       "source_file": "components/ui/TopBar.tsx",
       "source_location": "L1",
       "id": "components_ui_topbar_tsx",
-      "community": 20,
+      "community": 19,
       "norm_label": "topbar.tsx"
     },
     {
@@ -1204,7 +1204,7 @@
       "source_file": "components/ui/TopBar.tsx",
       "source_location": "L57",
       "id": "topbar_handleclick",
-      "community": 20,
+      "community": 19,
       "norm_label": "handleclick()"
     },
     {
@@ -1213,7 +1213,7 @@
       "source_file": "components/ui/TopBar.tsx",
       "source_location": "L65",
       "id": "topbar_handlesignout",
-      "community": 20,
+      "community": 19,
       "norm_label": "handlesignout()"
     },
     {
@@ -1261,7 +1261,7 @@
       "author": null,
       "contributor": null,
       "id": "weeklystrip_weeklystrip",
-      "community": 15,
+      "community": 14,
       "norm_label": "weeklystrip"
     },
     {
@@ -1274,7 +1274,7 @@
       "author": null,
       "contributor": null,
       "id": "weeklystrip_pillfill",
-      "community": 15,
+      "community": 14,
       "norm_label": "pillfill"
     },
     {
@@ -1287,7 +1287,7 @@
       "author": null,
       "contributor": null,
       "id": "weeklystrip_formatweekof",
-      "community": 15,
+      "community": 14,
       "norm_label": "formatweekof"
     },
     {
@@ -1313,7 +1313,7 @@
       "author": null,
       "contributor": null,
       "id": "swipeabledeck_swipeabledeck",
-      "community": 15,
+      "community": 14,
       "norm_label": "swipeabledeck"
     },
     {
@@ -1326,7 +1326,7 @@
       "author": null,
       "contributor": null,
       "id": "swipeabledeck_deckcard",
-      "community": 15,
+      "community": 14,
       "norm_label": "deckcard"
     },
     {
@@ -1505,7 +1505,7 @@
       "author": null,
       "contributor": null,
       "id": "badge_badge",
-      "community": 21,
+      "community": 20,
       "norm_label": "badge"
     },
     {
@@ -1514,7 +1514,7 @@
       "source_file": "components/ui/Sidebar.tsx",
       "source_location": "L1",
       "id": "components_ui_sidebar_tsx",
-      "community": 18,
+      "community": 17,
       "norm_label": "sidebar.tsx"
     },
     {
@@ -1523,7 +1523,7 @@
       "source_file": "components/ui/Sidebar.tsx",
       "source_location": "L37",
       "id": "sidebar_handlelogout",
-      "community": 18,
+      "community": 17,
       "norm_label": "handlelogout()"
     },
     {
@@ -1532,7 +1532,7 @@
       "source_file": "components/ui/Sidebar.tsx",
       "source_location": "L47",
       "id": "sidebar_toggleflow",
-      "community": 18,
+      "community": 17,
       "norm_label": "toggleflow()"
     },
     {
@@ -1541,7 +1541,7 @@
       "source_file": "components/ui/Sidebar.tsx",
       "source_location": "L474",
       "id": "sidebar_tabstyle",
-      "community": 18,
+      "community": 17,
       "norm_label": "tabstyle()"
     },
     {
@@ -1554,7 +1554,7 @@
       "author": null,
       "contributor": null,
       "id": "button_button",
-      "community": 21,
+      "community": 20,
       "norm_label": "button"
     },
     {
@@ -1580,7 +1580,7 @@
       "author": null,
       "contributor": null,
       "id": "toast_toast",
-      "community": 21,
+      "community": 20,
       "norm_label": "toast"
     },
     {
@@ -1598,7 +1598,7 @@
       "source_file": "components/how-to-use/TabNav.tsx",
       "source_location": "L1",
       "id": "components_how_to_use_tabnav_tsx",
-      "community": 24,
+      "community": 23,
       "norm_label": "tabnav.tsx"
     },
     {
@@ -1607,7 +1607,7 @@
       "source_file": "components/how-to-use/TabNav.tsx",
       "source_location": "L20",
       "id": "tabnav_tabicon",
-      "community": 24,
+      "community": 23,
       "norm_label": "tabicon()"
     },
     {
@@ -1629,7 +1629,7 @@
       "source_file": "components/how-to-use/HtuBackButton.tsx",
       "source_location": "L1",
       "id": "components_how_to_use_htubackbutton_tsx",
-      "community": 25,
+      "community": 24,
       "norm_label": "htubackbutton.tsx"
     },
     {
@@ -1638,7 +1638,7 @@
       "source_file": "components/how-to-use/HtuBackButton.tsx",
       "source_location": "L5",
       "id": "htubackbutton_htubackbutton",
-      "community": 25,
+      "community": 24,
       "norm_label": "htubackbutton()"
     },
     {
@@ -1899,44 +1899,17 @@
       "source_file": "components/eod/EodPanelController.tsx",
       "source_location": "L1",
       "id": "components_eod_eodpanelcontroller_tsx",
-      "community": 16,
+      "community": 25,
       "norm_label": "eodpanelcontroller.tsx"
     },
     {
-      "label": "handler()",
+      "label": "EodPanelController()",
       "file_type": "code",
       "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L12",
-      "id": "eodpanelcontroller_handler",
-      "community": 16,
-      "norm_label": "handler()"
-    },
-    {
-      "label": "openReview()",
-      "file_type": "code",
-      "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L17",
-      "id": "eodpanelcontroller_openreview",
-      "community": 16,
-      "norm_label": "openreview()"
-    },
-    {
-      "label": "closeReview()",
-      "file_type": "code",
-      "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L21",
-      "id": "eodpanelcontroller_closereview",
-      "community": 16,
-      "norm_label": "closereview()"
-    },
-    {
-      "label": "navigateReview()",
-      "file_type": "code",
-      "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L25",
-      "id": "eodpanelcontroller_navigatereview",
-      "community": 16,
-      "norm_label": "navigatereview()"
+      "source_location": "L7",
+      "id": "eodpanelcontroller_eodpanelcontroller",
+      "community": 25,
+      "norm_label": "eodpanelcontroller()"
     },
     {
       "label": "EodRecurringTasks",
@@ -1948,7 +1921,7 @@
       "author": null,
       "contributor": null,
       "id": "eodrecurringtasks_eodrecurringtasks",
-      "community": 13,
+      "community": 15,
       "norm_label": "eodrecurringtasks"
     },
     {
@@ -1961,7 +1934,7 @@
       "author": null,
       "contributor": null,
       "id": "eodrecurringtasks_eodrecurringtask_type",
-      "community": 13,
+      "community": 15,
       "norm_label": "eodrecurringtask (type)"
     },
     {
@@ -2439,7 +2412,7 @@
       "author": null,
       "contributor": null,
       "id": "daymodal_daymodal",
-      "community": 19,
+      "community": 18,
       "norm_label": "daymodal"
     },
     {
@@ -2543,7 +2516,7 @@
       "author": null,
       "contributor": null,
       "id": "activitycalendar_activitycalendar",
-      "community": 19,
+      "community": 18,
       "norm_label": "activitycalendar"
     },
     {
@@ -2569,7 +2542,7 @@
       "author": null,
       "contributor": null,
       "id": "flowsgrid_flowsgrid",
-      "community": 22,
+      "community": 21,
       "norm_label": "flowsgrid"
     },
     {
@@ -2582,7 +2555,7 @@
       "author": null,
       "contributor": null,
       "id": "flowsgrid_flows_grid_config",
-      "community": 22,
+      "community": 21,
       "norm_label": "flows_grid (config)"
     },
     {
@@ -2738,7 +2711,7 @@
       "author": null,
       "contributor": null,
       "id": "usestreak_usestreak",
-      "community": 19,
+      "community": 18,
       "norm_label": "usestreak"
     },
     {
@@ -2760,7 +2733,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_middleware_updatesession",
-      "community": 13,
+      "community": 15,
       "norm_label": "updatesession (supabase session refresh)"
     },
     {
@@ -2773,7 +2746,7 @@
       "author": null,
       "contributor": null,
       "id": "middleware_updatesession",
-      "community": 13,
+      "community": 15,
       "norm_label": "updatesession"
     },
     {
@@ -2916,7 +2889,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getglobalstreak",
-      "community": 19,
+      "community": 18,
       "norm_label": "getglobalstreak"
     },
     {
@@ -2968,7 +2941,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getflowstreaks",
-      "community": 22,
+      "community": 21,
       "norm_label": "getflowstreaks"
     },
     {
@@ -3748,7 +3721,7 @@
       "author": null,
       "contributor": null,
       "id": "sports_getsportbreakdown",
-      "community": 3,
+      "community": 0,
       "norm_label": "getsportbreakdown()"
     },
     {
@@ -4072,7 +4045,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 16,
       "norm_label": "next task options (music/money/journal/vercel)",
       "id": "context_next_tasks"
     },
@@ -4098,7 +4071,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 16,
       "norm_label": "framer motion pattern (pagevariants, itemvariants, lib/motion.ts)",
       "id": "context_framer_motion_pattern"
     },
@@ -4111,7 +4084,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 16,
       "norm_label": "plan-feature skill",
       "id": "skill_plan_feature"
     },
@@ -4124,7 +4097,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 16,
       "norm_label": "build-feature skill",
       "id": "skill_build_feature"
     },
@@ -4137,7 +4110,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 16,
       "norm_label": "resume-build skill",
       "id": "skill_resume_build"
     }
@@ -6331,48 +6304,12 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L12",
+      "source_location": "L7",
       "weight": 1.0,
       "_src": "components_eod_eodpanelcontroller_tsx",
-      "_tgt": "eodpanelcontroller_handler",
+      "_tgt": "eodpanelcontroller_eodpanelcontroller",
       "source": "components_eod_eodpanelcontroller_tsx",
-      "target": "eodpanelcontroller_handler",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_src": "components_eod_eodpanelcontroller_tsx",
-      "_tgt": "eodpanelcontroller_openreview",
-      "source": "components_eod_eodpanelcontroller_tsx",
-      "target": "eodpanelcontroller_openreview",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_src": "components_eod_eodpanelcontroller_tsx",
-      "_tgt": "eodpanelcontroller_closereview",
-      "source": "components_eod_eodpanelcontroller_tsx",
-      "target": "eodpanelcontroller_closereview",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/eod/EodPanelController.tsx",
-      "source_location": "L25",
-      "weight": 1.0,
-      "_src": "components_eod_eodpanelcontroller_tsx",
-      "_tgt": "eodpanelcontroller_navigatereview",
-      "source": "components_eod_eodpanelcontroller_tsx",
-      "target": "eodpanelcontroller_navigatereview",
+      "target": "eodpanelcontroller_eodpanelcontroller",
       "confidence_score": 1.0
     },
     {

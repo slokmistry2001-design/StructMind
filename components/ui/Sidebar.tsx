@@ -64,11 +64,11 @@ export default function Sidebar({ user }: { user: User }) {
               }}>
                 <span style={{ color: '#fff', fontFamily: 'DM Mono, monospace', fontWeight: 500, fontSize: '0.625rem', letterSpacing: '0.02em' }}>SM</span>
               </div>
-              <span style={{ color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, serif', fontWeight: 600, fontSize: '1.15rem', letterSpacing: '0.01em' }}>
+              <span style={{ color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, serif', fontWeight: 500, fontSize: '1.15rem', letterSpacing: '0.01em' }}>
                 StructMind
               </span>
             </div>
-            <p style={{ fontFamily: 'Caveat, cursive', color: '#8A7660', fontSize: '0.7rem', paddingLeft: '34px', lineHeight: 1.2 }}>
+            <p style={{ fontFamily: 'Caveat, cursive', color: 'var(--text-tertiary)', fontSize: '0.7rem', paddingLeft: '34px', lineHeight: 1.2 }}>
               From Scramble to Structure
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function Sidebar({ user }: { user: User }) {
                   href={path}
                   className={`nav-item${isActive ? ' active' : ''}`}
                   onClick={() => setMobileOpen(false)}
-                  style={{ textDecoration: 'none', flex: 1, color: isActive ? 'var(--accent-coral)' : '#C8B89A' }}
+                  style={{ textDecoration: 'none', flex: 1, color: isActive ? 'var(--accent-coral)' : 'var(--parchment)' }}
                 >
                   <Icon size={14} color={dotColor} />
                   <span style={{ flex: 1 }}>{name}</span>
@@ -226,7 +226,7 @@ export default function Sidebar({ user }: { user: User }) {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
             }}>
-              <span style={{ color: '#fff', fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 600 }}>
+              <span style={{ color: '#fff', fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', fontWeight: 500 }}>
                 {(fullName[0] || user.email?.[0] || 'S').toUpperCase()}
               </span>
             </div>
@@ -234,7 +234,7 @@ export default function Sidebar({ user }: { user: User }) {
               <div style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '0.78rem', fontWeight: 500, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {fullName || displayName}
               </div>
-              <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: '#8A7660', letterSpacing: '0.04em' }}>
+              <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem', color: 'var(--text-tertiary)', letterSpacing: '0.04em' }}>
                 Free Plan
               </div>
             </div>
@@ -293,15 +293,15 @@ export default function Sidebar({ user }: { user: User }) {
               style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 40 }}
             />
 
-            {/* Mobile drawer */}
+            {/* Mobile drawer — slides from right */}
             <motion.aside
               key="drawer"
               className="mobile-sidebar"
-              initial={{ x: -240 }}
+              initial={{ x: '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: -240 }}
-              transition={spring}
-              style={{ position: 'fixed', left: 0, top: 0, bottom: 0, width: '220px', background: 'rgba(26,18,8,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRight: '1px solid var(--border-subtle)', zIndex: 45, overflowY: 'auto' }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              style={{ position: 'fixed', right: 0, top: 0, bottom: 0, width: '250px', background: 'rgba(26,18,8,0.97)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderLeft: '1px solid var(--border-subtle)', zIndex: 45, overflowY: 'auto' }}
             >
               <SidebarContent />
             </motion.aside>

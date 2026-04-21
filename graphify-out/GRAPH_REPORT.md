@@ -1,11 +1,11 @@
 # Graph Report - .  (2026-04-20)
 
 ## Corpus Check
-- 107 files · ~102,480 words
+- 107 files · ~102,384 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 324 nodes · 335 edges · 58 communities detected
+- 321 nodes · 332 edges · 58 communities detected
 - Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 69 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
@@ -114,19 +114,19 @@
 
 ### Community 0 - "Community 0"
 Cohesion: 0.05
-Nodes (36): DayEntry interface, getCalendarData(), getDayEntries() [calendar], getWeeklyCalendarData(), WeeklyDay interface, Quick Glance Server-Side Fetch Fix, DayEntries type, EodReview type (+28 more)
+Nodes (37): DayEntry interface, getCalendarData(), getDayEntries() [calendar], getWeeklyCalendarData(), WeeklyDay interface, Quick Glance Server-Side Fetch Fix, DayEntries type, EodReview type (+29 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.08
-Nodes (30): Anthropic SDK client, ActivityCalendar, Badge component, BrainDumpBanner, BrainDumpModal, FlowsGrid, GoalsWidget, PageEntranceWrapper (+22 more)
+Cohesion: 0.07
+Nodes (32): Anthropic SDK client, ActivityCalendar, Badge component, BrainDumpBanner, BrainDumpModal, FlowsGrid, GoalsWidget, PageEntranceWrapper (+24 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.11
-Nodes (29): Anthropic SDK client (claude-sonnet-4-20250514), POST /api/brain-dump/clean (Claude clean), POST /api/brain-dump (Claude parse), GET /api/dashboard/calendar/day, GET /api/dashboard/calendar, GET /api/dashboard/calendar/week, GET /api/dashboard/kpi (11-query KPI aggregation), GET /api/dashboard/quick-glance (+21 more)
+Cohesion: 0.12
+Nodes (27): Anthropic SDK client (claude-sonnet-4-20250514), POST /api/brain-dump/clean (Claude clean), POST /api/brain-dump (Claude parse), GET /api/dashboard/calendar/day, GET /api/dashboard/calendar, GET /api/dashboard/calendar/week, GET /api/dashboard/kpi (11-query KPI aggregation), GET /api/dashboard/quick-glance (+19 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.09
-Nodes (6): set(), DayGroup (type), getNutritionByDate, getNutritionStats, NutritionStats (type), getSportBreakdown()
+Cohesion: 0.1
+Nodes (5): set(), DayGroup (type), getNutritionByDate, getNutritionStats, NutritionStats (type)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.14
@@ -166,43 +166,43 @@ Nodes (5): Decision P4: Flows Are Modular Toggle, Decision T6: One Table Per Flo
 
 ### Community 13 - "Community 13"
 Cohesion: 0.4
-Nodes (5): EodRecurringTask (type), EodRecurringTasks, updateSession (Supabase session refresh), middleware (route guard), updateSession
-
-### Community 14 - "Community 14"
-Cohesion: 0.4
 Nodes (5): AcademicPage, MoneyPage, MusicPage, PeoplePage, ProjectsPage
 
-### Community 15 - "Community 15"
+### Community 14 - "Community 14"
 Cohesion: 0.6
 Nodes (5): DeckCard, SwipeableDeck, formatWeekOf, pillFill, WeeklyStrip
 
-### Community 16 - "Community 16"
+### Community 15 - "Community 15"
 Cohesion: 0.4
-Nodes (0): 
+Nodes (5): EodRecurringTask (type), EodRecurringTasks, updateSession (Supabase session refresh), middleware (route guard), updateSession
 
-### Community 17 - "Community 17"
+### Community 16 - "Community 16"
 Cohesion: 0.4
 Nodes (5): Framer Motion Pattern (pageVariants, itemVariants, lib/motion.ts), Next Task Options (Music/Money/Journal/Vercel), build-feature skill, plan-feature skill, resume-build skill
 
-### Community 18 - "Community 18"
+### Community 17 - "Community 17"
 Cohesion: 0.5
 Nodes (0): 
 
-### Community 19 - "Community 19"
+### Community 18 - "Community 18"
 Cohesion: 0.5
 Nodes (4): ActivityCalendar, getGlobalStreak, DayModal, useStreak
 
-### Community 20 - "Community 20"
+### Community 19 - "Community 19"
 Cohesion: 0.67
 Nodes (0): 
 
-### Community 21 - "Community 21"
+### Community 20 - "Community 20"
 Cohesion: 0.67
 Nodes (3): Badge, Button, Toast
 
-### Community 22 - "Community 22"
+### Community 21 - "Community 21"
 Cohesion: 0.67
 Nodes (3): getFlowStreaks, FLOWS_GRID (config), FlowsGrid
+
+### Community 22 - "Community 22"
+Cohesion: 1.0
+Nodes (0): 
 
 ### Community 23 - "Community 23"
 Cohesion: 1.0
@@ -347,11 +347,13 @@ Nodes (1): SportBreakdown interface
 ## Knowledge Gaps
 - **123 isolated node(s):** `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise`, `ParsedMeal`, `ParsedExpense` (+118 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 23`** (2 nodes): `page.tsx`, `getSection()`
+- **Thin community `Community 22`** (2 nodes): `page.tsx`, `getSection()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 24`** (2 nodes): `TabNav.tsx`, `TabIcon()`
+- **Thin community `Community 23`** (2 nodes): `TabNav.tsx`, `TabIcon()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 25`** (2 nodes): `HtuBackButton.tsx`, `HtuBackButton()`
+- **Thin community `Community 24`** (2 nodes): `HtuBackButton.tsx`, `HtuBackButton()`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 25`** (2 nodes): `EodPanelController.tsx`, `EodPanelController()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 26`** (2 nodes): `EodMissingPrompts`, `PROMPT_CONFIG`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -421,17 +423,17 @@ Nodes (1): SportBreakdown interface
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `createClient() [server]` connect `Community 0` to `Community 3`, `Community 7`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Why does `createClient() [server]` connect `Community 0` to `Community 7`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `POST /api/brain-dump/clean (Claude clean)` connect `Community 2` to `Community 1`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **What connects `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise` to the rest of the system?**
   _123 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.11 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.09 - nodes in this community are weakly interconnected._
-- **Should `Community 4` be split into smaller, more focused modules?**
-  _Cohesion score 0.14 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
