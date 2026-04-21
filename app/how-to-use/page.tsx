@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 import TabNav from '@/components/how-to-use/TabNav'
+import HtuBackButton from '@/components/how-to-use/HtuBackButton'
 import { TABS, type TabKey } from '@/components/how-to-use/tabs'
 import StartHere      from '@/components/how-to-use/sections/StartHere'
 import BrainDump      from '@/components/how-to-use/sections/BrainDump'
@@ -47,17 +48,7 @@ export default async function HowToUsePage({
         background: 'var(--surface)',
         position: 'sticky', top: 0, zIndex: 30,
       }}>
-        <Link
-          href="/"
-          style={{
-            fontFamily: 'DM Mono, monospace', fontSize: '0.6875rem',
-            letterSpacing: '0.06em', textTransform: 'uppercase',
-            color: 'var(--text-tertiary)', textDecoration: 'none',
-            display: 'flex', alignItems: 'center', gap: '6px',
-          }}
-        >
-          ← Dashboard
-        </Link>
+        <HtuBackButton />
         <span style={{
           fontFamily: 'Cormorant Garamond, Georgia, serif',
           fontSize: '1.0625rem', fontWeight: 500,

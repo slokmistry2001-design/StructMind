@@ -1,12 +1,12 @@
 # Graph Report - .  (2026-04-20)
 
 ## Corpus Check
-- 104 files · ~101,581 words
+- 106 files · ~102,226 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 318 nodes · 340 edges · 52 communities detected
-- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 72 edges (avg confidence: 0.79)
+- 319 nodes · 334 edges · 55 communities detected
+- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -62,6 +62,9 @@
 - [[_COMMUNITY_Community 49|Community 49]]
 - [[_COMMUNITY_Community 50|Community 50]]
 - [[_COMMUNITY_Community 51|Community 51]]
+- [[_COMMUNITY_Community 52|Community 52]]
+- [[_COMMUNITY_Community 53|Community 53]]
+- [[_COMMUNITY_Community 54|Community 54]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `createClient() [server]` - 25 edges
@@ -76,8 +79,6 @@
 10. `ComponentPreview` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `computeWinsStreak()` --conceptually_related_to--> `Open Decision O2: Streak Calculation`  [INFERRED]
-  lib/supabase/work.ts → decisions-log.md
 - `computeStreak() [sports]` --conceptually_related_to--> `Open Decision O2: Streak Calculation`  [INFERRED]
   lib/supabase/sports.ts → decisions-log.md
 - `FLOW_CONFIG constant` --rationale_for--> `Decision P4: Flows Are Modular Toggle`  [INFERRED]
@@ -86,6 +87,8 @@
   lib/flows/config.ts → decisions-log.md
 - `useStreak` --semantically_similar_to--> `getGlobalStreak`  [INFERRED] [semantically similar]
   hooks/useStreak.ts → lib/supabase/dashboard.ts
+- `computeWinsStreak()` --conceptually_related_to--> `Open Decision O2: Streak Calculation`  [INFERRED]
+  lib/supabase/work.ts → decisions-log.md
 
 ## Hyperedges (group relationships)
 - **Brain dump AI pipeline: clean → parse → confirm** — app_api_braindump_clean_route, app_api_braindump_route, types_braindump_parseddump, types_braindump_flattenparsed, types_braindump_confirmitem [INFERRED 0.90]
@@ -107,72 +110,72 @@
 ## Communities
 
 ### Community 0 - "Community 0"
-Cohesion: 0.06
-Nodes (30): DayEntry interface, getCalendarData(), getDayEntries() [calendar], getWeeklyCalendarData(), WeeklyDay interface, Quick Glance Server-Side Fetch Fix, Decision P4: Flows Are Modular Toggle, Decision T6: One Table Per Flow (+22 more)
+Cohesion: 0.07
+Nodes (27): DayEntry interface, getCalendarData(), getDayEntries() [calendar], getWeeklyCalendarData(), WeeklyDay interface, Quick Glance Server-Side Fetch Fix, DayEntries type, EodReview type (+19 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.07
-Nodes (33): Anthropic SDK client, ActivityCalendar, Badge component, BrainDumpBanner, BrainDumpModal, FlowsGrid, GoalsWidget, PageEntranceWrapper (+25 more)
+Cohesion: 0.08
+Nodes (31): Anthropic SDK client, ActivityCalendar, Badge component, BrainDumpBanner, BrainDumpModal, FlowsGrid, GoalsWidget, PageEntranceWrapper (+23 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.11
-Nodes (28): Anthropic SDK client (claude-sonnet-4-20250514), POST /api/brain-dump/clean (Claude clean), POST /api/brain-dump (Claude parse), GET /api/dashboard/calendar/day, GET /api/dashboard/calendar, GET /api/dashboard/calendar/week, GET /api/dashboard/kpi (11-query KPI aggregation), GET /api/dashboard/quick-glance (+20 more)
+Cohesion: 0.1
+Nodes (30): Anthropic SDK client (claude-sonnet-4-20250514), POST /api/brain-dump/clean (Claude clean), POST /api/brain-dump (Claude parse), GET /api/dashboard/calendar/day, GET /api/dashboard/calendar, GET /api/dashboard/calendar/week, GET /api/dashboard/kpi (11-query KPI aggregation), GET /api/dashboard/quick-glance (+22 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.13
-Nodes (19): BrainDump, StepBlock, ComponentPreview, Dashboard, WidgetDoc, EmptyState, EodPanel, SkeletonRow (+11 more)
+Cohesion: 0.08
+Nodes (11): set(), DayGroup (type), getNutritionByDate, getNutritionStats, NutritionStats (type), computeStreak() [sports], getSportBreakdown(), getSportsSessions() (+3 more)
 
 ### Community 4 - "Community 4"
+Cohesion: 0.1
+Nodes (15): saveBrainDump(), updateStreak(), createClient() [browser], Open Decision O2: Streak Calculation, Open Decision O3: People Flow Manual Add, Decision P5: Brain Dump is Core Feature, Decision T4: Claude Model claude-sonnet-4-20250514, getGoals() (+7 more)
+
+### Community 5 - "Community 5"
+Cohesion: 0.14
+Nodes (18): BrainDump, StepBlock, ComponentPreview, Dashboard, WidgetDoc, EmptyState, EodPanel, SkeletonRow (+10 more)
+
+### Community 6 - "Community 6"
 Cohesion: 0.23
 Nodes (16): base(), IconBell(), IconBrain(), IconChart(), IconChevronDown(), IconChevronRight(), IconDashboard(), IconFlame() (+8 more)
 
-### Community 5 - "Community 5"
+### Community 7 - "Community 7"
 Cohesion: 0.12
 Nodes (17): getCurrentBook, getLastWorkout, getMonthlySpend, getWeeklyStats, KpiCard, BarSparkline, CompareBar, CountUp (+9 more)
 
-### Community 6 - "Community 6"
-Cohesion: 0.13
-Nodes (11): saveBrainDump(), updateStreak(), createClient() [browser], Open Decision O2: Streak Calculation, Open Decision O3: People Flow Manual Add, Decision P5: Brain Dump is Core Feature, Decision T4: Claude Model claude-sonnet-4-20250514, getGoals() (+3 more)
-
-### Community 7 - "Community 7"
-Cohesion: 0.12
-Nodes (17): set(), getHealthStats(), HealthStats interface, DayGroup (type), getNutritionByDate, getNutritionStats, NutritionStats (type), computeStreak() [sports] (+9 more)
-
 ### Community 8 - "Community 8"
-Cohesion: 0.12
-Nodes (0): 
-
-### Community 9 - "Community 9"
 Cohesion: 0.16
 Nodes (2): formatDate(), formatRelative()
 
-### Community 10 - "Community 10"
+### Community 9 - "Community 9"
 Cohesion: 0.18
 Nodes (11): ConfirmItem (confirmation screen item), flattenParsed (ParsedDump → ConfirmItem[]), FLOW_CONFIG (flow label/color/icon map), FlowKey (union of 14 flow identifiers), ParsedDump (brain dump parsed shape), ParsedExercise, ParsedExpense, ParsedMeal (+3 more)
 
-### Community 11 - "Community 11"
+### Community 10 - "Community 10"
 Cohesion: 0.24
 Nodes (11): BrainDumpBanner, BodyStatsCard, BrainDumpConfirm, ExerciseCard, FLOW_HEX, generateQuestions, NutritionCard, SingleQuestionCard (+3 more)
 
-### Community 12 - "Community 12"
-Cohesion: 0.6
-Nodes (6): AcademicPage, FlowPage generic placeholder, MoneyPage, MusicPage, PeoplePage, ProjectsPage
-
-### Community 13 - "Community 13"
+### Community 11 - "Community 11"
 Cohesion: 0.33
 Nodes (6): DEMO_GOALS, GoalRow, GoalsWidget, DEMO_TODOS, TodoRow, TodoWidget
 
+### Community 12 - "Community 12"
+Cohesion: 0.33
+Nodes (5): Decision P4: Flows Are Modular Toggle, Decision T6: One Table Per Flow, FLOW_CONFIG constant, FlowKey type, HIDDEN_FLOWS constant
+
+### Community 13 - "Community 13"
+Cohesion: 0.4
+Nodes (5): EodRecurringTask (type), EodRecurringTasks, updateSession (Supabase session refresh), middleware (route guard), updateSession
+
 ### Community 14 - "Community 14"
+Cohesion: 0.4
+Nodes (5): AcademicPage, MoneyPage, MusicPage, PeoplePage, ProjectsPage
+
+### Community 15 - "Community 15"
 Cohesion: 0.6
 Nodes (5): DeckCard, SwipeableDeck, formatWeekOf, pillFill, WeeklyStrip
 
-### Community 15 - "Community 15"
-Cohesion: 0.4
-Nodes (0): 
-
 ### Community 16 - "Community 16"
 Cohesion: 0.4
-Nodes (5): EodRecurringTask (type), EodRecurringTasks, updateSession (Supabase session refresh), middleware (route guard), updateSession
+Nodes (0): 
 
 ### Community 17 - "Community 17"
 Cohesion: 0.4
@@ -228,15 +231,15 @@ Nodes (1): FlowLoading (skeleton)
 
 ### Community 30 - "Community 30"
 Cohesion: 1.0
-Nodes (1): Card component
+Nodes (0): 
 
 ### Community 31 - "Community 31"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): Card component
 
 ### Community 32 - "Community 32"
 Cohesion: 1.0
-Nodes (1): HowItWorksCard
+Nodes (0): 
 
 ### Community 33 - "Community 33"
 Cohesion: 1.0
@@ -244,78 +247,90 @@ Nodes (0):
 
 ### Community 34 - "Community 34"
 Cohesion: 1.0
-Nodes (1): EodDayRow
+Nodes (0): 
 
 ### Community 35 - "Community 35"
 Cohesion: 1.0
-Nodes (1): KpiCard component
+Nodes (1): HowItWorksCard
 
 ### Community 36 - "Community 36"
 Cohesion: 1.0
-Nodes (1): PageEntranceWrapper
+Nodes (0): 
 
 ### Community 37 - "Community 37"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): EodDayRow
 
 ### Community 38 - "Community 38"
 Cohesion: 1.0
-Nodes (1): lib/supabase/nutrition (getNutritionStats, getNutritionByDate)
+Nodes (1): KpiCard component
 
 ### Community 39 - "Community 39"
 Cohesion: 1.0
-Nodes (1): getTodayEntryCount
+Nodes (1): PageEntranceWrapper
 
 ### Community 40 - "Community 40"
 Cohesion: 1.0
-Nodes (1): getActiveFlows
+Nodes (0): 
 
 ### Community 41 - "Community 41"
 Cohesion: 1.0
-Nodes (1): getPinnedNote
+Nodes (1): lib/supabase/nutrition (getNutritionStats, getNutritionByDate)
 
 ### Community 42 - "Community 42"
 Cohesion: 1.0
-Nodes (1): lib/supabase/work (getWorkStats, getWorkLogs)
+Nodes (1): getTodayEntryCount
 
 ### Community 43 - "Community 43"
 Cohesion: 1.0
-Nodes (1): CalendarDay interface
+Nodes (1): getActiveFlows
 
 ### Community 44 - "Community 44"
 Cohesion: 1.0
-Nodes (1): lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)
+Nodes (1): getPinnedNote
 
 ### Community 45 - "Community 45"
 Cohesion: 1.0
-Nodes (1): ReadingStats interface
+Nodes (1): lib/supabase/work (getWorkStats, getWorkLogs)
 
 ### Community 46 - "Community 46"
 Cohesion: 1.0
-Nodes (1): Goal interface
+Nodes (1): CalendarDay interface
 
 ### Community 47 - "Community 47"
 Cohesion: 1.0
-Nodes (1): lib/supabase/health (getHealthStats, getWorkoutEntries)
+Nodes (1): lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)
 
 ### Community 48 - "Community 48"
 Cohesion: 1.0
-Nodes (1): Todo interface
+Nodes (1): ReadingStats interface
 
 ### Community 49 - "Community 49"
 Cohesion: 1.0
-Nodes (1): lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)
+Nodes (1): Goal interface
 
 ### Community 50 - "Community 50"
 Cohesion: 1.0
-Nodes (1): SportsStats interface
+Nodes (1): lib/supabase/health (getHealthStats, getWorkoutEntries)
 
 ### Community 51 - "Community 51"
+Cohesion: 1.0
+Nodes (1): Todo interface
+
+### Community 52 - "Community 52"
+Cohesion: 1.0
+Nodes (1): lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)
+
+### Community 53 - "Community 53"
+Cohesion: 1.0
+Nodes (1): SportsStats interface
+
+### Community 54 - "Community 54"
 Cohesion: 1.0
 Nodes (1): SportBreakdown interface
 
 ## Knowledge Gaps
-- **120 isolated node(s):** `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise`, `ParsedMeal`, `ParsedExpense` (+115 more)
+- **124 isolated node(s):** `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise`, `ParsedMeal`, `ParsedExpense` (+119 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **Thin community `Community 22`** (2 nodes): `TabNav.tsx`, `TabIcon()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -333,65 +348,71 @@ Nodes (1): SportBreakdown interface
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 29`** (1 nodes): `FlowLoading (skeleton)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 30`** (1 nodes): `Card component`
+- **Thin community `Community 30`** (1 nodes): `page.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 31`** (1 nodes): `tabs.ts`
+- **Thin community `Community 31`** (1 nodes): `Card component`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 32`** (1 nodes): `HowItWorksCard`
+- **Thin community `Community 32`** (1 nodes): `FlowSwitcherStrip.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 33`** (1 nodes): `Tips.tsx`
+- **Thin community `Community 33`** (1 nodes): `FlowPage.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 34`** (1 nodes): `EodDayRow`
+- **Thin community `Community 34`** (1 nodes): `tabs.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 35`** (1 nodes): `KpiCard component`
+- **Thin community `Community 35`** (1 nodes): `HowItWorksCard`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 36`** (1 nodes): `PageEntranceWrapper`
+- **Thin community `Community 36`** (1 nodes): `Tips.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 37`** (1 nodes): `motion.ts`
+- **Thin community `Community 37`** (1 nodes): `EodDayRow`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 38`** (1 nodes): `lib/supabase/nutrition (getNutritionStats, getNutritionByDate)`
+- **Thin community `Community 38`** (1 nodes): `KpiCard component`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 39`** (1 nodes): `getTodayEntryCount`
+- **Thin community `Community 39`** (1 nodes): `PageEntranceWrapper`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 40`** (1 nodes): `getActiveFlows`
+- **Thin community `Community 40`** (1 nodes): `motion.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 41`** (1 nodes): `getPinnedNote`
+- **Thin community `Community 41`** (1 nodes): `lib/supabase/nutrition (getNutritionStats, getNutritionByDate)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 42`** (1 nodes): `lib/supabase/work (getWorkStats, getWorkLogs)`
+- **Thin community `Community 42`** (1 nodes): `getTodayEntryCount`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 43`** (1 nodes): `CalendarDay interface`
+- **Thin community `Community 43`** (1 nodes): `getActiveFlows`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 44`** (1 nodes): `lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)`
+- **Thin community `Community 44`** (1 nodes): `getPinnedNote`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 45`** (1 nodes): `ReadingStats interface`
+- **Thin community `Community 45`** (1 nodes): `lib/supabase/work (getWorkStats, getWorkLogs)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 46`** (1 nodes): `Goal interface`
+- **Thin community `Community 46`** (1 nodes): `CalendarDay interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 47`** (1 nodes): `lib/supabase/health (getHealthStats, getWorkoutEntries)`
+- **Thin community `Community 47`** (1 nodes): `lib/supabase/reading (getReadingStats, getBooks, getCurrentBook)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 48`** (1 nodes): `Todo interface`
+- **Thin community `Community 48`** (1 nodes): `ReadingStats interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 49`** (1 nodes): `lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)`
+- **Thin community `Community 49`** (1 nodes): `Goal interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 50`** (1 nodes): `SportsStats interface`
+- **Thin community `Community 50`** (1 nodes): `lib/supabase/health (getHealthStats, getWorkoutEntries)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 51`** (1 nodes): `SportBreakdown interface`
+- **Thin community `Community 51`** (1 nodes): `Todo interface`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 52`** (1 nodes): `lib/supabase/sports (getSportsStats, getSportsSessions, getSportBreakdown)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 53`** (1 nodes): `SportsStats interface`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 54`** (1 nodes): `SportBreakdown interface`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `createClient() [server]` connect `Community 0` to `Community 6`, `Community 7`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
-- **Why does `POST /api/brain-dump/clean (Claude clean)` connect `Community 2` to `Community 1`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `createClient() [server]` connect `Community 0` to `Community 3`, `Community 4`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **What connects `nextConfig (Next.js config)`, `FLOW_CONFIG (flow label/color/icon map)`, `ParsedExercise` to the rest of the system?**
-  _120 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _124 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.06 - nodes in this community are weakly interconnected._
-- **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.07 - nodes in this community are weakly interconnected._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.11 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.13 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+- **Should `Community 4` be split into smaller, more focused modules?**
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
