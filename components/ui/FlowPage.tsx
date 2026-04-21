@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { FLOW_ICONS } from './Icons'
+import FlowSwitcherStrip from './FlowSwitcherStrip'
 
 interface FlowPageProps {
   name: string
@@ -14,23 +15,31 @@ export default function FlowPage({ name, flowKey, accent, desc }: FlowPageProps)
   return (
     <div style={{ maxWidth: '1100px' }}>
       {/* Back + header */}
+      <FlowSwitcherStrip />
+
       <div style={{ marginBottom: '24px' }}>
         <Link
-          href="/"
+          href="/flow"
           style={{
-            fontFamily: 'DM Mono, monospace',
-            color: 'var(--text-tertiary)',
-            fontSize: '0.6875rem',
-            letterSpacing: '0.06em',
+            fontFamily: 'DM Sans, sans-serif',
+            color: 'var(--text-secondary)',
+            fontSize: '0.875rem',
             textDecoration: 'none',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
+            gap: '5px',
             marginBottom: '16px',
-            textTransform: 'uppercase',
+            minHeight: '44px',
+            padding: '0 8px',
+            marginLeft: '-8px',
+            borderRadius: '8px',
+            transition: 'color 0.15s ease',
           }}
         >
-          ← Dashboard
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M13 4l-6 6 6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Flows
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import FlowSwitcherStrip from '@/components/ui/FlowSwitcherStrip'
 import { createClient } from '@/lib/supabase/server'
 import { getSportsStats, getSportsSessions, getSportBreakdown } from '@/lib/supabase/sports'
 import KpiCard from '@/components/dashboard/KpiCard'
@@ -106,10 +107,12 @@ export default async function SportsPage() {
   return (
     <div style={{ maxWidth: '1100px' }}>
 
+      <FlowSwitcherStrip />
+
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <div style={{ marginBottom: '24px' }}>
         <Link
-          href="/"
+          href="/flow"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -127,7 +130,7 @@ export default async function SportsPage() {
           }}
         >
           <IconChevronLeft size={16} color="currentColor" />
-          Dashboard
+          Flows
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>

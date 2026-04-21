@@ -4,6 +4,7 @@ import { getReadingStats, getBooks, getCurrentBook } from '@/lib/supabase/readin
 import KpiCard from '@/components/dashboard/KpiCard'
 import type { Book, BookStatus } from '@/lib/supabase/reading'
 import { IconChevronLeft } from '@/components/ui/Icons'
+import FlowSwitcherStrip from '@/components/ui/FlowSwitcherStrip'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -77,10 +78,12 @@ export default async function ReadingPage() {
   return (
     <div style={{ maxWidth: '1100px' }}>
 
+      <FlowSwitcherStrip />
+
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <div style={{ marginBottom: '24px' }}>
         <Link
-          href="/"
+          href="/flow"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -98,7 +101,7 @@ export default async function ReadingPage() {
           }}
         >
           <IconChevronLeft size={16} color="currentColor" />
-          Dashboard
+          Flows
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>

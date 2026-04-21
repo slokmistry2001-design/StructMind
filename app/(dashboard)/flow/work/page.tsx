@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getWorkStats, getWorkLogs } from '@/lib/supabase/work'
 import KpiCard from '@/components/dashboard/KpiCard'
 import { IconChevronLeft } from '@/components/ui/Icons'
+import FlowSwitcherStrip from '@/components/ui/FlowSwitcherStrip'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -107,10 +108,12 @@ export default async function WorkPage() {
   return (
     <div style={{ maxWidth: '1100px' }}>
 
+      <FlowSwitcherStrip />
+
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <div style={{ marginBottom: '24px' }}>
         <Link
-          href="/"
+          href="/flow"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -128,7 +131,7 @@ export default async function WorkPage() {
           }}
         >
           <IconChevronLeft size={16} color="currentColor" />
-          Dashboard
+          Flows
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
