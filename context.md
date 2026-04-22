@@ -4,7 +4,7 @@
 ## CURRENT STATE
 **Phase:** Music + Money Flows complete · 7 of 10 flows live
 **Next:** Journal Flow · People Flow · Academic Flow · Projects Flow · Vercel deploy
-**Last commit:** 9d40cfe
+**Last commit:** b7d23cc
 **Status:** localhost:3000 · build passes · TypeScript clean
 
 ## COMPLETED PHASES
@@ -56,6 +56,22 @@
 | Money Flow | lib/supabase/money.ts · /flow/money (KPI, category breakdown bars, daily expense log) · isLive: true | e06cf1f |
 | Bug fixes | Blank dashboard: cleared .next cache + fixed duplicate layoutId="mobileTabPill" in MobileTabBar (Home/Flows pill now gated with !mobileOpen) | b9775d8 |
 | Sidebar fix | Music + Money added to LIVE_FLOWS_NAV (were hardcoded to 5 flows) + IconMusic/IconMoney imported | 9d40cfe |
+
+## FLOW ARCHITECTURE — SINGLE SOURCE OF TRUTH
+`lib/flows/config.ts` is the only place to touch when adding/enabling a flow.
+Every consumer reads from it — no other file needs editing:
+
+| Consumer | What it reads |
+|----------|--------------|
+| `components/dashboard/FlowsGrid.tsx` | `LIVE_FLOWS` + `FLOW_CONFIG[key].{label,accent,bg,sub,route}` + `FLOW_ICONS[key]` |
+| `components/ui/Sidebar.tsx` | `LIVE_FLOWS_NAV` (hardcoded — still needs manual entry + Icon import) · `FLOW_CONFIG[key].accent` · `HIDDEN_FLOWS` |
+| `components/ui/FlowSwitcherStrip.tsx` | `FLOW_CONFIG` (all entries) |
+| `app/(dashboard)/flow/page.tsx` | `FLOW_CONFIG` + `HIDDEN_FLOWS` |
+
+**To add a new live flow:** Set `isLive: true` in `FLOW_CONFIG` → FlowsGrid, FlowSwitcherStrip, flow/page auto-update.
+**Sidebar still needs:** manual `LIVE_FLOWS_NAV` entry + `IconXxx` import (known gap — tracked in OPEN DECISIONS).
+
+Fields in `FLOW_CONFIG`: `label · isLive · accent · bg · sub · route`
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
@@ -124,6 +140,7 @@
 ```
 
 ## OPEN DECISIONS
+- **Sidebar LIVE_FLOWS_NAV still hardcoded** — only FlowsGrid is fully config-driven. Sidebar still needs manual `LIVE_FLOWS_NAV` entry + `IconXxx` import per new live flow. Fix: derive sidebar nav from `LIVE_FLOWS` + an icon map when adding next flow.
 - People Flow: Brain Dump auto-log only, or manual add too?
 - Branding + logo: future session
 - Monthly budget UX: user_preferences has no monthly_budget column — budget card always shows "Set a budget in settings"
