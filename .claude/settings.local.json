@@ -38,7 +38,9 @@
       "Bash(graphify query *)",
       "Bash(jobs)",
       "Bash(kill %2)",
-      "Read(//private/tmp/**)"
+      "Read(//private/tmp/**)",
+      "Bash(git -C /Users/slok/Desktop/Claude/structmind add context.md)",
+      "Bash(git -C /Users/slok/Desktop/Claude/structmind commit -m \"Update context.md — Task 1-3 session: sidebar fix, env audit, blank-screen fix logged\")"
     ]
   }
 }
