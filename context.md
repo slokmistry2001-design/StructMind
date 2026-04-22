@@ -4,7 +4,7 @@
 ## CURRENT STATE
 **Phase:** Music + Money Flows complete · 7 of 10 flows live
 **Next:** Journal Flow · People Flow · Academic Flow · Projects Flow · Vercel deploy
-**Last commit:** e06cf1f
+**Last commit:** 9d40cfe
 **Status:** localhost:3000 · build passes · TypeScript clean
 
 ## COMPLETED PHASES
@@ -54,6 +54,8 @@
 | Phase 2 UX: Sidebar P6 | Drawer slides from right (250px, borderLeft) · fontWeight 600→500 · tagline/user row hardcoded hex → CSS vars | 2daa1da |
 | Music Flow | lib/supabase/music.ts · /flow/music (KPI, mood breakdown bars, by-artist song list) · isLive: true | 115e00b |
 | Money Flow | lib/supabase/money.ts · /flow/money (KPI, category breakdown bars, daily expense log) · isLive: true | e06cf1f |
+| Bug fixes | Blank dashboard: cleared .next cache + fixed duplicate layoutId="mobileTabPill" in MobileTabBar (Home/Flows pill now gated with !mobileOpen) | b9775d8 |
+| Sidebar fix | Music + Money added to LIVE_FLOWS_NAV (were hardcoded to 5 flows) + IconMusic/IconMoney imported | 9d40cfe |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
