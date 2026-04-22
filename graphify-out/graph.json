@@ -243,7 +243,7 @@
       "author": null,
       "contributor": null,
       "id": "middleware_middleware",
-      "community": 15,
+      "community": 14,
       "norm_label": "middleware (route guard)"
     },
     {
@@ -287,7 +287,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parseddump",
-      "community": 9,
+      "community": 10,
       "norm_label": "parseddump (brain dump parsed shape)"
     },
     {
@@ -300,7 +300,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_confirmitem",
-      "community": 9,
+      "community": 10,
       "norm_label": "confirmitem (confirmation screen item)"
     },
     {
@@ -313,7 +313,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_flowkey",
-      "community": 9,
+      "community": 10,
       "norm_label": "flowkey (union of 14 flow identifiers)"
     },
     {
@@ -326,7 +326,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_flowconfig",
-      "community": 9,
+      "community": 10,
       "norm_label": "flow_config (flow label/color/icon map)"
     },
     {
@@ -339,7 +339,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_flattenparsed",
-      "community": 9,
+      "community": 10,
       "norm_label": "flattenparsed (parseddump \u2192 confirmitem[])"
     },
     {
@@ -352,7 +352,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parsedexercise",
-      "community": 9,
+      "community": 10,
       "norm_label": "parsedexercise"
     },
     {
@@ -365,7 +365,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parsedmeal",
-      "community": 9,
+      "community": 10,
       "norm_label": "parsedmeal"
     },
     {
@@ -378,7 +378,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parsedexpense",
-      "community": 9,
+      "community": 10,
       "norm_label": "parsedexpense"
     },
     {
@@ -391,7 +391,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parsedsong",
-      "community": 9,
+      "community": 10,
       "norm_label": "parsedsong"
     },
     {
@@ -404,7 +404,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parsedperson",
-      "community": 9,
+      "community": 10,
       "norm_label": "parsedperson"
     },
     {
@@ -417,7 +417,7 @@
       "author": null,
       "contributor": null,
       "id": "types_braindump_parsedtodoitem",
-      "community": 9,
+      "community": 10,
       "norm_label": "parsedtodoitem"
     },
     {
@@ -452,7 +452,7 @@
       "author": null,
       "contributor": null,
       "id": "app_howtouse_layout_howtouselayout",
-      "community": 2,
+      "community": 1,
       "norm_label": "howtouselayout (auth-gated layout)"
     },
     {
@@ -483,7 +483,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_eod_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get/post /api/eod (eod review crud)"
     },
     {
@@ -495,7 +495,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "eod_reviews (supabase table)",
       "id": "db_eod_reviews"
     },
@@ -509,7 +509,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_eod_recurring_tasks_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get/post/patch /api/eod/recurring-tasks"
     },
     {
@@ -522,7 +522,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_eod_entries_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/eod/entries (day entries + flows)"
     },
     {
@@ -535,7 +535,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_eod_unsigned_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/eod/unsigned"
     },
     {
@@ -548,7 +548,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_eod_memory_notes_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get/post /api/eod/memory-notes"
     },
     {
@@ -561,7 +561,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_eod_entry_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "patch /api/eod/entry (multi-table update)"
     },
     {
@@ -574,7 +574,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_dashboard_calendar_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/dashboard/calendar"
     },
     {
@@ -587,7 +587,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_dashboard_calendar_week_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/dashboard/calendar/week"
     },
     {
@@ -600,7 +600,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_dashboard_calendar_day_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/dashboard/calendar/day"
     },
     {
@@ -613,7 +613,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_dashboard_quickglance_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/dashboard/quick-glance"
     },
     {
@@ -625,7 +625,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "workout_logs (supabase table)",
       "id": "db_workout_logs"
     },
@@ -651,7 +651,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "books (supabase table)",
       "id": "db_books"
     },
@@ -665,7 +665,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_dashboard_kpi_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "get /api/dashboard/kpi (11-query kpi aggregation)"
     },
     {
@@ -677,7 +677,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "user_streaks (supabase table)",
       "id": "db_user_streaks"
     },
@@ -690,7 +690,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "todos (supabase table)",
       "id": "db_todos"
     },
@@ -703,7 +703,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "expenses (supabase table)",
       "id": "db_expenses"
     },
@@ -717,7 +717,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_braindump_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "post /api/brain-dump (claude parse)"
     },
     {
@@ -729,7 +729,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "brain_dumps (supabase table)",
       "id": "db_brain_dumps"
     },
@@ -743,7 +743,7 @@
       "author": null,
       "contributor": null,
       "id": "anthropic_sdk_client",
-      "community": 2,
+      "community": 1,
       "norm_label": "anthropic sdk client (claude-sonnet-4-20250514)"
     },
     {
@@ -756,7 +756,7 @@
       "author": null,
       "contributor": null,
       "id": "app_api_braindump_clean_route",
-      "community": 2,
+      "community": 1,
       "norm_label": "post /api/brain-dump/clean (claude clean)"
     },
     {
@@ -781,7 +781,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "user_preferences (supabase table)",
       "id": "db_user_preferences"
     },
@@ -795,7 +795,7 @@
       "author": null,
       "contributor": null,
       "id": "estimate_route",
-      "community": 1,
+      "community": 9,
       "norm_label": "post /api/brain-dump/estimate"
     },
     {
@@ -808,7 +808,7 @@
       "author": null,
       "contributor": null,
       "id": "anthropic_sdk",
-      "community": 1,
+      "community": 9,
       "norm_label": "anthropic sdk client"
     },
     {
@@ -821,7 +821,7 @@
       "author": null,
       "contributor": null,
       "id": "corrections_route",
-      "community": 1,
+      "community": 9,
       "norm_label": "post /api/brain-dump/corrections"
     },
     {
@@ -834,7 +834,7 @@
       "author": null,
       "contributor": null,
       "id": "transcribe_route",
-      "community": 1,
+      "community": 9,
       "norm_label": "post /api/transcribe"
     },
     {
@@ -847,7 +847,7 @@
       "author": null,
       "contributor": null,
       "id": "openai_sdk",
-      "community": 1,
+      "community": 9,
       "norm_label": "openai sdk (whisper)"
     },
     {
@@ -860,7 +860,7 @@
       "author": null,
       "contributor": null,
       "id": "db_people",
-      "community": 1,
+      "community": 9,
       "norm_label": "db table: people"
     },
     {
@@ -873,7 +873,7 @@
       "author": null,
       "contributor": null,
       "id": "db_nutrition_logs",
-      "community": 1,
+      "community": 9,
       "norm_label": "db table: nutrition_logs"
     },
     {
@@ -886,7 +886,7 @@
       "author": null,
       "contributor": null,
       "id": "db_project_logs",
-      "community": 1,
+      "community": 9,
       "norm_label": "db table: project_logs"
     },
     {
@@ -899,7 +899,7 @@
       "author": null,
       "contributor": null,
       "id": "signup_page",
-      "community": 1,
+      "community": 2,
       "norm_label": "signuppage"
     },
     {
@@ -912,7 +912,7 @@
       "author": null,
       "contributor": null,
       "id": "login_page",
-      "community": 1,
+      "community": 2,
       "norm_label": "loginpage"
     },
     {
@@ -925,7 +925,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_layout",
-      "community": 1,
+      "community": 2,
       "norm_label": "dashboardlayout"
     },
     {
@@ -938,7 +938,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_page",
-      "community": 1,
+      "community": 2,
       "norm_label": "dashboardpage"
     },
     {
@@ -969,7 +969,7 @@
       "source_file": "app/(dashboard)/flow/reading/page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_flow_reading_page_tsx",
-      "community": 8,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -978,21 +978,35 @@
       "source_file": "app/(dashboard)/flow/nutrition/page.tsx",
       "source_location": "L10",
       "id": "page_formatdate",
-      "community": 8,
+      "community": 5,
       "norm_label": "formatdate()"
     },
     {
-      "label": "MusicPage",
+      "label": "page.tsx",
       "file_type": "code",
       "source_file": "app/(dashboard)/flow/music/page.tsx",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "music_page",
-      "community": 13,
-      "norm_label": "musicpage"
+      "source_location": "L1",
+      "id": "app_dashboard_flow_music_page_tsx",
+      "community": 5,
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "formatRelative()",
+      "file_type": "code",
+      "source_file": "app/(dashboard)/flow/nutrition/page.tsx",
+      "source_location": "L15",
+      "id": "page_formatrelative",
+      "community": 5,
+      "norm_label": "formatrelative()"
+    },
+    {
+      "label": "moodColor()",
+      "file_type": "code",
+      "source_file": "app/(dashboard)/flow/music/page.tsx",
+      "source_location": "L39",
+      "id": "page_moodcolor",
+      "community": 5,
+      "norm_label": "moodcolor()"
     },
     {
       "label": "ProjectsPage",
@@ -1004,7 +1018,7 @@
       "author": null,
       "contributor": null,
       "id": "projects_page",
-      "community": 13,
+      "community": 34,
       "norm_label": "projectspage"
     },
     {
@@ -1013,7 +1027,7 @@
       "source_file": "app/(dashboard)/flow/health/page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_flow_health_page_tsx",
-      "community": 8,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -1022,17 +1036,8 @@
       "source_file": "app/(dashboard)/flow/health/page.tsx",
       "source_location": "L10",
       "id": "page_formatvolume",
-      "community": 8,
+      "community": 5,
       "norm_label": "formatvolume()"
-    },
-    {
-      "label": "formatRelative()",
-      "file_type": "code",
-      "source_file": "app/(dashboard)/flow/nutrition/page.tsx",
-      "source_location": "L15",
-      "id": "page_formatrelative",
-      "community": 8,
-      "norm_label": "formatrelative()"
     },
     {
       "label": "formatExercise()",
@@ -1040,7 +1045,7 @@
       "source_file": "app/(dashboard)/flow/health/page.tsx",
       "source_location": "L30",
       "id": "page_formatexercise",
-      "community": 8,
+      "community": 5,
       "norm_label": "formatexercise()"
     },
     {
@@ -1053,7 +1058,7 @@
       "author": null,
       "contributor": null,
       "id": "academic_page",
-      "community": 13,
+      "community": 35,
       "norm_label": "academicpage"
     },
     {
@@ -1062,7 +1067,7 @@
       "source_file": "app/(dashboard)/flow/sports/page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_flow_sports_page_tsx",
-      "community": 8,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -1071,7 +1076,7 @@
       "source_file": "app/(dashboard)/flow/sports/page.tsx",
       "source_location": "L24",
       "id": "page_formatduration",
-      "community": 8,
+      "community": 5,
       "norm_label": "formatduration()"
     },
     {
@@ -1080,7 +1085,7 @@
       "source_file": "app/(dashboard)/flow/sports/page.tsx",
       "source_location": "L34",
       "id": "page_iconsports",
-      "community": 8,
+      "community": 5,
       "norm_label": "iconsports()"
     },
     {
@@ -1089,7 +1094,7 @@
       "source_file": "app/(dashboard)/flow/work/page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_flow_work_page_tsx",
-      "community": 8,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -1098,7 +1103,7 @@
       "source_file": "app/(dashboard)/flow/work/page.tsx",
       "source_location": "L24",
       "id": "page_formatlastlogged",
-      "community": 8,
+      "community": 5,
       "norm_label": "formatlastlogged()"
     },
     {
@@ -1107,7 +1112,7 @@
       "source_file": "app/(dashboard)/flow/work/page.tsx",
       "source_location": "L36",
       "id": "page_iconwork",
-      "community": 8,
+      "community": 5,
       "norm_label": "iconwork()"
     },
     {
@@ -1120,7 +1125,7 @@
       "author": null,
       "contributor": null,
       "id": "money_page",
-      "community": 13,
+      "community": 36,
       "norm_label": "moneypage"
     },
     {
@@ -1133,7 +1138,7 @@
       "author": null,
       "contributor": null,
       "id": "people_page",
-      "community": 13,
+      "community": 37,
       "norm_label": "peoplepage"
     },
     {
@@ -1142,7 +1147,7 @@
       "source_file": "app/(dashboard)/flow/nutrition/page.tsx",
       "source_location": "L1",
       "id": "app_dashboard_flow_nutrition_page_tsx",
-      "community": 8,
+      "community": 5,
       "norm_label": "page.tsx"
     },
     {
@@ -1151,7 +1156,7 @@
       "source_file": "app/(dashboard)/flow/nutrition/page.tsx",
       "source_location": "L24",
       "id": "page_capitalize",
-      "community": 8,
+      "community": 5,
       "norm_label": "capitalize()"
     },
     {
@@ -1160,7 +1165,7 @@
       "source_file": "app/(dashboard)/flow/nutrition/page.tsx",
       "source_location": "L30",
       "id": "page_iconnutrition",
-      "community": 8,
+      "community": 5,
       "norm_label": "iconnutrition()"
     },
     {
@@ -1173,7 +1178,7 @@
       "author": null,
       "contributor": null,
       "id": "ui_card",
-      "community": 34,
+      "community": 38,
       "norm_label": "card component"
     },
     {
@@ -1186,7 +1191,7 @@
       "author": null,
       "contributor": null,
       "id": "ui_dashboardshell",
-      "community": 1,
+      "community": 2,
       "norm_label": "dashboardshell"
     },
     {
@@ -1222,7 +1227,7 @@
       "source_file": "components/ui/FlowSwitcherStrip.tsx",
       "source_location": "L1",
       "id": "components_ui_flowswitcherstrip_tsx",
-      "community": 35,
+      "community": 39,
       "norm_label": "flowswitcherstrip.tsx"
     },
     {
@@ -1235,7 +1240,7 @@
       "author": null,
       "contributor": null,
       "id": "ui_doodlebackground",
-      "community": 1,
+      "community": 2,
       "norm_label": "doodlebackground"
     },
     {
@@ -1248,7 +1253,7 @@
       "author": null,
       "contributor": null,
       "id": "components_weeklystrip",
-      "community": 1,
+      "community": 2,
       "norm_label": "weeklystrip component"
     },
     {
@@ -1261,7 +1266,7 @@
       "author": null,
       "contributor": null,
       "id": "weeklystrip_weeklystrip",
-      "community": 14,
+      "community": 15,
       "norm_label": "weeklystrip"
     },
     {
@@ -1274,7 +1279,7 @@
       "author": null,
       "contributor": null,
       "id": "weeklystrip_pillfill",
-      "community": 14,
+      "community": 15,
       "norm_label": "pillfill"
     },
     {
@@ -1287,7 +1292,7 @@
       "author": null,
       "contributor": null,
       "id": "weeklystrip_formatweekof",
-      "community": 14,
+      "community": 15,
       "norm_label": "formatweekof"
     },
     {
@@ -1300,7 +1305,7 @@
       "author": null,
       "contributor": null,
       "id": "components_swipeabledeck",
-      "community": 1,
+      "community": 2,
       "norm_label": "swipeabledeck"
     },
     {
@@ -1313,7 +1318,7 @@
       "author": null,
       "contributor": null,
       "id": "swipeabledeck_swipeabledeck",
-      "community": 14,
+      "community": 15,
       "norm_label": "swipeabledeck"
     },
     {
@@ -1326,7 +1331,7 @@
       "author": null,
       "contributor": null,
       "id": "swipeabledeck_deckcard",
-      "community": 14,
+      "community": 15,
       "norm_label": "deckcard"
     },
     {
@@ -1335,7 +1340,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L1",
       "id": "components_ui_icons_tsx",
-      "community": 5,
+      "community": 6,
       "norm_label": "icons.tsx"
     },
     {
@@ -1344,7 +1349,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L11",
       "id": "icons_base",
-      "community": 5,
+      "community": 6,
       "norm_label": "base()"
     },
     {
@@ -1353,7 +1358,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L15",
       "id": "icons_iconhealth",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconhealth()"
     },
     {
@@ -1362,7 +1367,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L41",
       "id": "icons_iconnutrition",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconnutrition()"
     },
     {
@@ -1371,7 +1376,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L64",
       "id": "icons_iconmusic",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconmusic()"
     },
     {
@@ -1380,7 +1385,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L86",
       "id": "icons_iconwork",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconwork()"
     },
     {
@@ -1389,7 +1394,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L109",
       "id": "icons_iconpeople",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconpeople()"
     },
     {
@@ -1398,7 +1403,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L131",
       "id": "icons_icondashboard",
-      "community": 5,
+      "community": 6,
       "norm_label": "icondashboard()"
     },
     {
@@ -1407,7 +1412,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L153",
       "id": "icons_iconchart",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconchart()"
     },
     {
@@ -1416,7 +1421,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L177",
       "id": "icons_iconmenu",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconmenu()"
     },
     {
@@ -1425,7 +1430,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L200",
       "id": "icons_iconflame",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconflame()"
     },
     {
@@ -1434,7 +1439,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L220",
       "id": "icons_iconbell",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconbell()"
     },
     {
@@ -1443,7 +1448,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L240",
       "id": "icons_iconchevrondown",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconchevrondown()"
     },
     {
@@ -1452,7 +1457,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L258",
       "id": "icons_iconchevronright",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconchevronright()"
     },
     {
@@ -1461,7 +1466,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L277",
       "id": "icons_iconsettings",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconsettings()"
     },
     {
@@ -1470,7 +1475,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L298",
       "id": "icons_iconflows",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconflows()"
     },
     {
@@ -1479,7 +1484,7 @@
       "source_file": "components/ui/Icons.tsx",
       "source_location": "L322",
       "id": "icons_iconbrain",
-      "community": 5,
+      "community": 6,
       "norm_label": "iconbrain()"
     },
     {
@@ -1492,7 +1497,7 @@
       "author": null,
       "contributor": null,
       "id": "components_badge",
-      "community": 1,
+      "community": 2,
       "norm_label": "badge component"
     },
     {
@@ -1567,7 +1572,7 @@
       "author": null,
       "contributor": null,
       "id": "components_toast",
-      "community": 1,
+      "community": 2,
       "norm_label": "toast component"
     },
     {
@@ -1589,7 +1594,7 @@
       "source_file": "components/ui/FlowPage.tsx",
       "source_location": "L1",
       "id": "components_ui_flowpage_tsx",
-      "community": 36,
+      "community": 40,
       "norm_label": "flowpage.tsx"
     },
     {
@@ -1647,7 +1652,7 @@
       "source_file": "components/how-to-use/tabs.ts",
       "source_location": "L1",
       "id": "components_how_to_use_tabs_ts",
-      "community": 37,
+      "community": 41,
       "norm_label": "tabs.ts"
     },
     {
@@ -1751,7 +1756,7 @@
       "author": null,
       "contributor": null,
       "id": "starthere_howitworkscard",
-      "community": 38,
+      "community": 42,
       "norm_label": "howitworkscard"
     },
     {
@@ -1760,7 +1765,7 @@
       "source_file": "components/how-to-use/sections/Tips.tsx",
       "source_location": "L1",
       "id": "components_how_to_use_sections_tips_tsx",
-      "community": 39,
+      "community": 43,
       "norm_label": "tips.tsx"
     },
     {
@@ -1921,7 +1926,7 @@
       "author": null,
       "contributor": null,
       "id": "eodrecurringtasks_eodrecurringtasks",
-      "community": 15,
+      "community": 14,
       "norm_label": "eodrecurringtasks"
     },
     {
@@ -1934,7 +1939,7 @@
       "author": null,
       "contributor": null,
       "id": "eodrecurringtasks_eodrecurringtask_type",
-      "community": 15,
+      "community": 14,
       "norm_label": "eodrecurringtask (type)"
     },
     {
@@ -1973,7 +1978,7 @@
       "author": null,
       "contributor": null,
       "id": "eoddayrow_eoddayrow",
-      "community": 40,
+      "community": 44,
       "norm_label": "eoddayrow"
     },
     {
@@ -2139,7 +2144,7 @@
       "author": null,
       "contributor": null,
       "id": "components_kpicard",
-      "community": 41,
+      "community": 45,
       "norm_label": "kpicard component"
     },
     {
@@ -2152,7 +2157,7 @@
       "author": null,
       "contributor": null,
       "id": "kpicard_kpicard",
-      "community": 6,
+      "community": 7,
       "norm_label": "kpicard"
     },
     {
@@ -2165,7 +2170,7 @@
       "author": null,
       "contributor": null,
       "id": "components_braindumpbanner",
-      "community": 1,
+      "community": 2,
       "norm_label": "braindumpbanner"
     },
     {
@@ -2178,7 +2183,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpbanner_braindumpbanner",
-      "community": 10,
+      "community": 11,
       "norm_label": "braindumpbanner"
     },
     {
@@ -2191,7 +2196,7 @@
       "author": null,
       "contributor": null,
       "id": "components_quickglance",
-      "community": 1,
+      "community": 2,
       "norm_label": "quickglance component"
     },
     {
@@ -2204,7 +2209,7 @@
       "author": null,
       "contributor": null,
       "id": "quickglance_quickglance",
-      "community": 6,
+      "community": 7,
       "norm_label": "quickglance"
     },
     {
@@ -2217,7 +2222,7 @@
       "author": null,
       "contributor": null,
       "id": "quickglance_glancecard",
-      "community": 6,
+      "community": 7,
       "norm_label": "glancecard"
     },
     {
@@ -2230,7 +2235,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_kpistrip",
-      "community": 6,
+      "community": 7,
       "norm_label": "kpistrip"
     },
     {
@@ -2243,7 +2248,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_kpistripcard",
-      "community": 6,
+      "community": 7,
       "norm_label": "kpistripcard"
     },
     {
@@ -2256,7 +2261,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_countup",
-      "community": 6,
+      "community": 7,
       "norm_label": "countup"
     },
     {
@@ -2269,7 +2274,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_barsparkline",
-      "community": 6,
+      "community": 7,
       "norm_label": "barsparkline"
     },
     {
@@ -2282,7 +2287,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_linesparkline",
-      "community": 6,
+      "community": 7,
       "norm_label": "linesparkline"
     },
     {
@@ -2295,7 +2300,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_radialring",
-      "community": 6,
+      "community": 7,
       "norm_label": "radialring"
     },
     {
@@ -2308,7 +2313,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_semigauge",
-      "community": 6,
+      "community": 7,
       "norm_label": "semigauge"
     },
     {
@@ -2321,7 +2326,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_comparebar",
-      "community": 6,
+      "community": 7,
       "norm_label": "comparebar"
     },
     {
@@ -2334,7 +2339,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_horizbar",
-      "community": 6,
+      "community": 7,
       "norm_label": "horizbar"
     },
     {
@@ -2347,7 +2352,7 @@
       "author": null,
       "contributor": null,
       "id": "kpistrip_dotrow",
-      "community": 6,
+      "community": 7,
       "norm_label": "dotrow"
     },
     {
@@ -2360,7 +2365,7 @@
       "author": null,
       "contributor": null,
       "id": "components_goalswidget",
-      "community": 1,
+      "community": 2,
       "norm_label": "goalswidget"
     },
     {
@@ -2373,7 +2378,7 @@
       "author": null,
       "contributor": null,
       "id": "goalswidget_goalswidget",
-      "community": 11,
+      "community": 12,
       "norm_label": "goalswidget"
     },
     {
@@ -2386,7 +2391,7 @@
       "author": null,
       "contributor": null,
       "id": "goalswidget_goalrow",
-      "community": 11,
+      "community": 12,
       "norm_label": "goalrow"
     },
     {
@@ -2399,7 +2404,7 @@
       "author": null,
       "contributor": null,
       "id": "goalswidget_demo_goals",
-      "community": 11,
+      "community": 12,
       "norm_label": "demo_goals"
     },
     {
@@ -2425,7 +2430,7 @@
       "author": null,
       "contributor": null,
       "id": "components_todowidget",
-      "community": 1,
+      "community": 2,
       "norm_label": "todowidget"
     },
     {
@@ -2438,7 +2443,7 @@
       "author": null,
       "contributor": null,
       "id": "todowidget_todowidget",
-      "community": 11,
+      "community": 12,
       "norm_label": "todowidget"
     },
     {
@@ -2451,7 +2456,7 @@
       "author": null,
       "contributor": null,
       "id": "todowidget_todorow",
-      "community": 11,
+      "community": 12,
       "norm_label": "todorow"
     },
     {
@@ -2464,7 +2469,7 @@
       "author": null,
       "contributor": null,
       "id": "todowidget_demo_todos",
-      "community": 11,
+      "community": 12,
       "norm_label": "demo_todos"
     },
     {
@@ -2477,7 +2482,7 @@
       "author": null,
       "contributor": null,
       "id": "components_pageentrancewrapper",
-      "community": 1,
+      "community": 2,
       "norm_label": "pageentrancewrapper"
     },
     {
@@ -2490,7 +2495,7 @@
       "author": null,
       "contributor": null,
       "id": "pageentrancewrapper_pageentrancewrapper",
-      "community": 42,
+      "community": 46,
       "norm_label": "pageentrancewrapper"
     },
     {
@@ -2503,7 +2508,7 @@
       "author": null,
       "contributor": null,
       "id": "components_activitycalendar",
-      "community": 1,
+      "community": 2,
       "norm_label": "activitycalendar"
     },
     {
@@ -2529,7 +2534,7 @@
       "author": null,
       "contributor": null,
       "id": "components_flowsgrid",
-      "community": 1,
+      "community": 2,
       "norm_label": "flowsgrid"
     },
     {
@@ -2568,7 +2573,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_braindumpconfirm",
-      "community": 10,
+      "community": 11,
       "norm_label": "braindumpconfirm"
     },
     {
@@ -2581,7 +2586,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_generatequestions",
-      "community": 10,
+      "community": 11,
       "norm_label": "generatequestions"
     },
     {
@@ -2594,7 +2599,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_singlequestioncard",
-      "community": 10,
+      "community": 11,
       "norm_label": "singlequestioncard"
     },
     {
@@ -2607,7 +2612,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_exercisecard",
-      "community": 10,
+      "community": 11,
       "norm_label": "exercisecard"
     },
     {
@@ -2620,7 +2625,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_nutritioncard",
-      "community": 10,
+      "community": 11,
       "norm_label": "nutritioncard"
     },
     {
@@ -2633,7 +2638,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_suggestioncard",
-      "community": 10,
+      "community": 11,
       "norm_label": "suggestioncard"
     },
     {
@@ -2646,7 +2651,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_bodystatscard",
-      "community": 10,
+      "community": 11,
       "norm_label": "bodystatscard"
     },
     {
@@ -2659,7 +2664,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpconfirm_flow_hex",
-      "community": 10,
+      "community": 11,
       "norm_label": "flow_hex"
     },
     {
@@ -2672,7 +2677,7 @@
       "author": null,
       "contributor": null,
       "id": "components_braindumpmodal",
-      "community": 1,
+      "community": 2,
       "norm_label": "braindumpmodal"
     },
     {
@@ -2685,7 +2690,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpmodal_braindumpmodal",
-      "community": 10,
+      "community": 11,
       "norm_label": "braindumpmodal"
     },
     {
@@ -2698,7 +2703,7 @@
       "author": null,
       "contributor": null,
       "id": "braindumpskeleton_braindumpskeleton",
-      "community": 10,
+      "community": 11,
       "norm_label": "braindumpskeleton"
     },
     {
@@ -2720,7 +2725,7 @@
       "source_file": "lib/motion.ts",
       "source_location": "L1",
       "id": "lib_motion_ts",
-      "community": 43,
+      "community": 47,
       "norm_label": "motion.ts"
     },
     {
@@ -2733,7 +2738,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_middleware_updatesession",
-      "community": 15,
+      "community": 14,
       "norm_label": "updatesession (supabase session refresh)"
     },
     {
@@ -2746,7 +2751,7 @@
       "author": null,
       "contributor": null,
       "id": "middleware_updatesession",
-      "community": 15,
+      "community": 14,
       "norm_label": "updatesession"
     },
     {
@@ -2759,7 +2764,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_nutrition",
-      "community": 44,
+      "community": 48,
       "norm_label": "lib/supabase/nutrition (getnutritionstats, getnutritionbydate)"
     },
     {
@@ -2824,7 +2829,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_dashboard",
-      "community": 1,
+      "community": 2,
       "norm_label": "lib/supabase/dashboard (gettodayentrycount, getglobalstreak, getflowstreaks, getpinnednote)"
     },
     {
@@ -2837,7 +2842,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_gettodayentrycount",
-      "community": 45,
+      "community": 49,
       "norm_label": "gettodayentrycount"
     },
     {
@@ -2850,7 +2855,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getweeklystats",
-      "community": 6,
+      "community": 7,
       "norm_label": "getweeklystats"
     },
     {
@@ -2863,7 +2868,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getactiveflows",
-      "community": 46,
+      "community": 50,
       "norm_label": "getactiveflows"
     },
     {
@@ -2876,7 +2881,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getmonthlyspend",
-      "community": 6,
+      "community": 7,
       "norm_label": "getmonthlyspend"
     },
     {
@@ -2902,7 +2907,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getlastworkout",
-      "community": 6,
+      "community": 7,
       "norm_label": "getlastworkout"
     },
     {
@@ -2915,7 +2920,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getcurrentbook",
-      "community": 6,
+      "community": 7,
       "norm_label": "getcurrentbook"
     },
     {
@@ -2928,7 +2933,7 @@
       "author": null,
       "contributor": null,
       "id": "dashboard_getpinnednote",
-      "community": 47,
+      "community": 51,
       "norm_label": "getpinnednote"
     },
     {
@@ -2954,7 +2959,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_work",
-      "community": 48,
+      "community": 52,
       "norm_label": "lib/supabase/work (getworkstats, getworklogs)"
     },
     {
@@ -3045,7 +3050,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_calendar_functions",
-      "community": 2,
+      "community": 1,
       "norm_label": "calendar supabase helpers (getcalendardata, getweeklycalendardata, getdayentries)"
     },
     {
@@ -3097,7 +3102,7 @@
       "author": null,
       "contributor": null,
       "id": "calendar_calendarday",
-      "community": 49,
+      "community": 53,
       "norm_label": "calendarday interface"
     },
     {
@@ -3127,6 +3132,60 @@
       "norm_label": "dayentry interface"
     },
     {
+      "label": "music.ts",
+      "file_type": "code",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L1",
+      "id": "lib_supabase_music_ts",
+      "community": 9,
+      "norm_label": "music.ts"
+    },
+    {
+      "label": "startOfWeek()",
+      "file_type": "code",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L35",
+      "id": "music_startofweek",
+      "community": 9,
+      "norm_label": "startofweek()"
+    },
+    {
+      "label": "getMusicStats()",
+      "file_type": "code",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L45",
+      "id": "music_getmusicstats",
+      "community": 9,
+      "norm_label": "getmusicstats()"
+    },
+    {
+      "label": "getSongs()",
+      "file_type": "code",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L70",
+      "id": "music_getsongs",
+      "community": 9,
+      "norm_label": "getsongs()"
+    },
+    {
+      "label": "groupByArtist()",
+      "file_type": "code",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L81",
+      "id": "music_groupbyartist",
+      "community": 9,
+      "norm_label": "groupbyartist()"
+    },
+    {
+      "label": "getMoodBreakdown()",
+      "file_type": "code",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L93",
+      "id": "music_getmoodbreakdown",
+      "community": 9,
+      "norm_label": "getmoodbreakdown()"
+    },
+    {
       "label": "EOD Supabase helpers (getEodReview, saveEodReview, etc.)",
       "file_type": "code",
       "source_file": "lib/supabase/eod.ts",
@@ -3136,7 +3195,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_eod_functions",
-      "community": 2,
+      "community": 1,
       "norm_label": "eod supabase helpers (geteodreview, saveeodreview, etc.)"
     },
     {
@@ -3318,7 +3377,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_reading",
-      "community": 50,
+      "community": 54,
       "norm_label": "lib/supabase/reading (getreadingstats, getbooks, getcurrentbook)"
     },
     {
@@ -3396,7 +3455,7 @@
       "author": null,
       "contributor": null,
       "id": "reading_readingstats",
-      "community": 51,
+      "community": 55,
       "norm_label": "readingstats interface"
     },
     {
@@ -3409,7 +3468,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_client",
-      "community": 1,
+      "community": 2,
       "norm_label": "lib/supabase/client createclient"
     },
     {
@@ -3422,7 +3481,7 @@
       "author": null,
       "contributor": null,
       "id": "client_createclient_browser",
-      "community": 7,
+      "community": 8,
       "norm_label": "createclient() [browser]"
     },
     {
@@ -3435,7 +3494,7 @@
       "author": null,
       "contributor": null,
       "id": "goals_getgoals",
-      "community": 7,
+      "community": 8,
       "norm_label": "getgoals()"
     },
     {
@@ -3448,7 +3507,7 @@
       "author": null,
       "contributor": null,
       "id": "goals_addgoal",
-      "community": 7,
+      "community": 8,
       "norm_label": "addgoal()"
     },
     {
@@ -3461,7 +3520,7 @@
       "author": null,
       "contributor": null,
       "id": "goals_updategoalbest",
-      "community": 7,
+      "community": 8,
       "norm_label": "updategoalbest()"
     },
     {
@@ -3474,7 +3533,7 @@
       "author": null,
       "contributor": null,
       "id": "goals_goal",
-      "community": 52,
+      "community": 56,
       "norm_label": "goal interface"
     },
     {
@@ -3487,7 +3546,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_health",
-      "community": 53,
+      "community": 57,
       "norm_label": "lib/supabase/health (gethealthstats, getworkoutentries)"
     },
     {
@@ -3565,7 +3624,7 @@
       "author": null,
       "contributor": null,
       "id": "todos_gettodos",
-      "community": 7,
+      "community": 8,
       "norm_label": "gettodos()"
     },
     {
@@ -3578,7 +3637,7 @@
       "author": null,
       "contributor": null,
       "id": "todos_addtodo",
-      "community": 7,
+      "community": 8,
       "norm_label": "addtodo()"
     },
     {
@@ -3591,7 +3650,7 @@
       "author": null,
       "contributor": null,
       "id": "todos_completetodo",
-      "community": 7,
+      "community": 8,
       "norm_label": "completetodo()"
     },
     {
@@ -3604,7 +3663,7 @@
       "author": null,
       "contributor": null,
       "id": "todos_getcompletedtoday",
-      "community": 7,
+      "community": 8,
       "norm_label": "getcompletedtoday()"
     },
     {
@@ -3617,7 +3676,7 @@
       "author": null,
       "contributor": null,
       "id": "todos_getcompletedarchive",
-      "community": 7,
+      "community": 8,
       "norm_label": "getcompletedarchive()"
     },
     {
@@ -3630,7 +3689,7 @@
       "author": null,
       "contributor": null,
       "id": "todos_todo",
-      "community": 54,
+      "community": 58,
       "norm_label": "todo interface"
     },
     {
@@ -3643,7 +3702,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_quickglance",
-      "community": 1,
+      "community": 2,
       "norm_label": "lib/supabase/quickglance getquickglancedata"
     },
     {
@@ -3682,7 +3741,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_sports",
-      "community": 55,
+      "community": 59,
       "norm_label": "lib/supabase/sports (getsportsstats, getsportssessions, getsportbreakdown)"
     },
     {
@@ -3773,7 +3832,7 @@
       "author": null,
       "contributor": null,
       "id": "sports_sportsstats",
-      "community": 56,
+      "community": 60,
       "norm_label": "sportsstats interface"
     },
     {
@@ -3786,7 +3845,7 @@
       "author": null,
       "contributor": null,
       "id": "sports_sportbreakdown",
-      "community": 57,
+      "community": 61,
       "norm_label": "sportbreakdown interface"
     },
     {
@@ -3799,7 +3858,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_server_createclient",
-      "community": 2,
+      "community": 1,
       "norm_label": "createclient (supabase server client)"
     },
     {
@@ -3812,7 +3871,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_supabase_server",
-      "community": 1,
+      "community": 9,
       "norm_label": "lib/supabase/server createclient"
     },
     {
@@ -3838,7 +3897,7 @@
       "author": null,
       "contributor": null,
       "id": "actions_updatestreak",
-      "community": 7,
+      "community": 8,
       "norm_label": "updatestreak()"
     },
     {
@@ -3851,7 +3910,7 @@
       "author": null,
       "contributor": null,
       "id": "actions_savebraindump",
-      "community": 7,
+      "community": 8,
       "norm_label": "savebraindump()"
     },
     {
@@ -3864,7 +3923,7 @@
       "author": null,
       "contributor": null,
       "id": "lib_prompts_braindumpparser",
-      "community": 2,
+      "community": 1,
       "norm_label": "brain_dump_system_prompt / brain_dump_model"
     },
     {
@@ -3877,7 +3936,7 @@
       "author": null,
       "contributor": null,
       "id": "prompts_brain_dump_system_prompt",
-      "community": 7,
+      "community": 8,
       "norm_label": "brain_dump_system_prompt"
     },
     {
@@ -3890,7 +3949,7 @@
       "author": null,
       "contributor": null,
       "id": "prompts_brain_dump_model",
-      "community": 7,
+      "community": 8,
       "norm_label": "brain_dump_model constant"
     },
     {
@@ -3903,7 +3962,7 @@
       "author": null,
       "contributor": null,
       "id": "flows_flowkey",
-      "community": 12,
+      "community": 13,
       "norm_label": "flowkey type"
     },
     {
@@ -3916,7 +3975,7 @@
       "author": null,
       "contributor": null,
       "id": "flows_flow_config",
-      "community": 12,
+      "community": 13,
       "norm_label": "flow_config constant"
     },
     {
@@ -3942,7 +4001,7 @@
       "author": null,
       "contributor": null,
       "id": "flows_hidden_flows",
-      "community": 12,
+      "community": 13,
       "norm_label": "hidden_flows constant"
     },
     {
@@ -3955,7 +4014,7 @@
       "author": null,
       "contributor": null,
       "id": "flows_isflowlive",
-      "community": 12,
+      "community": 13,
       "norm_label": "isflowlive()"
     },
     {
@@ -3967,7 +4026,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 8,
       "norm_label": "decision t4: claude model claude-sonnet-4-20250514",
       "id": "decisions_t4_claude_model"
     },
@@ -3980,7 +4039,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 8,
       "norm_label": "decision p5: brain dump is core feature",
       "id": "decisions_p5_brain_dump_core"
     },
@@ -3993,7 +4052,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 12,
+      "community": 13,
       "norm_label": "decision p4: flows are modular toggle",
       "id": "decisions_p4_flows_modular"
     },
@@ -4006,7 +4065,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 12,
+      "community": 13,
       "norm_label": "decision t6: one table per flow",
       "id": "decisions_t6_one_table_per_flow"
     },
@@ -4019,7 +4078,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 8,
       "norm_label": "open decision o2: streak calculation",
       "id": "decisions_open_o2_streak_calc"
     },
@@ -4032,7 +4091,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 8,
       "norm_label": "open decision o3: people flow manual add",
       "id": "decisions_open_o3_people_flow"
     },
@@ -5211,6 +5270,30 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/(dashboard)/flow/music/page.tsx",
+      "source_location": "L274",
+      "weight": 1.0,
+      "_src": "app_dashboard_flow_music_page_tsx",
+      "_tgt": "page_formatdate",
+      "source": "page_formatdate",
+      "target": "app_dashboard_flow_music_page_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(dashboard)/flow/music/page.tsx",
+      "source_location": "L274",
+      "weight": 1.0,
+      "_src": "page_formatdate",
+      "_tgt": "page_formatrelative",
+      "source": "page_formatdate",
+      "target": "page_formatrelative",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/(dashboard)/flow/health/page.tsx",
       "source_location": "L16",
       "weight": 1.0,
@@ -5257,63 +5340,27 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.92,
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/(dashboard)/flow/music/page.tsx",
-      "source_location": null,
-      "weight": 0.9,
-      "_src": "music_page",
-      "_tgt": "money_page",
-      "source": "music_page",
-      "target": "money_page"
-    },
-    {
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.92,
-      "source_file": "app/(dashboard)/flow/music/page.tsx",
-      "source_location": null,
-      "weight": 0.9,
-      "_src": "music_page",
-      "_tgt": "people_page",
-      "source": "music_page",
-      "target": "people_page"
-    },
-    {
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.92,
-      "source_file": "app/(dashboard)/flow/music/page.tsx",
-      "source_location": null,
-      "weight": 0.9,
-      "_src": "music_page",
-      "_tgt": "academic_page",
-      "source": "music_page",
-      "target": "academic_page"
-    },
-    {
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.92,
-      "source_file": "app/(dashboard)/flow/music/page.tsx",
-      "source_location": null,
-      "weight": 0.9,
-      "_src": "music_page",
-      "_tgt": "projects_page",
-      "source": "music_page",
-      "target": "projects_page"
+      "source_location": "L14",
+      "weight": 1.0,
+      "_src": "app_dashboard_flow_music_page_tsx",
+      "_tgt": "page_formatrelative",
+      "source": "app_dashboard_flow_music_page_tsx",
+      "target": "page_formatrelative",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "app/(dashboard)/flow/health/page.tsx",
-      "source_location": "L10",
+      "source_file": "app/(dashboard)/flow/music/page.tsx",
+      "source_location": "L39",
       "weight": 1.0,
-      "_src": "app_dashboard_flow_health_page_tsx",
-      "_tgt": "page_formatvolume",
-      "source": "app_dashboard_flow_health_page_tsx",
-      "target": "page_formatvolume",
+      "_src": "app_dashboard_flow_music_page_tsx",
+      "_tgt": "page_moodcolor",
+      "source": "app_dashboard_flow_music_page_tsx",
+      "target": "page_moodcolor",
       "confidence_score": 1.0
     },
     {
@@ -5324,20 +5371,8 @@
       "weight": 1.0,
       "_src": "app_dashboard_flow_health_page_tsx",
       "_tgt": "page_formatrelative",
-      "source": "app_dashboard_flow_health_page_tsx",
-      "target": "page_formatrelative",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/(dashboard)/flow/health/page.tsx",
-      "source_location": "L30",
-      "weight": 1.0,
-      "_src": "app_dashboard_flow_health_page_tsx",
-      "_tgt": "page_formatexercise",
-      "source": "app_dashboard_flow_health_page_tsx",
-      "target": "page_formatexercise",
+      "source": "page_formatrelative",
+      "target": "app_dashboard_flow_health_page_tsx",
       "confidence_score": 1.0
     },
     {
@@ -5374,6 +5409,30 @@
       "_tgt": "page_formatrelative",
       "source": "page_formatrelative",
       "target": "app_dashboard_flow_nutrition_page_tsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(dashboard)/flow/health/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "app_dashboard_flow_health_page_tsx",
+      "_tgt": "page_formatvolume",
+      "source": "app_dashboard_flow_health_page_tsx",
+      "target": "page_formatvolume",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/(dashboard)/flow/health/page.tsx",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_src": "app_dashboard_flow_health_page_tsx",
+      "_tgt": "page_formatexercise",
+      "source": "app_dashboard_flow_health_page_tsx",
+      "target": "page_formatexercise",
       "confidence_score": 1.0
     },
     {
@@ -7283,6 +7342,90 @@
       "_tgt": "eod_getdayentries",
       "source": "calendar_getdayentries",
       "target": "eod_getdayentries"
+    },
+    {
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_src": "lib_supabase_music_ts",
+      "_tgt": "lib_supabase_server",
+      "source": "lib_supabase_music_ts",
+      "target": "lib_supabase_server",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_src": "lib_supabase_music_ts",
+      "_tgt": "music_startofweek",
+      "source": "lib_supabase_music_ts",
+      "target": "music_startofweek",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_src": "lib_supabase_music_ts",
+      "_tgt": "music_getmusicstats",
+      "source": "lib_supabase_music_ts",
+      "target": "music_getmusicstats",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_src": "lib_supabase_music_ts",
+      "_tgt": "music_getsongs",
+      "source": "lib_supabase_music_ts",
+      "target": "music_getsongs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_src": "lib_supabase_music_ts",
+      "_tgt": "music_groupbyartist",
+      "source": "lib_supabase_music_ts",
+      "target": "music_groupbyartist",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_src": "lib_supabase_music_ts",
+      "_tgt": "music_getmoodbreakdown",
+      "source": "lib_supabase_music_ts",
+      "target": "music_getmoodbreakdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/supabase/music.ts",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_src": "music_getmusicstats",
+      "_tgt": "music_startofweek",
+      "source": "music_startofweek",
+      "target": "music_getmusicstats",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
