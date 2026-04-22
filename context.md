@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** UI/UX polish pass done (Phases 2-7) · HTU redesign Phases 2-4 still pending
-**Next:** Visually confirm polish pass → HTU Phases 2-4 → Music/Money Flow
-**Last commit:** d313207
+**Phase:** Phase 2 UI/UX refinement Phases 1-6 complete
+**Next:** Visual confirm all 6 phases → Music Flow or Money Flow
+**Last commit:** 2daa1da
 **Status:** localhost:3000 · build passes · TypeScript clean
 
 ## COMPLETED PHASES
@@ -46,6 +46,12 @@
 | HTU redesign Phase 1 | TabNav rewrite: horizontal pill strip (desktop) + fixed bottom tab bar (mobile) · Framer Motion layoutId sliding coral pill · page.tsx renders TabNav once · 'use client' fixes on FeatureCard + StartHere | 15e7a52 |
 | Graphify deep run | Full semantic extraction (5 parallel subagents, --mode deep) · AST 340+615 nodes+edges · Semantic 307+349 · Merged: 550 nodes, 722 edges, 83 named communities · Obsidian vault 633 notes at graphify-out/obsidian/ | b89ff4b |
 | UI/UX polish pass | Mobile bottom tab bar (Home/Flows/Dump FAB/Help/More) · HTU TabNav SVG icons + 0.5625rem labels + safe-area · Back buttons all 5 flow pages (44px, chevron SVG) · nav-item.active coral + inset left bar · all hardcoded hex → CSS vars (section-label, kpi-*, EodDayReview FLOW_COLOR, reading STATUS_COLOR) · EOD button clears mobile tab bar · prefers-reduced-motion CSS + reducedSpring · IconChevronLeft/Flows/BrainDump added | d313207 |
+| Phase 2 UX: Tab bar P1 | Bottom tab: Help→EOD, brain SVG FAB, layoutId pill centered, More toggle, open-eod-panel event, EodPanelController listener | 01621f1 |
+| Phase 2 UX: Flows P2 | /flow index page (2-col grid, 10 flows, coming-soon badges) · FlowSwitcherStrip (scrollable pill strip on all flow pages) · back buttons → /flow | b8041f0 |
+| Phase 2 UX: Nav P3 | HTU router.back() client component · back label Dashboard→Flows on all live flow pages | a777d3c |
+| Phase 2 UX: Typography P4 | Mobile date 9px→13px DM Sans · TopBar date/breadcrumb/streak/count hardcoded hex → CSS vars · fontWeight 600→500 | 99635a6 |
+| Phase 2 UX: EOD P5 | Remove floating EOD REVIEW button — EOD now via bottom tab bar only | eeb40b9 |
+| Phase 2 UX: Sidebar P6 | Drawer slides from right (250px, borderLeft) · fontWeight 600→500 · tagline/user row hardcoded hex → CSS vars | 2daa1da |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
