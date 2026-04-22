@@ -35,7 +35,10 @@
       "Bash(pkill -f \"next dev\")",
       "Bash(mv .git/hooks/post-commit .git/hooks/post-commit.bak)",
       "Bash(mv .git/hooks/post-commit.bak .git/hooks/post-commit)",
-      "Bash(graphify query *)"
+      "Bash(graphify query *)",
+      "Bash(jobs)",
+      "Bash(kill %2)",
+      "Read(//private/tmp/**)"
     ]
   }
 }

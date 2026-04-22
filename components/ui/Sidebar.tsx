@@ -408,14 +408,14 @@ function MobileTabBar({
     >
       {/* Home */}
       <a href="/" style={tabStyle(isHome)}>
-        {isHome && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
+        {isHome && !mobileOpen && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
         <IconDashboard size={24} color="currentColor" />
         <span style={labelStyle(isHome)}>Home</span>
       </a>
 
       {/* Flows */}
       <a href="/flow" style={tabStyle(isFlows)}>
-        {isFlows && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
+        {isFlows && !mobileOpen && <motion.div layoutId="mobileTabPill" style={pillStyle} transition={pillTransition} />}
         <IconFlows size={24} color="currentColor" />
         <span style={labelStyle(isFlows)}>Flows</span>
       </a>
