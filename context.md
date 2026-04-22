@@ -2,9 +2,9 @@
 > Single overwrite file. Updated end of every session. Last updated: April 2026
 
 ## CURRENT STATE
-**Phase:** Phase 2 UI/UX refinement Phases 1-6 complete
-**Next:** Visual confirm all 6 phases → Music Flow or Money Flow
-**Last commit:** 2daa1da
+**Phase:** Music + Money Flows complete · 7 of 10 flows live
+**Next:** Journal Flow · People Flow · Academic Flow · Projects Flow · Vercel deploy
+**Last commit:** e06cf1f
 **Status:** localhost:3000 · build passes · TypeScript clean
 
 ## COMPLETED PHASES
@@ -52,6 +52,8 @@
 | Phase 2 UX: Typography P4 | Mobile date 9px→13px DM Sans · TopBar date/breadcrumb/streak/count hardcoded hex → CSS vars · fontWeight 600→500 | 99635a6 |
 | Phase 2 UX: EOD P5 | Remove floating EOD REVIEW button — EOD now via bottom tab bar only | eeb40b9 |
 | Phase 2 UX: Sidebar P6 | Drawer slides from right (250px, borderLeft) · fontWeight 600→500 · tagline/user row hardcoded hex → CSS vars | 2daa1da |
+| Music Flow | lib/supabase/music.ts · /flow/music (KPI, mood breakdown bars, by-artist song list) · isLive: true | 115e00b |
+| Money Flow | lib/supabase/money.ts · /flow/money (KPI, category breakdown bars, daily expense log) · isLive: true | e06cf1f |
 
 ## TECH NOTES
 - Tailwind v4: `@import "tailwindcss"` (not @tailwind directives)
