@@ -11,7 +11,7 @@ import {
   IconDashboard, IconChart, IconSettings,
   IconSignOut, IconMenu, IconClose, IconChevronDown, IconChevronRight,
   IconHealth, IconSports, IconNutrition, IconReading,
-  IconWork, IconHelp, IconFlows, IconBrain, IconEodCheck,
+  IconWork, IconMusic, IconMoney, IconHelp, IconFlows, IconBrain, IconEodCheck,
 } from './Icons'
 import { FLOW_CONFIG, HIDDEN_FLOWS } from '@/lib/flows/config'
 
@@ -21,6 +21,8 @@ const LIVE_FLOWS_NAV = [
   { name: 'Nutrition', path: '/flow/nutrition', key: 'nutrition', Icon: IconNutrition, sub: [{ label: 'Meals', path: '/flow/nutrition/meals' }] },
   { name: 'Reading',   path: '/flow/reading',   key: 'reading',   Icon: IconReading,   sub: [{ label: 'Books', path: '/flow/reading/books' }] },
   { name: 'Work',      path: '/flow/work',      key: 'work',      Icon: IconWork,      sub: [{ label: 'Logs', path: '/flow/work/logs' }] },
+  { name: 'Music',     path: '/flow/music',     key: 'music',     Icon: IconMusic,     sub: [] },
+  { name: 'Money',     path: '/flow/money',     key: 'money',     Icon: IconMoney,     sub: [] },
 ]
 
 export default function Sidebar({ user }: { user: User }) {
